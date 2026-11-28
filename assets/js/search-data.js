@@ -622,9 +622,9 @@
         },
         {
             title: "Category: 3D Games & Arcade Simulators",
-            description: "Collection of interactive 3D games and recreational challenges: Arrow Escape, PhotoSlide Quest, Spot The Difference, Circuit Racing 3D, Ferrari Race 3D, and Energy Tycoon.",
-            tags: ["category", "games", "3d", "racing", "ferrari", "arcade", "simulator", "three.js", "webgl", "entertainment", "arrow escape", "sliding puzzle", "hub"],
-            url: "./category-games.html",
+            description: "Collection of interactive 3D games and recreational challenges: Jungle Science Run, Circuit Racing 3D, Ferrari Race 3D, Spot The Difference, and PhotoSlide Quest.",
+            tags: ["category", "games", "3d", "racing", "ferrari", "arcade", "simulator", "three.js", "webgl", "entertainment", "jungle run", "sliding puzzle", "hub"],
+            url: "./category-games-en.html",
             type: "Category",
             icon: "🎮"
         },
