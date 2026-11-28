@@ -129,14 +129,14 @@ Before committing any new article or feature:
 > **CV Download Placement Rule (Commit `1220e3a: refactor(ui): streamline CV download placement and hero CTA buttons`):**
 > 1. **Strictly Prohibited in Global Navigation:** ห้ามใส่ปุ่มหรือลิงก์ "ดาวน์โหลด CV" (Download CV) ในแถบนำทางส่วนหัว (Navbar / Header Menu) หรือใน Drawer Menu บนอุปกรณ์พกพาในทุกหน้าของเว็บไซต์โดยเด็ดขาด
 > 2. **Exclusive Location:** ลิงก์ดาวน์โหลด CV (`apisit_cv.pdf`) ได้รับอนุญาตให้จัดวางได้ **เฉพาะในหน้าประวัติส่วนตัว (Biography / `about.html`)** เท่านั้น โดยวางเป็นลิงก์ละเอียดอ่อน (Subtle Link) ในส่วนการ์ดติดต่อ/ประวัติส่วนตัวท้ายหน้า
-> 3. **Standard Navbar Items:** เมื่อสร้างหรืออัปเดตหน้าเว็บหรือบทความใหม่ แถบนำทางต้องประกอบด้วย:
->    - `หน้าแรก` (href="index.html" หรือ "../index.html")
->    - `เกี่ยวกับฉัน` / `About Me` (href="about.html" หรือ "../about.html") — ลิงก์ไปยังหน้าประวัติส่วนตัวเสมอ
->    - `สื่อและนวัตกรรม` / `คลังสื่อการสอน` / `Tools & Games`
->    - `บทความและงานวิจัย` / `บทความและแหล่งเรียนรู้` / `Articles & Insights`
->    - `ติดต่อ` / `Contact`
->    - ปุ่มสลับธีม Dark/Light และสลับภาษา EN/TH
-> 4. **Bilingual Parity (ความสอดคล้องสองภาษา):** ตรวจสอบให้แน่ใจว่าหน้า `index-en.html` มีโครงสร้าง Navbar เหมือนกับ `index.html` เสมอ โดยเชื่อมโยงไปยัง `About Me` (about.html) และต้องไม่มีปุ่ม "Download CV" ปรากฏบน Header หรือ Drawer Menu
+> 3. **Standard Navbar Items (5 รายการมาตรฐานที่ต้องตรงกัน 1:1 ระหว่างไทยและอังกฤษ):**
+>    - `ประวัติผู้จัดทำ` / `About Me` (href="about.html" หรือ "../about.html") — ลิงก์ไปยังหน้าประวัติส่วนตัวเสมอ
+>    - `คลังสื่อการสอน` / `Learning Resources` (href="#innovations" หรือ "index.html#innovations")
+>    - `บทความและไอเดีย` / `Articles & Insights` (href="research.html#articles" หรือ "research-en.html#articles")
+>    - `งานวิจัยและวิชาการ` / `Academic Research` (href="research.html#research" หรือ "research-en.html#research")
+>    - `ติดต่อ` / `Contact` (href="about.html#contact" หรือ "../about.html#contact")
+>    - ปุ่มค้นหา (Search), สลับธีม Dark/Light และสลับภาษา EN/TH
+> 4. **Bilingual Parity (ความสอดคล้องสองภาษา):** ตรวจสอบให้แน่ใจว่าหน้า `index-en.html` มีโครงสร้าง Navbar เหมือนกับ `index.html` เสมอ (5 เมนูหลักเท่ากัน ไม่ตกหล่นและไม่มีเมนูซ้ำซ้อน เช่น ห้ามมี `About Me` ซ้ำสองครั้ง) โดยเชื่อมโยงไปยัง `About Me` (about.html) และต้องไม่มีปุ่ม "Download CV" ปรากฏบน Header หรือ Drawer Menu
 
 ---
 
