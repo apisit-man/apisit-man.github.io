@@ -655,6 +655,17 @@
     if (elements.langLabel) elements.langLabel.textContent = state.lang === "th" ? "EN" : "TH";
     if (elements.langButton) elements.langButton.title = state.lang === "th" ? "สลับภาษา / Toggle to English" : "Switch to Thai (ภาษาไทย)";
 
+    // Sync hierarchical breadcrumb & brand links to active language
+    const isEn = state.lang === "en";
+    document.querySelectorAll('a[data-nav="home"], a.brand').forEach(a => {
+      a.setAttribute("href", isEn ? "../../index-en.html" : "../../index.html");
+    });
+    document.querySelectorAll('a[data-nav="tools"]').forEach(a => {
+      a.setAttribute("href", isEn ? "../../category-tools-en.html" : "../../category-tools.html");
+      const txt = a.querySelector('[data-i18n="nav.library"]');
+      if (txt) txt.textContent = isEn ? "Teaching Tools" : "เครื่องมือช่วยสอน";
+    });
+
     updateThemeButton();
     updateSpeedButton();
     updateFocusButton();
