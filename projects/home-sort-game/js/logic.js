@@ -67,11 +67,12 @@ const GameLogic = (() => {
   }
 
   function getResultHeading(correct, rounds) {
-    if (!rounds || rounds <= 0) return "ยังดีนะ! ลองอีกครั้ง 💪";
+    const en = typeof document !== "undefined" && document.documentElement.lang === "en";
+    if (!rounds || rounds <= 0) return en ? "Nice try! Try again 💪" : "ยังดีนะ! ลองอีกครั้ง 💪";
     const ratio = correct / rounds;
-    if (ratio >= 0.85) return "เยี่ยมมากเลย! 🎉";
-    if (ratio >= 0.6) return "ทำได้ดีมาก! 👍";
-    return "ยังดีนะ! ลองอีกครั้ง 💪";
+    if (ratio >= 0.85) return en ? "Awesome job! 🎉" : "เยี่ยมมากเลย! 🎉";
+    if (ratio >= 0.6) return en ? "Well done! 👍" : "ทำได้ดีมาก! 👍";
+    return en ? "Nice try! Try again 💪" : "ยังดีนะ! ลองอีกครั้ง 💪";
   }
 
   function getHighScoreKey(difficulty) {

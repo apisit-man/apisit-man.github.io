@@ -1,4 +1,5 @@
 (() => {
+  const isEn = typeof document !== "undefined" && document.documentElement.lang === "en";
   const $ = (id) => document.getElementById(id);
   const startScreen = $("startScreen");
   const gameScreen  = $("gameScreen");
@@ -164,7 +165,7 @@
       btn.type = "button";
       btn.className = "category-btn";
       btn.dataset.cat = cat;
-      btn.setAttribute("aria-label", `${info.name} (กดเลข ${keyNum})`);
+      btn.setAttribute("aria-label", isEn ? `${info.name} (Press ${keyNum})` : `${info.name} (กดเลข ${keyNum})`);
       btn.innerHTML = `<span class="cat-key" aria-hidden="true">${keyNum}</span><span class="cat-icon">${info.icon}</span>${info.name}`;
       btn.addEventListener("click", () => chooseCategory(cat));
       categoryButtons.appendChild(btn);
@@ -199,7 +200,7 @@
     state.attempts = 0;
     state.accepting = true;
     hintText.textContent = "";
-    feedback.textContent = "ดูภาพแล้วเลือกห้องนะ";
+    feedback.textContent = isEn ? "Look at the picture and pick a room" : "ดูภาพแล้วเลือกห้องนะ";
     card.classList.remove("correct", "wrong");
     card.style.transitionDuration = "0s";
     card.style.top = "76px";
@@ -238,10 +239,14 @@
     state.streak = 0;
     updateStreak();
     state.review.push(state.current);
-    feedback.textContent = `มาดูกันนะ ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
+    feedback.textContent = isEn
+      ? `Look! ${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}`
+      : `มาดูกันนะ ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
     hintText.textContent = state.current.hint;
     AudioHelper.wrong();
-    AudioHelper.speak(`${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
+    AudioHelper.speak(isEn
+      ? `${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}`
+      : `${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
     state.index += 1;
     setTimeout(nextCard, 1900);
   }
@@ -268,12 +273,18 @@
     // Streak feedback
     if (state.streak >= 3) {
       AudioHelper.streakSound(Math.min(state.streak, 6));
-      feedback.textContent = `🔥 ${state.streak} ข้อติดต่อกัน! ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
+      feedback.textContent = isEn
+        ? `🔥 ${state.streak} in a row! ${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}`
+        : `🔥 ${state.streak} ข้อติดต่อกัน! ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
     } else {
       AudioHelper.correct();
-      feedback.textContent = `เก่งมาก! ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
+      feedback.textContent = isEn
+        ? `Great job! ${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}`
+        : `เก่งมาก! ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
     }
-    AudioHelper.speak(`เก่งมาก ${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
+    AudioHelper.speak(isEn
+      ? `Great job! ${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}`
+      : `เก่งมาก ${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
 
     updateStatus();
     updateStreak();
@@ -291,17 +302,17 @@
     AudioHelper.wrong();
 
     if (state.attempts === 1) {
-      feedback.textContent = "ลองอีกครั้งนะ";
-      AudioHelper.speak("ลองอีกครั้งนะ");
+      feedback.textContent = isEn ? "Try again!" : "ลองอีกครั้งนะ";
+      AudioHelper.speak(isEn ? "Try again" : "ลองอีกครั้งนะ");
     } else if (state.attempts === 2) {
-      feedback.textContent = "มีคำใบ้ให้แล้วนะ";
+      feedback.textContent = isEn ? "Here is a hint!" : "มีคำใบ้ให้แล้วนะ";
       hintText.textContent = `💡 ${state.current.hint}`;
       AudioHelper.speak(state.current.hint);
     } else {
       freezeCard();
-      feedback.textContent = `คำตอบคือ ${CATEGORIES[state.current.category].name}`;
-      hintText.textContent = `✅ ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
-      AudioHelper.speak(`${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
+      feedback.textContent = isEn ? `Answer: ${CATEGORIES[state.current.category].name}` : `คำตอบคือ ${CATEGORIES[state.current.category].name}`;
+      hintText.textContent = isEn ? `✅ ${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}` : `✅ ${state.current.word} อยู่ใน${CATEGORIES[state.current.category].name}`;
+      AudioHelper.speak(isEn ? `${state.current.word} belongs in the ${CATEGORIES[state.current.category].name}` : `${state.current.word} อยู่ใน ${CATEGORIES[state.current.category].name}`);
     }
   }
 
@@ -375,10 +386,10 @@
 
     // Dynamic heading
     const heading = ratio >= 0.85
-      ? "เยี่ยมมากเลย! 🎉"
+      ? (isEn ? "Awesome job! 🎉" : "เยี่ยมมากเลย! 🎉")
       : ratio >= 0.6
-        ? "ทำได้ดีมาก! 👍"
-        : "ยังดีนะ! ลองอีกครั้ง 💪";
+        ? (isEn ? "Well done! 👍" : "ทำได้ดีมาก! 👍")
+        : (isEn ? "Nice try! Try again 💪" : "ยังดีนะ! ลองอีกครั้ง 💪");
     $("endHeading").textContent = heading;
 
     renderReview();
@@ -388,17 +399,19 @@
       AudioHelper.fanfare();
       setTimeout(spawnBigConfetti, 300);
     }
-    AudioHelper.speak(`${heading.replace(/[^ก-๙a-z\s]/gi, "")} ตอบถูก ${state.correct} จาก ${state.rounds} ข้อ`);
+    AudioHelper.speak(isEn
+      ? `${heading.replace(/[^a-z\s!]/gi, "")} You got ${state.correct} out of ${state.rounds} correct`
+      : `${heading.replace(/[^ก-๙a-z\s]/gi, "")} ตอบถูก ${state.correct} จาก ${state.rounds} ข้อ`);
   }
 
   function renderReview() {
     const reviewBox = $("reviewBox");
     const unique = [...new Map(state.review.map(item => [item.id, item])).values()];
     if (!unique.length) {
-      reviewBox.innerHTML = `<h3>เก่งมาก ตอบได้ครบทุกข้อเลย 🎉</h3>`;
+      reviewBox.innerHTML = isEn ? `<h3>Amazing! You got every single one right 🎉</h3>` : `<h3>เก่งมาก ตอบได้ครบทุกข้อเลย 🎉</h3>`;
       return;
     }
-    reviewBox.innerHTML = `<h3>ลองทบทวนอีกครั้ง</h3><div class="review-list">${unique.map(item => `
+    reviewBox.innerHTML = `<h3>${isEn ? "Let's review" : "ลองทบทวนอีกครั้ง"}</h3><div class="review-list">${unique.map(item => `
       <div class="review-item">
         <span class="emoji">${item.emoji}</span>
         <span><strong>${item.word}</strong> → ${CATEGORIES[item.category].icon} ${CATEGORIES[item.category].name}</span>

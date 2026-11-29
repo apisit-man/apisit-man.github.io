@@ -1,4 +1,5 @@
 const NS = "http://www.w3.org/2000/svg";
+const isEn = document.documentElement.lang === "en";
 
 let levels = [];
 
@@ -65,7 +66,7 @@ function generateRandomLevel(targetEdges) {
       });
 
       return {
-        title: `ปริศนา (${targetEdges} เส้น)`,
+        title: isEn ? `Puzzle (${targetEdges} Edges)` : `ปริศนา (${targetEdges} เส้น)`,
         nodes: nodes,
         edges: edges
       };
@@ -128,10 +129,14 @@ function renderLevel() {
   nextBtn.disabled = true;
   winModal.hidden = true;
   message.className = "message";
-  message.textContent = "แตะที่จุดเริ่มต้น แล้วลากต่อเนื่องไปตามเส้น";
+  message.textContent = isEn
+    ? "Tap a starting node, then drag continuously along the edges"
+    : "แตะที่จุดเริ่มต้น แล้วลากต่อเนื่องไปตามเส้น";
   currentTransformedLevel = levels[currentLevel];
   const l = currentTransformedLevel;
-  document.getElementById("levelTitle").textContent = `ด่านที่ ${currentLevel + 1} ${l.title}`;
+  document.getElementById("levelTitle").textContent = isEn
+    ? `Level ${currentLevel + 1}: ${l.title}`
+    : `ด่านที่ ${currentLevel + 1} ${l.title}`;
   document.getElementById("movesDone").textContent = "0";
   document.getElementById("movesTotal").textContent = l.edges.length;
   document.getElementById("attempts").textContent = attempts;
@@ -168,7 +173,7 @@ function beginAt(node){
   currentNode=node; dragging=true;
   nodeLayer.querySelectorAll(".node").forEach(n=>n.classList.remove("current"));
   nodeLayer.querySelector(`[data-node="${node}"]`)?.classList.add("current");
-  message.textContent="ลากต่อไปตามเส้นที่เชื่อมกัน";
+  message.textContent = isEn ? "Keep dragging along connected edges" : "ลากต่อไปตามเส้นที่เชื่อมกัน";
   playTone(420,.07);
 }
 function useEdge(edgeIndex,toNode){
@@ -194,7 +199,9 @@ function pointerDown(evt){
     if(usedEdges.size) {
       if(currentNode!==n) return;
       else {
-        fail("คุณยกมือไปแล้ว ต้องลากให้จบในครั้งเดียว (คลิกเริ่มใหม่)");
+        fail(isEn
+          ? "You lifted your finger! Draw the entire path in one stroke (click Retry)"
+          : "คุณยกมือไปแล้ว ต้องลากให้จบในครั้งเดียว (คลิกเริ่มใหม่)");
         return;
       }
     }
@@ -213,7 +220,7 @@ function pointerMove(evt){
     if(ei>=0 && !usedEdges.has(ei)){
       useEdge(ei,n);
     } else if(ei>=0 && usedEdges.has(ei)){
-      fail("เส้นนี้ถูกใช้แล้ว ลองเริ่มใหม่อีกครั้ง");
+      fail(isEn ? "This edge is already used! Try again" : "เส้นนี้ถูกใช้แล้ว ลองเริ่มใหม่อีกครั้ง");
     }
   }
 }
@@ -222,7 +229,7 @@ function pointerUp(evt){
   dragging=false;
   pointerGlow.setAttribute("cx",-100);
   if(usedEdges.size && usedEdges.size<currentTransformedLevel.edges.length){
-    fail("ยกมือแล้ว! ต้องลากต่อเนื่องโดยไม่ยกมือ");
+    fail(isEn ? "Lifted too early! Drag continuously without lifting" : "ยกมือแล้ว! ต้องลากต่อเนื่องโดยไม่ยกมือ");
   }
 }
 
@@ -247,7 +254,9 @@ function win(){
   pointerGlow.setAttribute("cx", -100);
   pointerGlow.setAttribute("cy", -100);
   message.className="message good";
-  message.textContent="สำเร็จ! คุณใช้ครบทุกเส้นโดยไม่ลากซ้ำ";
+  message.textContent = isEn
+    ? "Success! You traced every edge without repeating"
+    : "สำเร็จ! คุณใช้ครบทุกเส้นโดยไม่ลากซ้ำ";
   const isFinalLevel = currentLevel===levels.length-1;
   nextBtn.disabled=isFinalLevel;
   if(!completed.includes(currentLevel)){
@@ -267,12 +276,16 @@ function win(){
     const finalGroup = document.getElementById("winFinalGroup");
     if (isFinalLevel) {
       document.getElementById("winTitle").textContent = "🎉 Game Cleared! 🎉";
-      document.getElementById("winText").textContent = "สุดยอดนักคิด! คุณพิชิตครบทุกด่านของการผจญภัยรอบนี้แล้ว";
+      document.getElementById("winText").textContent = isEn
+        ? "Master thinker! You conquered every level in this adventure"
+        : "สุดยอดนักคิด! คุณพิชิตครบทุกด่านของการผจญภัยรอบนี้แล้ว";
       if (normalGroup) normalGroup.classList.add("hidden");
       if (finalGroup) finalGroup.classList.remove("hidden");
     } else {
-      document.getElementById("winTitle").textContent = "ยอดเยี่ยมมาก!";
-      document.getElementById("winText").textContent = `ผ่านด่านที่ ${currentLevel + 1} สำเร็จด้วยการลาก ${usedEdges.size} เส้น`;
+      document.getElementById("winTitle").textContent = isEn ? "Awesome!" : "ยอดเยี่ยมมาก!";
+      document.getElementById("winText").textContent = isEn
+        ? `Cleared Level ${currentLevel + 1} in ${usedEdges.size} edges`
+        : `ผ่านด่านที่ ${currentLevel + 1} สำเร็จด้วยการลาก ${usedEdges.size} เส้น`;
       if (normalGroup) normalGroup.classList.remove("hidden");
       if (finalGroup) finalGroup.classList.add("hidden");
     }
@@ -309,10 +322,11 @@ function updateLevelButtons(){
     b.classList.toggle("active", isCurrent);
     b.classList.toggle("completed", isCompleted && !isCurrent);
     b.setAttribute("aria-current", isCurrent ? "step" : "false");
+    const lvLabel = isEn ? `Lv ${i + 1}` : `ด่าน ${i + 1}`;
     if (isCompleted && !isCurrent) {
-      b.innerHTML = `<span>✓</span> <span>ด่าน ${i + 1}</span>`;
+      b.innerHTML = `<span>✓</span> <span>${lvLabel}</span>`;
     } else {
-      b.innerHTML = `<span>ด่าน ${i + 1}</span>`;
+      b.innerHTML = `<span>${lvLabel}</span>`;
     }
   });
 }
@@ -339,8 +353,12 @@ function showHint(){
   }
   message.className="message";
   message.textContent=odd.length===2
-    ? "คำใบ้: รูปนี้ควรเริ่มจากหนึ่งในจุดที่มีจำนวนเส้นเชื่อมเป็นเลขคี่"
-    : "คำใบ้: รูปนี้เริ่มที่จุดใดก็ได้ แต่ต้องวางแผนเส้นทางให้กลับมาครบ";
+    ? (isEn
+        ? "Hint: Start from a node with an odd number of connected edges"
+        : "คำใบ้: รูปนี้ควรเริ่มจากหนึ่งในจุดที่มีจำนวนเส้นเชื่อมเป็นเลขคี่")
+    : (isEn
+        ? "Hint: You can start at any node, just plan a closed loop"
+        : "คำใบ้: รูปนี้เริ่มที่จุดใดก็ได้ แต่ต้องวางแผนเส้นทางให้กลับมาครบ");
   playTone(760,.09);
 }
 
@@ -396,14 +414,14 @@ board.addEventListener("pointerup",pointerUp);
 board.addEventListener("pointercancel",pointerUp);
 
 document.getElementById("startOverBtn").onclick=()=>{
-  if(confirm("ต้องการเริ่มเล่นใหม่ตั้งแต่ด่าน 1 ใช่หรือไม่?")) {
+  if(confirm(isEn ? "Restart from Level 1?" : "ต้องการเริ่มเล่นใหม่ตั้งแต่ด่าน 1 ใช่หรือไม่?")) {
     startNewSession();
   }
 };
 const newSessionBtn = document.getElementById("newSessionBtn");
 if (newSessionBtn) {
   newSessionBtn.onclick = () => {
-    if (confirm("ต้องการสุ่มชุดด่านใหม่ทั้งหมด 5 ด่านใช่หรือไม่?")) {
+    if (confirm(isEn ? "Generate a new random set of 5 levels?" : "ต้องการสุ่มชุดด่านใหม่ทั้งหมด 5 ด่านใช่หรือไม่?")) {
       startNewSession();
     }
   };

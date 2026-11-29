@@ -342,7 +342,10 @@
 
   <!-- ── HEADER ── -->
   <header>
-    <a href="../../../index.html" class="logo" title="กลับหน้าแรก">🎨 CYBER LOGIC</a>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a href="../../../index.html" class="logo" data-nav="home" title="กลับหน้าแรก">🎨 CYBER LOGIC</a>
+      <a href="../../../category-logic.html" class="btn-icon" data-nav="logic" style="width:auto;padding:0 10px;font-size:0.8rem;font-weight:700;text-decoration:none;gap:5px" title="ตรรกะ &amp; โค้ดดิ้ง">🧩 <span data-nav-label="logic">ตรรกะ &amp; โค้ดดิ้ง</span></a>
+    </div>
     <div class="header-controls">
       <button class="btn-icon lang-btn" id="btn-lang" title="เปลี่ยนภาษา / Change Language">TH</button>
       <button class="btn-icon" id="btn-sound" title="เปิด/ปิดเสียง">🔊</button>
@@ -467,7 +470,8 @@ const i18n = {
     diff_hard: 'Hard',
   }
 };
-let lang = localStorage.getItem('cyber_logic_lang') || 'th';
+const urlLangParam = new URLSearchParams(window.location.search).get('lang');
+let lang = (urlLangParam === 'en' || urlLangParam === 'th') ? urlLangParam : (localStorage.getItem('cyber_logic_lang') || 'th');
 
 function applyLang() {
   document.documentElement.lang = lang;
@@ -923,5 +927,22 @@ document.addEventListener('DOMContentLoaded', init);
     });
   })();
 </script>
+
+  <script>
+    (function() {
+      function syncHierarchicalNav() {
+        const isEn = document.documentElement.lang === 'en' || new URLSearchParams(window.location.search).get('lang') === 'en';
+        document.querySelectorAll('a[data-nav="home"]').forEach(a => a.setAttribute('href', isEn ? '../../../index-en.html' : '../../../index.html'));
+        document.querySelectorAll('a[data-nav="logic"]').forEach(a => a.setAttribute('href', isEn ? '../../../category-logic-en.html' : '../../../category-logic.html'));
+        document.querySelectorAll('[data-nav-label="logic"]').forEach(el => el.textContent = isEn ? 'Logic & Coding' : 'ตรรกะ & โค้ดดิ้ง');
+        document.querySelectorAll('footer a[href$="index.html"], footer a[href$="index-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../../index-en.html' : '../../../index.html'));
+        document.querySelectorAll('footer a[href$="about.html"], footer a[href$="about-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../../about-en.html' : '../../../about.html'));
+        document.querySelectorAll('footer a[href$="sitemap.html"], footer a[href$="sitemap-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../../sitemap-en.html' : '../../../sitemap.html'));
+      }
+      new MutationObserver(syncHierarchicalNav).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      document.addEventListener('DOMContentLoaded', syncHierarchicalNav);
+      syncHierarchicalNav();
+    })();
+  </script>
 </body>
 </html>

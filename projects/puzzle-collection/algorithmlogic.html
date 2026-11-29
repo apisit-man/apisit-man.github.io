@@ -340,9 +340,13 @@
             <div class="logo">⚡ CYBER ROVER</div>
         </div>
         <div class="header-controls">
-            <a href="../../index.html" class="btn-header" title="กลับหน้าแรกพอร์ตโฟลิโอ">
+            <a href="../../index.html" class="btn-header" data-nav="home" title="กลับหน้าแรกพอร์ตโฟลิโอ">
                 <span>🏠</span>
                 <span class="hide-mobile" data-i18n="navHome">หน้าแรก</span>
+            </a>
+            <a href="../../category-logic.html" class="btn-header" data-nav="logic" title="ตรรกะ &amp; โค้ดดิ้ง">
+                <span>🧩</span>
+                <span class="hide-mobile" data-nav-label="logic">ตรรกะ &amp; โค้ดดิ้ง</span>
             </a>
             <button class="btn-header" id="btn-lang" onclick="toggleLanguage()" title="เปลี่ยนภาษา / Switch Language">
                 <span>🌐</span>
@@ -1213,5 +1217,22 @@
             loadLevel(startIdx);
         });
     </script>
+
+  <script>
+    (function() {
+      function syncHierarchicalNav() {
+        const isEn = document.documentElement.lang === 'en' || new URLSearchParams(window.location.search).get('lang') === 'en';
+        document.querySelectorAll('a[data-nav="home"]').forEach(a => a.setAttribute('href', isEn ? '../../index-en.html' : '../../index.html'));
+        document.querySelectorAll('a[data-nav="logic"]').forEach(a => a.setAttribute('href', isEn ? '../../category-logic-en.html' : '../../category-logic.html'));
+        document.querySelectorAll('[data-nav-label="logic"]').forEach(el => el.textContent = isEn ? 'Logic & Coding' : 'ตรรกะ & โค้ดดิ้ง');
+        document.querySelectorAll('footer a[href$="index.html"], footer a[href$="index-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../index-en.html' : '../../index.html'));
+        document.querySelectorAll('footer a[href$="about.html"], footer a[href$="about-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../about-en.html' : '../../about.html'));
+        document.querySelectorAll('footer a[href$="sitemap.html"], footer a[href$="sitemap-en.html"]').forEach(a => a.setAttribute('href', isEn ? '../../sitemap-en.html' : '../../sitemap.html'));
+      }
+      new MutationObserver(syncHierarchicalNav).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      document.addEventListener('DOMContentLoaded', syncHierarchicalNav);
+      syncHierarchicalNav();
+    })();
+  </script>
 </body>
 </html>

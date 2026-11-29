@@ -1,6 +1,8 @@
 const AudioHelper = (() => {
+  const isEn = typeof document !== "undefined" && document.documentElement.lang === "en";
   let enabled = true;
   let thaiVoice = null;
+  let enVoice = null;
   let _ctx = null;
 
   function isBrowser() {
@@ -26,8 +28,10 @@ const AudioHelper = (() => {
     try {
       const voices = window.speechSynthesis.getVoices() || [];
       thaiVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("th")) || null;
+      enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
     } catch (_) {
       thaiVoice = null;
+      enVoice = null;
     }
   }
 
@@ -61,10 +65,11 @@ const AudioHelper = (() => {
       }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "th-TH";
+      utter.lang = isEn ? "en-US" : "th-TH";
       utter.rate = rate;
       utter.pitch = 1.08;
-      if (thaiVoice) utter.voice = thaiVoice;
+      const targetVoice = isEn ? enVoice : thaiVoice;
+      if (targetVoice) utter.voice = targetVoice;
       window.speechSynthesis.speak(utter);
     } catch (_) {}
   }

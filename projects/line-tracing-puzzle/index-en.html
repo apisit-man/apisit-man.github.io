@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Path Puzzle | Hamiltonian Path & Graph Theory Game</title>
+    <meta name="description" content="Interactive Neon Path puzzle game for learning Hamiltonian Paths, Directed Graphs, Topological Sorting, and Computational Thinking.">
+    <link rel="stylesheet" href="style.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    <div id="game-container">
+        <header class="game-header">
+            <div class="header-utility-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 0.75rem; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 6px; color: #aaa;">
+                    <a href="../../index-en.html" style="color: #ccc; text-decoration: none;">🏠 Home</a>
+                    <span style="opacity: 0.5;">›</span>
+                    <a href="../../category-logic-en.html" style="color: #00ffcc; text-decoration: none; font-weight: 600;">🧩 Logic & Coding</a>
+                </nav>
+                <a href="index.html" class="icon-btn" title="เปลี่ยนเป็นภาษาไทย" style="text-decoration: none; width: auto; height: 28px; padding: 0 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; gap: 5px;">
+                    🇹🇭 TH
+                </a>
+            </div>
+            <div class="header-top-row">
+                <div class="header-side left">
+                    <a href="../../index-en.html" class="icon-btn" title="Back to Home">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </a>
+                    <button id="info-btn" class="icon-btn" title="How to Play & Graph Theory Concepts">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </button>
+                    <button id="graph-mode-btn" class="icon-btn" title="Toggle Vertex Degrees Analysis Mode [G]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="6" cy="18" r="3"/><line x1="6" y1="9" x2="6" y2="15"/><line x1="8.5" y1="18" x2="15.5" y2="18"/><line x1="8.12" y1="7.88" x2="15.88" y2="16.12"/></svg>
+                    </button>
+                    <button id="architect-btn" class="icon-btn" title="Graph Architect (Custom Level Builder) [M]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button id="euler-btn" class="icon-btn" title="Euler's Bridges Interactive Lab [E]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15c4-4 12-4 16 0M6 19v-4M18 19v-4M10 19v-3M14 19v-3"/></svg>
+                    </button>
+                </div>
+                
+                <div class="header-center">
+                    <h1 class="game-title" style="margin-bottom: 2px;">Neon Path</h1>
+                    <div style="font-size: 0.65rem; color: #00ffcc; text-align: center; letter-spacing: 0.5px; opacity: 0.9;">Coding & Algorithm Path-Tracing Puzzle</div>
+                </div>
+                
+                <div class="header-side right">
+                    <button id="sound-toggle-btn" class="icon-btn" title="Mute/Unmute Sound [V]">
+                        <svg id="sound-icon-on" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        <svg id="sound-icon-off" class="hidden" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    </button>
+                    <button id="fullscreen-btn" class="icon-btn" title="Fullscreen Mode for Classroom Display [F]">
+                        <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                        <svg id="fullscreen-exit-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </button>
+                    <div class="timer-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span id="timer-display">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-bottom-row">
+                <button id="undo-btn" class="action-btn small-btn" title="Undo 1 step (Z)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                    <span class="btn-text">Undo</span>
+                </button>
+
+                <button id="level-display" class="level-select-trigger" title="Select Level (L)">
+                    <span id="level-label">Level 1</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <button id="hint-btn" class="action-btn small-btn" title="Hint (H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+                    <span class="btn-text">Hint</span>
+                </button>
+
+                <button id="restart-btn" class="action-btn restart small-btn" title="Restart (R)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6M21.5 22v-6h-6"/><path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2"/></svg>
+                    <span class="btn-text">Restart</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Hamiltonian Progress HUD -->
+        <div class="progress-bar-container" aria-label="Path tracing progress">
+            <div class="level-meta-bar">
+                <span id="level-title-display" class="level-title-text">Level 1: The Corner Paradox</span>
+                <span id="concept-badge-display" class="concept-chip">Degree Heuristic</span>
+            </div>
+            <div class="progress-stats">
+                <span id="node-counter" class="stat-highlight">Visited: 0 / 0</span>
+                <span id="telemetry-counter" class="stat-telemetry">Moves: 0 • Undos: 0</span>
+                <span id="progress-percent" class="stat-percent">0%</span>
+            </div>
+            <div class="progress-bar-track">
+                <div id="path-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="board-wrapper">
+            <div id="grid"></div>
+        </div>
+
+        <!-- Socratic Graph Diagnostic Panel -->
+        <div id="diagnostic-panel" class="diagnostic-panel hidden">
+            <div class="diagnostic-header">
+                <div class="diagnostic-header-left">
+                    <span class="diagnostic-icon">🧠</span>
+                    <span id="diagnostic-title" class="diagnostic-title">Graph Theory Insight</span>
+                </div>
+                <button id="close-diagnostic-btn" class="close-diag-btn" title="Close diagnostic panel">✕</button>
+            </div>
+            <div id="diagnostic-body" class="diagnostic-body"></div>
+        </div>
+
+        <div class="desktop-kbd-hint">
+            <span>⌨️ Keyboard: Arrows / WASD = Move • Z = Undo • R = Restart • H = Hint • G = Graph Mode • L = Levels • M = Architect • E = Euler Lab • V = Sound • F = Fullscreen</span>
+        </div>
+
+        <div class="share-container">
+            <p class="share-title">Share with friends:</p>
+            <div class="share-buttons">
+                <button class="s-btn s-line" onclick="shareLine()">💬 Line</button>
+                <button class="s-btn s-ig" onclick="shareIG()">📸 IG</button>
+                <button class="s-btn s-fb" onclick="shareFB()">📘 Facebook</button>
+                <button class="s-btn s-copy" onclick="copyLink()">🔗 Copy Link</button>
+            </div>
+            <div id="copy-toast" class="toast">Link copied! (Ready to paste on IG)</div>
+        </div>
+
+        <!-- Level Select Modal -->
+        <div id="level-modal" class="hidden">
+            <div class="message-box level-modal-box">
+                <div class="level-modal-header">
+                    <h2 style="margin: 0; font-size: 1.4rem;">Select Level</h2>
+                    <button id="close-level-modal-btn" class="close-diag-btn" title="Close">✕</button>
+                </div>
+                <div id="level-grid-list" class="level-grid-list"></div>
+            </div>
+        </div>
+
+        <!-- Graph Architect / Custom Level Builder Modal -->
+        <div id="architect-modal" class="hidden">
+            <div class="message-box architect-modal-box">
+                <div class="architect-header">
+                    <div class="architect-header-title">
+                        <span style="font-size:1.15rem; font-weight:700; color:#00ffcc;">🛠️ Graph Architect</span>
+                        <div style="font-size:0.7rem; color:#aaa;">Build custom levels • Verify mathematical solvability • Share with friends</div>
+                    </div>
+                    <button id="close-architect-btn" class="close-diag-btn" title="Close">✕</button>
+                </div>
+
+                <div class="architect-controls">
+                    <div class="architect-tool-row">
+                        <span style="font-size:0.75rem; color:#aaa;">Grid Size:</span>
+                        <div class="arch-btn-group">
+                            <button class="arch-size-btn active" data-size="3">3×3</button>
+                            <button class="arch-size-btn" data-size="4">4×4</button>
+                            <button class="arch-size-btn" data-size="5">5×5</button>
+                        </div>
+                    </div>
+                    <div class="architect-palette">
+                        <button class="palette-btn active" data-tool="start" title="Start Cell">🟢 Start</button>
+                        <button class="palette-btn" data-tool="obstacle" title="Obstacle Wall">✕ Wall</button>
+                        <button class="palette-btn" data-tool="oneway" title="One-Way Arrow (Tap again to rotate)">➡️ One-Way</button>
+                        <button class="palette-btn" data-tool="waypoint" title="Sequential Waypoint">① Waypoint</button>
+                        <button class="palette-btn" data-tool="clear" title="Clear Cell">🧹 Clear</button>
+                    </div>
+                </div>
+
+                <div class="architect-grid-wrapper">
+                    <div id="architect-grid"></div>
+                </div>
+
+                <div id="architect-status" class="architect-status">
+                    Tap a cell to place a tool, or click "Verify Solvability"
+                </div>
+
+                <div class="architect-actions">
+                    <button id="verify-custom-btn" class="arch-action-btn verify-btn">🔍 Verify Solvability</button>
+                    <button id="play-custom-btn" class="arch-action-btn play-btn" disabled>🎮 Play Level</button>
+                    <button id="share-custom-btn" class="arch-action-btn share-btn" disabled>🔗 Share Link</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Euler's Bridges Interactive Lab Modal -->
+        <div id="euler-modal" class="hidden">
+            <div class="message-box euler-modal-box">
+                <div class="euler-modal-header">
+                    <div class="euler-modal-title">
+                        <span class="euler-icon">🌉</span>
+                        <div>
+                            <h2 style="margin: 0; font-size: 1.25rem;">Euler's Bridges Lab</h2>
+                            <div style="font-size: 0.72rem; color: #ffd700; opacity: 0.9;">Birth of Graph Theory: The Seven Bridges of Königsberg (1736)</div>
+                        </div>
+                    </div>
+                    <button id="close-euler-btn" class="close-level-btn" title="Close modal">✕</button>
+                </div>
+
+                <div class="euler-mode-tabs">
+                    <button id="euler-tab-konigsberg" class="euler-tab active">Königsberg (7 Bridges)</button>
+                    <button id="euler-tab-house" class="euler-tab">House of Euler (Envelope)</button>
+                </div>
+
+                <div class="euler-canvas-wrapper">
+                    <svg id="euler-svg" viewBox="0 0 440 260"></svg>
+                </div>
+
+                <div id="euler-status-box" class="euler-status-box"></div>
+
+                <div class="euler-actions">
+                    <button id="euler-toggle-bridge-btn" class="euler-action-btn toggle-bridge-btn">➕ Add 8th Bridge (Make Solvable)</button>
+                    <button id="euler-simulate-btn" class="euler-action-btn simulate-btn">▶ Simulate Eulerian Trail</button>
+                    <button id="euler-reset-btn" class="euler-action-btn reset-btn">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="message-overlay" class="hidden">
+            <div class="message-box victory-modal-box">
+                <div class="victory-header">
+                    <span class="victory-trophy">🏆</span>
+                    <h2 id="message-text">Level Cleared!</h2>
+                    <div id="time-taken-text" class="victory-time"></div>
+                </div>
+
+                <!-- Socratic Computational Thinking Reflection Card -->
+                <div id="reflection-container" class="reflection-container">
+                    <div class="reflection-header">
+                        <span class="reflection-tag">🧠 Computational Thinking Reflection</span>
+                    </div>
+                    <div id="reflection-question" class="reflection-question"></div>
+                    <div id="reflection-options" class="reflection-options"></div>
+                    <div id="reflection-feedback" class="reflection-feedback hidden"></div>
+                </div>
+
+                <div class="victory-actions">
+                    <div class="replay-control-group">
+                        <button id="replay-path-btn" class="replay-btn" title="Watch step-by-step path replay">▶ Replay Path</button>
+                        <button id="replay-speed-btn" class="replay-speed-btn" title="Adjust replay speed">1× Speed</button>
+                    </div>
+                    <button id="next-level-btn" class="next-level-btn">Next Level →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="info-overlay" class="hidden">
+            <div class="message-box">
+                <h2 style="margin-bottom:15px;">How to Play & Graph Theory Rules</h2>
+                <p style="color:#ddd; text-align:left; line-height:1.8; font-size:1.05rem; margin-bottom: 25px;">
+                    1. Tap/click and hold the <strong>pulsing pink cell</strong> to start tracing.<br>
+                    2. Draw a continuous neon path through <strong>100% of all empty cells</strong> (Hamiltonian Path).<br>
+                    3. Never cross <strong>obstacles (✕)</strong> or revisit any cell you have already traced.<br>
+                    4. <strong>Orange Arrows (One-Way Digraph):</strong> You may only exit this cell in the direction the arrow points.<br>
+                    5. <strong>Numbered Checkpoints ①, ②... (Waypoints):</strong> Must be visited in ascending numerical order (1 → 2 → 3...).<br>
+                    6. Drag backward along your path or press <strong>Undo (Z)</strong> to step back one cell.<br>
+                    7. On desktop: Use <strong>Arrow keys / WASD</strong> for fast, precise keyboard movement.<br>
+                    <br>
+                    <strong style="color:#00ffcc; font-size:1.05rem;">🎯 Mathematics & Computational Thinking Concepts:</strong><br>
+                    <span style="font-size: 0.95rem; color:#bbb; line-height: 1.6; display: inline-block; margin-top: 5px;">
+                        • <strong>Hamiltonian Path:</strong> Finding a path that visits every vertex in a graph exactly once.<br>
+                        • <strong>Directed Graphs:</strong> One-way edge constraints governing network flow.<br>
+                        • <strong>Topological Sorting & Checkpoints:</strong> Sequencing tasks with prerequisite ordering dependencies.<br>
+                        • <strong>Warnsdorff's Heuristic:</strong> Visiting vertices with the lowest degree first to avoid dead-end traps.
+                    </span>
+                </p>
+
+                <!-- Eulerian vs. Hamiltonian Discrete Mathematics Concept Card -->
+                <div class="euler-hamilton-comparison">
+                    <div class="comp-title">⚖️ Concept Summary: Eulerian Path vs. Hamiltonian Path</div>
+                    <div class="comp-cards">
+                        <div class="comp-card eulerian">
+                            <div class="comp-card-badge">Eulerian Path</div>
+                            <div class="comp-card-text">Traverses <strong>every edge</strong> in the graph exactly once without repeating an edge.</div>
+                            <div class="comp-card-stat">Complexity: <strong>O(E) (Tractable / Class P)</strong></div>
+                            <div class="comp-card-rule">Theorem: At most 2 vertices of odd degree</div>
+                        </div>
+                        <div class="comp-card hamiltonian">
+                            <div class="comp-card-badge">Hamiltonian Path (This Game!)</div>
+                            <div class="comp-card-text">Visits <strong>every vertex (cell)</strong> in the graph exactly once without revisiting.</div>
+                            <div class="comp-card-stat">Complexity: <strong>NP-Complete (Challenging)</strong></div>
+                            <div class="comp-card-rule">Requires Heuristics, Backtracking & Decomposition</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="close-info-btn">Got It!</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="game-footer">
+        <p>© 2026 Apisit Tongchai • Interactive EdTech Learning</p>
+        <p class="links" style="margin: 6px auto 0; font-size: 0.75rem; opacity: 0.85;"><a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../category-logic-en.html" style="color: inherit; text-decoration: underline;">Logic & Coding</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a></p>
+        <p class="sub-text" style="margin: 4px auto 0; font-size: 0.72rem; opacity: 0.65;">Developed to promote inquiry-based learning and conceptual understanding in STEM</p>
+    </footer>
+
+    <script src="script-en.js?v=1"></script>
+</body>
+</html>

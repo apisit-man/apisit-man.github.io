@@ -9,6 +9,8 @@
  * - Step-by-step animation sync
  */
 
+const _IS_EN = document.documentElement.lang === 'en';
+
 class CodeDiagnosticError extends Error {
   constructor(message, options = {}) {
     super(message);
@@ -66,11 +68,13 @@ class CodeInterpreter {
     if (missingParenStep) {
       const dist = missingParenStep[1];
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: คำสั่ง step ต้องใส่ตัวเลขในวงเล็บ เช่น \`step(${dist});\``,
+        _IS_EN
+          ? `Line ${lineNum}: The \`step\` command needs a number inside parentheses, e.g. \`step(${dist});\``
+          : `บรรทัดที่ ${lineNum}: คำสั่ง step ต้องใส่ตัวเลขในวงเล็บ เช่น \`step(${dist});\``,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น step(${dist});`,
+            label: _IS_EN ? `Fix to step(${dist});` : `แก้เป็น step(${dist});`,
             fromText: fullLine,
             toText: fullLine.replace(trimmed, `step(${dist});`)
           }
@@ -83,11 +87,13 @@ class CodeInterpreter {
     if (typoStep) {
       const count = typoStep[2] || '1';
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: ไม่พบคำสั่ง "${typoStep[1]}" คุณตั้งใจจะพิมพ์ว่า \`step\` ใช่ไหม?`,
+        _IS_EN
+          ? `Line ${lineNum}: Unknown command "${typoStep[1]}". Did you mean \`step\`?`
+          : `บรรทัดที่ ${lineNum}: ไม่พบคำสั่ง "${typoStep[1]}" คุณตั้งใจจะพิมพ์ว่า \`step\` ใช่ไหม?`,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น step(${count});`,
+            label: _IS_EN ? `Fix to step(${count});` : `แก้เป็น step(${count});`,
             fromText: fullLine,
             toText: fullLine.replace(new RegExp(typoStep[1], 'i'), 'step')
           }
@@ -100,11 +106,13 @@ class CodeInterpreter {
     if (typoTurtle) {
       const count = typoTurtle[2] || '1';
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: การสั่งออบเจกต์เต่าต้องใช้จุดคั่น เช่น \`turtle.step(${count});\``,
+        _IS_EN
+          ? `Line ${lineNum}: Turtle commands use dot notation, e.g. \`turtle.step(${count});\``
+          : `บรรทัดที่ ${lineNum}: การสั่งออบเจกต์เต่าต้องใช้จุดคั่น เช่น \`turtle.step(${count});\``,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น turtle.step(${count});`,
+            label: _IS_EN ? `Fix to turtle.step(${count});` : `แก้เป็น turtle.step(${count});`,
             fromText: fullLine,
             toText: fullLine.replace(trimmed, `turtle.step(${count});`)
           }
@@ -116,11 +124,13 @@ class CodeInterpreter {
     const typoLever = trimmed.match(/^(pulllever|pull_lever|lever\.pull|leverpull)\s*(?:\(\s*\))?;?$/i);
     if (typoLever) {
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: คำสั่งโยกสวิตช์เขียนว่า \`pullLever();\``,
+        _IS_EN
+          ? `Line ${lineNum}: The lever command is written as \`pullLever();\``
+          : `บรรทัดที่ ${lineNum}: คำสั่งโยกสวิตช์เขียนว่า \`pullLever();\``,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น pullLever();`,
+            label: _IS_EN ? `Fix to pullLever();` : `แก้เป็น pullLever();`,
             fromText: fullLine,
             toText: fullLine.replace(trimmed, `pullLever();`)
           }
@@ -132,11 +142,13 @@ class CodeInterpreter {
     const typoTurnLeft = trimmed.match(/^(turnleft|turn_left|turnLeftt)\s*(?:\(\s*\))?;?$/i);
     if (typoTurnLeft && typoTurnLeft[1] !== 'turnLeft') {
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: คำสั่งเลี้ยวซ้ายต้องใช้ตัว L พิมพ์ใหญ่ เป็น \`turnLeft();\``,
+        _IS_EN
+          ? `Line ${lineNum}: \`turnLeft()\` requires an uppercase 'L'.`
+          : `บรรทัดที่ ${lineNum}: คำสั่งเลี้ยวซ้ายต้องใช้ตัว L พิมพ์ใหญ่ เป็น \`turnLeft();\``,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น turnLeft();`,
+            label: _IS_EN ? `Fix to turnLeft();` : `แก้เป็น turnLeft();`,
             fromText: fullLine,
             toText: fullLine.replace(new RegExp(typoTurnLeft[1], 'i'), 'turnLeft()')
           }
@@ -147,11 +159,13 @@ class CodeInterpreter {
     const typoTurnRight = trimmed.match(/^(turnright|turn_right|turnRightt)\s*(?:\(\s*\))?;?$/i);
     if (typoTurnRight && typoTurnRight[1] !== 'turnRight') {
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: คำสั่งเลี้ยวขวาต้องใช้ตัว R พิมพ์ใหญ่ เป็น \`turnRight();\``,
+        _IS_EN
+          ? `Line ${lineNum}: \`turnRight()\` requires an uppercase 'R'.`
+          : `บรรทัดที่ ${lineNum}: คำสั่งเลี้ยวขวาต้องใช้ตัว R พิมพ์ใหญ่ เป็น \`turnRight();\``,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น turnRight();`,
+            label: _IS_EN ? `Fix to turnRight();` : `แก้เป็น turnRight();`,
             fromText: fullLine,
             toText: fullLine.replace(new RegExp(typoTurnRight[1], 'i'), 'turnRight()')
           }
@@ -164,11 +178,13 @@ class CodeInterpreter {
     if (typoRepeat) {
       const count = typoRepeat[2] || '3';
       return new CodeDiagnosticError(
-        `บรรทัดที่ ${lineNum}: ไม่พบคำสั่ง "${typoRepeat[1]}" คุณตั้งใจพิมพ์ว่า \`repeat(${count}) {\` ใช่ไหม?`,
+        _IS_EN
+          ? `Line ${lineNum}: Unknown command "${typoRepeat[1]}". Did you mean \`repeat(${count}) {\`?`
+          : `บรรทัดที่ ${lineNum}: ไม่พบคำสั่ง "${typoRepeat[1]}" คุณตั้งใจพิมพ์ว่า \`repeat(${count}) {\` ใช่ไหม?`,
         {
           line: lineNum,
           quickFix: {
-            label: `แก้เป็น repeat(${count}) {`,
+            label: _IS_EN ? `Fix to repeat(${count}) {` : `แก้เป็น repeat(${count}) {`,
             fromText: fullLine,
             toText: fullLine.replace(new RegExp(typoRepeat[1], 'i'), 'repeat')
           }
@@ -178,7 +194,9 @@ class CodeInterpreter {
 
     // Default unknown command error
     return new CodeDiagnosticError(
-      `บรรทัดที่ ${lineNum}: น้องลิงไม่รู้จักคำสั่ง "${trimmed}"\nคำสั่งที่ใช้ได้: step(n), turnLeft(), turnRight(), repeat(n), turtle.step(n), pullLever(), if (obstacleAhead())`,
+      _IS_EN
+        ? `Line ${lineNum}: Monkey doesn't recognize "${trimmed}".\nAvailable commands: step(n), turnLeft(), turnRight(), repeat(n), turtle.step(n), pullLever(), if (obstacleAhead())`
+        : `บรรทัดที่ ${lineNum}: น้องลิงไม่รู้จักคำสั่ง "${trimmed}"\nคำสั่งที่ใช้ได้: step(n), turnLeft(), turnRight(), repeat(n), turtle.step(n), pullLever(), if (obstacleAhead())`,
       { line: lineNum }
     );
   }
@@ -196,7 +214,9 @@ class CodeInterpreter {
       while (lineIdx < linesArr.length) {
         if (queue.length >= maxActions) {
           throw new CodeDiagnosticError(
-            `คำสั่งยาวเกินขีดจำกัดความปลอดภัย (${maxActions} สเต็ป) กรุณาตรวจสอบลูป`,
+            _IS_EN
+              ? `Program exceeded the safety limit (${maxActions} steps). Please check your loops.`
+              : `คำสั่งยาวเกินขีดจำกัดความปลอดภัย (${maxActions} สเต็ป) กรุณาตรวจสอบลูป`,
             { line: linesArr[lineIdx] ? (linesArr[lineIdx].origLine || 1) : 1 }
           );
         }
@@ -281,7 +301,9 @@ class CodeInterpreter {
           const count = parseInt(repeatMatch[1], 10);
           if (isNaN(count) || count <= 0) {
             throw new CodeDiagnosticError(
-              `บรรทัดที่ ${lineNum}: จำนวนรอบของ repeat ต้องเป็นตัวเลขมากกว่า 0 เช่น \`repeat(3)\``,
+              _IS_EN
+                ? `Line ${lineNum}: The repeat count must be a number greater than 0, e.g. \`repeat(3)\`.`
+                : `บรรทัดที่ ${lineNum}: จำนวนรอบของ repeat ต้องเป็นตัวเลขมากกว่า 0 เช่น \`repeat(3)\``,
               { line: lineNum }
             );
           }
@@ -317,10 +339,12 @@ class CodeInterpreter {
 
           if (openBraces > 0) {
             throw new CodeDiagnosticError(
-              `บรรทัดที่ ${lineNum}: ไม่พบเครื่องหมายปีกกาปิด '}' สำหรับคำสั่ง repeat`,
+              _IS_EN
+                ? `Line ${lineNum}: Missing closing brace '}' for the repeat block.`
+                : `บรรทัดที่ ${lineNum}: ไม่พบเครื่องหมายปีกกาปิด '}' สำหรับคำสั่ง repeat`,
               {
                 line: lineNum,
-                quickFix: { label: `เพิ่มปีกกาปิด '}'`, fromText: '', toText: '\n}', isAppend: true }
+                quickFix: { label: _IS_EN ? `Add closing brace '}'` : `เพิ่มปีกกาปิด '}'`, fromText: '', toText: '\n}', isAppend: true }
               }
             );
           }
@@ -404,7 +428,9 @@ class CodeInterpreter {
       this.actionsQueue = this.parse(code);
       if (this.actionsQueue.length === 0) {
         throw new CodeDiagnosticError(
-          'ยังไม่มีคำสั่งที่ทำงานได้ ลองพิมพ์ `step(1);` หรือคลิกปุ่มคำสั่งด่วนด้านล่างดูนะ',
+          _IS_EN
+            ? 'No executable commands found yet. Try typing `step(1);` or clicking a quick command button below.'
+            : 'ยังไม่มีคำสั่งที่ทำงานได้ ลองพิมพ์ `step(1);` หรือคลิกปุ่มคำสั่งด่วนด้านล่างดูนะ',
           { line: 1 }
         );
       }
@@ -469,7 +495,11 @@ class CodeInterpreter {
       } else {
         const remaining = this.stage.bananas.filter(b => !b.collected).length;
         if (callbacks.onIncomplete) {
-          callbacks.onIncomplete(`คำสั่งทำงานครบแล้ว แต่ยังเหลือกล้วยอีก ${remaining} ลูก ลองตรวจดูทิศทางและจำนวนก้าวอีกครั้งนะ!`);
+          callbacks.onIncomplete(
+            _IS_EN
+              ? `All commands finished, but ${remaining} banana${remaining === 1 ? '' : 's'} remain! Double-check your direction and step count.`
+              : `คำสั่งทำงานครบแล้ว แต่ยังเหลือกล้วยอีก ${remaining} ลูก ลองตรวจดูทิศทางและจำนวนก้าวอีกครั้งนะ!`
+          );
         }
       }
     } catch (err) {
@@ -523,7 +553,12 @@ class CodeInterpreter {
         if (targetX < 0 || targetX >= stage.cols || targetY < 0 || targetY >= stage.rows) {
           stage.sound.playHit();
           stage.triggerScreenShake();
-          resolve({ success: false, reason: '⚠️ น้องลิงเดินตกขอบแผนที่! ตรวจสอบทิศทางหรือจำนวนก้าวดูใหม่อีกครั้ง' });
+          resolve({
+            success: false,
+            reason: _IS_EN
+              ? '⚠️ Monkey stepped off the map! Check your direction or step count.'
+              : '⚠️ น้องลิงเดินตกขอบแผนที่! ตรวจสอบทิศทางหรือจำนวนก้าวดูใหม่อีกครั้ง'
+          });
           return;
         }
 
@@ -532,7 +567,12 @@ class CodeInterpreter {
         if (hitObstacle) {
           stage.sound.playHit();
           stage.triggerScreenShake();
-          resolve({ success: false, reason: '💥 โครม! น้องลิงเดินชนก้อนหิน ลองใช้ไม้บรรทัดวัดช่องแล้วหาทางเลี้ยวอ้อมนะ' });
+          resolve({
+            success: false,
+            reason: _IS_EN
+              ? '💥 Bonk! Monkey bumped into a rock. Use the ruler to measure tiles and find a way around.'
+              : '💥 โครม! น้องลิงเดินชนก้อนหิน ลองใช้ไม้บรรทัดวัดช่องแล้วหาทางเลี้ยวอ้อมนะ'
+          });
           return;
         }
 
@@ -541,7 +581,12 @@ class CodeInterpreter {
         if (hitGate) {
           stage.sound.playHit();
           stage.triggerScreenShake();
-          resolve({ success: false, reason: '🚪 ตึง! ประตูกลยังปิดล็อกอยู่ ต้องเดินไปโยกสวิตช์คันโยกเพื่อเปิดก่อนนะ' });
+          resolve({
+            success: false,
+            reason: _IS_EN
+              ? '🚪 Clank! The gate is still locked. Walk to the lever and pull it to open the gate first.'
+              : '🚪 ตึง! ประตูกลยังปิดล็อกอยู่ ต้องเดินไปโยกสวิตช์คันโยกเพื่อเปิดก่อนนะ'
+          });
           return;
         }
 
@@ -551,7 +596,12 @@ class CodeInterpreter {
         if (inWater && !hasTurtle) {
           stage.sound.playHit();
           stage.triggerScreenShake(12);
-          resolve({ success: false, reason: '🌊 ตู้ม! น้องลิงตกลงไปในน้ำ (ว่ายน้ำไม่เป็น) ต้องสั่งให้เพื่อนเต่าว่ายมาเป็นสะพานก่อน!' });
+          resolve({
+            success: false,
+            reason: _IS_EN
+              ? '🌊 Splash! Monkey fell into the water (monkeys cannot swim). Command the turtle to swim over as a bridge first!'
+              : '🌊 ตู้ม! น้องลิงตกลงไปในน้ำ (ว่ายน้ำไม่เป็น) ต้องสั่งให้เพื่อนเต่าว่ายมาเป็นสะพานก่อน!'
+          });
           return;
         }
 
@@ -564,7 +614,7 @@ class CodeInterpreter {
 
         const animateStep = (now) => {
           if (this.shouldStop) {
-            resolve({ success: false, reason: 'หยุดการทำงาน' });
+            resolve({ success: false, reason: _IS_EN ? 'Execution stopped' : 'หยุดการทำงาน' });
             return;
           }
           const progress = Math.min(1, (now - startTime) / baseDuration);
@@ -595,7 +645,7 @@ class CodeInterpreter {
 
         const animateTurn = (now) => {
           if (this.shouldStop) {
-            resolve({ success: false, reason: 'หยุดการทำงาน' });
+            resolve({ success: false, reason: _IS_EN ? 'Execution stopped' : 'หยุดการทำงาน' });
             return;
           }
           const progress = Math.min(1, (now - startTime) / (baseDuration * 0.8));
@@ -615,7 +665,7 @@ class CodeInterpreter {
       // Action: turtle.step()
       } else if (action.type === 'turtleStep') {
         if (stage.turtles.length === 0) {
-          resolve({ success: false, reason: 'ไม่มีเพื่อนเต่าในฉากนี้!' });
+          resolve({ success: false, reason: _IS_EN ? 'There is no turtle in this level!' : 'ไม่มีเพื่อนเต่าในฉากนี้!' });
           return;
         }
 
@@ -628,7 +678,7 @@ class CodeInterpreter {
         const targetY = turtle.y + dy;
 
         if (targetX < 0 || targetX >= stage.cols || targetY < 0 || targetY >= stage.rows) {
-          resolve({ success: false, reason: 'น้องเต่าว่ายติดขอบฉากแล้ว!' });
+          resolve({ success: false, reason: _IS_EN ? 'The turtle reached the edge of the stage!' : 'น้องเต่าว่ายติดขอบฉากแล้ว!' });
           return;
         }
 
@@ -640,7 +690,7 @@ class CodeInterpreter {
 
         const animateTurtle = (now) => {
           if (this.shouldStop) {
-            resolve({ success: false, reason: 'หยุดการทำงาน' });
+            resolve({ success: false, reason: _IS_EN ? 'Execution stopped' : 'หยุดการทำงาน' });
             return;
           }
           const progress = Math.min(1, (now - startTime) / baseDuration);
@@ -667,7 +717,12 @@ class CodeInterpreter {
         // Check if monkey is on or adjacent to a lever
         const nearLever = stage.levers.find(l => Math.abs(l.x - mx) <= 1 && Math.abs(l.y - my) <= 1);
         if (!nearLever) {
-          resolve({ success: false, reason: 'น้องลิงอยู่ไกลเกินไป! ต้องเดินไปใกล้คันโยกสวิตช์ก่อนถึงจะโยกได้' });
+          resolve({
+            success: false,
+            reason: _IS_EN
+              ? 'Monkey is too far away! Walk next to the lever switch before pulling it.'
+              : 'น้องลิงอยู่ไกลเกินไป! ต้องเดินไปใกล้คันโยกสวิตช์ก่อนถึงจะโยกได้'
+          });
           return;
         }
 

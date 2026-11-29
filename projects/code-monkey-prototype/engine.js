@@ -9,6 +9,8 @@
  * - Magnetic Snap Ruler 2.0
  */
 
+const IS_EN = document.documentElement.lang === 'en';
+
 class ParticleSystem {
   constructor() {
     this.particles = [];
@@ -244,8 +246,8 @@ class SoundEffects {
 const GAME_LEVELS = [
   {
     id: 1,
-    title: "ก้าวแรกของเจ้าจ๋อ (First Step)",
-    desc: "สั่งให้น้องลิงเดินหน้าตรงไปเก็บกล้วยแสนอร่อย",
+    title: IS_EN ? "Monkey's First Step" : "ก้าวแรกของเจ้าจ๋อ (First Step)",
+    desc: IS_EN ? "Command the monkey to walk straight ahead and collect the tasty banana." : "สั่งให้น้องลิงเดินหน้าตรงไปเก็บกล้วยแสนอร่อย",
     parLines: 1,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 1, y: 4, dir: 0 },
@@ -255,8 +257,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 1: ก้าวไปข้างหน้า\nstep(3);",
-    hints: {
+    initialCode: IS_EN ? "// Level 1: Step forward\nstep(3);" : "// ด่านที่ 1: ก้าวไปข้างหน้า\nstep(3);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: The monkey is already facing right. Just command it to step straight ahead.",
+      tier2: "🔍 Clue: Use the ruler 📏 to measure from the monkey to the banana—they are 3 tiles apart.",
+      tier3: "💻 Solution: Type `step(3);` and click Run Code!"
+    } : {
       tier1: "💡 แนวคิด: น้องลิงหันหน้าไปทางขวาอยู่แล้ว เพียงแค่สั่งให้ก้าวตรงไปข้างหน้า",
       tier2: "🔍 ชี้ทาง: ลองใช้ไม้บรรทัด 📏 ลากจากตัวลิงไปหากล้วย จะเห็นว่าห่างกัน 3 ช่องพอดี",
       tier3: "💻 โค้ดช่วย: พิมพ์ `step(3);` แล้วกดปุ่มรันโค้ดได้เลย!"
@@ -264,8 +270,8 @@ const GAME_LEVELS = [
   },
   {
     id: 2,
-    title: "เลี้ยวซ้ายเลี้ยวขวา (Turn & Walk)",
-    desc: "เดินหน้า 2 ก้าว เลี้ยวซ้าย แล้วเดินต่ออีก 2 ก้าวไปเก็บกล้วย",
+    title: IS_EN ? "Turn & Walk" : "เลี้ยวซ้ายเลี้ยวขวา (Turn & Walk)",
+    desc: IS_EN ? "Walk forward 2 steps, turn left, then walk 2 more steps to grab the banana." : "เดินหน้า 2 ก้าว เลี้ยวซ้าย แล้วเดินต่ออีก 2 ก้าวไปเก็บกล้วย",
     parLines: 3,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 2, y: 5, dir: 0 },
@@ -275,8 +281,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 2: เดินแล้วเลี้ยว\nstep(2);\nturnLeft();\nstep(2);",
-    hints: {
+    initialCode: IS_EN ? "// Level 2: Walk and turn\nstep(2);\nturnLeft();\nstep(2);" : "// ด่านที่ 2: เดินแล้วเลี้ยว\nstep(2);\nturnLeft();\nstep(2);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: The banana is up and to the right. You can't walk in a straight line—walk, then turn.",
+      tier2: "🔍 Clue: Walk 2 steps -> turn left with turnLeft() -> walk 2 more steps.",
+      tier3: "💻 Solution: Use these 3 lines:\nstep(2);\nturnLeft();\nstep(2);"
+    } : {
       tier1: "💡 แนวคิด: กล้วยอยู่ด้านบนขวา ไม่สามารถเดินเป็นเส้นตรงได้ ต้องเดินแล้วเลี้ยว",
       tier2: "🔍 ชี้ทาง: เดินหน้า 2 ก้าว -> หันซ้ายด้วย turnLeft() -> แล้วก้าวต่ออีก 2 ก้าว",
       tier3: "💻 โค้ดช่วย: ใส่โค้ด 3 บรรทัดนี้:\nstep(2);\nturnLeft();\nstep(2);"
@@ -284,8 +294,8 @@ const GAME_LEVELS = [
   },
   {
     id: 3,
-    title: "ทางตันหินขวาง (Obstacle Avoidance)",
-    desc: "มีก้อนหินยักษ์ขวางทางตรง! ต้องเดินเลี้ยวอ้อมเพื่อไปเก็บกล้วย",
+    title: IS_EN ? "Obstacle Avoidance" : "ทางตันหินขวาง (Obstacle Avoidance)",
+    desc: IS_EN ? "Giant rocks are blocking the straight path! Detour around them to reach the banana." : "มีก้อนหินยักษ์ขวางทางตรง! ต้องเดินเลี้ยวอ้อมเพื่อไปเก็บกล้วย",
     parLines: 7,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 1, y: 4, dir: 0 },
@@ -295,8 +305,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 3: วางแผนหลบสิ่งกีดขวาง\nstep(1);\nturnLeft();\nstep(2);\nturnRight();\nstep(3);\nturnRight();\nstep(2);",
-    hints: {
+    initialCode: IS_EN ? "// Level 3: Plan a detour around obstacles\nstep(1);\nturnLeft();\nstep(2);\nturnRight();\nstep(3);\nturnRight();\nstep(2);" : "// ด่านที่ 3: วางแผนหลบสิ่งกีดขวาง\nstep(1);\nturnLeft();\nstep(2);\nturnRight();\nstep(3);\nturnRight();\nstep(2);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: Three rocks block the direct path. Turn upward to go around them.",
+      tier2: "🔍 Clue: Step 1 -> Turn Left -> Step 2 -> Turn Right -> Step 3 -> Turn Right -> Step 2.",
+      tier3: "💻 Solution: Go around the top: `step(1); turnLeft(); step(2); turnRight(); step(3); turnRight(); step(2);`"
+    } : {
       tier1: "💡 แนวคิด: ทางตรงมีหินขวาง 3 ก้อน ให้เดินเลี้ยวขึ้นด้านบนเพื่ออ้อมผ่านหินไป",
       tier2: "🔍 ชี้ทาง: ก้าว 1 -> เลี้ยวซ้าย -> ก้าว 2 -> เลี้ยวขวา -> ก้าว 3 -> เลี้ยวขวา -> ก้าว 2",
       tier3: "💻 โค้ดช่วย: อ้อมขึ้นบน: `step(1); turnLeft(); step(2); turnRight(); step(3); turnRight(); step(2);`"
@@ -304,8 +318,8 @@ const GAME_LEVELS = [
   },
   {
     id: 4,
-    title: "พลังแห่งการวนซ้ำ (Looping Magic)",
-    desc: "มีกล้วย 3 ลูกเรียงกันเป็นระยะเท่าๆ กัน ใช้คำสั่ง repeat เพื่อเก็บทั้งหมด!",
+    title: IS_EN ? "Looping Magic" : "พลังแห่งการวนซ้ำ (Looping Magic)",
+    desc: IS_EN ? "Three bananas are spaced evenly in a row. Use the repeat loop to collect them all!" : "มีกล้วย 3 ลูกเรียงกันเป็นระยะเท่าๆ กัน ใช้คำสั่ง repeat เพื่อเก็บทั้งหมด!",
     parLines: 3,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 0, y: 3, dir: 0 },
@@ -318,8 +332,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 4: การวนซ้ำ (Loop)\nrepeat(3) {\n  step(2);\n}",
-    hints: {
+    initialCode: IS_EN ? "// Level 4: Repeating with a Loop\nrepeat(3) {\n  step(2);\n}" : "// ด่านที่ 4: การวนซ้ำ (Loop)\nrepeat(3) {\n  step(2);\n}",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: Each banana is evenly spaced 2 steps apart. Repeat the action 3 times.",
+      tier2: "🔍 Clue: Instead of typing step(2) three times, wrap it in `repeat(3) { ... }`.",
+      tier3: "💻 Solution: Use this code for 3 stars:\nrepeat(3) {\n  step(2);\n}"
+    } : {
       tier1: "💡 แนวคิด: ระยะระหว่างกล้วยแต่ละลูกเท่ากับ 2 ก้าวสม่ำเสมอ ใช้การทำซ้ำ 3 ครั้ง",
       tier2: "🔍 ชี้ทาง: แทนที่จะพิมพ์ step(2) สามครั้ง ให้ครอบด้วย `repeat(3) { ... }`",
       tier3: "💻 โค้ดช่วย: ใช้โค้ดนี้เพื่อคะแนน 3 ดาว:\nrepeat(3) {\n  step(2);\n}"
@@ -327,8 +345,8 @@ const GAME_LEVELS = [
   },
   {
     id: 5,
-    title: "เพื่อนเต่าพาข้ามน้ำ (Turtle Ride)",
-    desc: "มีแม่น้ำขวางอยู่! สั่งน้องเต่าด้วยคำสั่ง turtle.step(2) ให้ว่ายมาเป็นสะพาน แล้วก้าวข้ามไปหากล้วย",
+    title: IS_EN ? "Turtle Ride" : "เพื่อนเต่าพาข้ามน้ำ (Turtle Ride)",
+    desc: IS_EN ? "A river blocks your path! Command the turtle with turtle.step(2) to form a bridge, then walk across." : "มีแม่น้ำขวางอยู่! สั่งน้องเต่าด้วยคำสั่ง turtle.step(2) ให้ว่ายมาเป็นสะพาน แล้วก้าวข้ามไปหากล้วย",
     parLines: 2,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 1, y: 4, dir: 0 },
@@ -340,8 +358,12 @@ const GAME_LEVELS = [
     turtles: [{ x: 3, y: 2, dir: 1 }], // Facing down (1)
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 5: การสั่งออบเจกต์ (Object Method)\nturtle.step(2);\nstep(4);",
-    hints: {
+    initialCode: IS_EN ? "// Level 5: Object Method\nturtle.step(2);\nstep(4);" : "// ด่านที่ 5: การสั่งออบเจกต์ (Object Method)\nturtle.step(2);\nstep(4);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: Monkeys can't swim, but you can step onto the turtle's shell to cross the water.",
+      tier2: "🔍 Clue: Command the turtle to swim down 2 tiles to (3, 4), then walk the monkey forward 4 steps.",
+      tier3: "💻 Solution: `turtle.step(2);` followed by `step(4);`"
+    } : {
       tier1: "💡 แนวคิด: ลิงเดินลงน้ำไม่ได้ แต่สามารถเดินเหยียบบนหลังเต่าเพื่อข้ามน้ำได้",
       tier2: "🔍 ชี้ทาง: สั่งให้เต่าว่ายลงมา 2 ช่องที่ (3, 4) แล้วสั่งลิงเดินหน้า 4 ก้าว",
       tier3: "💻 โค้ดช่วย: `turtle.step(2);` ตามด้วย `step(4);`"
@@ -349,8 +371,8 @@ const GAME_LEVELS = [
   },
   {
     id: 6,
-    title: "สวิตช์และประตูกล (Switch & Gate)",
-    desc: "ประตูกลปิดกั้นทางอยู่! สั่งลิงเดินไปโยกคันโยกด้วย pullLever() เพื่อเปิดประตูแล้วเดินไปกินกล้วย",
+    title: IS_EN ? "Switch & Gate" : "สวิตช์และประตูกล (Switch & Gate)",
+    desc: IS_EN ? "A locked gate blocks the way! Walk to the lever and call pullLever() to open the gate, then grab the banana." : "ประตูกลปิดกั้นทางอยู่! สั่งลิงเดินไปโยกคันโยกด้วย pullLever() เพื่อเปิดประตูแล้วเดินไปกินกล้วย",
     parLines: 5,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 1, y: 4, dir: 0 },
@@ -360,8 +382,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [{ x: 2, y: 2, pulled: false }],
     gates: [{ x: 4, y: 4, open: false }],
-    initialCode: "// ด่านที่ 6: เหตุการณ์และเงื่อนไข (Trigger Event)\nstep(1);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(5);",
-    hints: {
+    initialCode: IS_EN ? "// Level 6: Trigger Event\nstep(1);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(5);" : "// ด่านที่ 6: เหตุการณ์และเงื่อนไข (Trigger Event)\nstep(1);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(5);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: Pull the lever at the top to automatically open the gate blocking your path.",
+      tier2: "🔍 Clue: Walk to the lever at (2, 2), call `pullLever();`, then return and pass through the gate.",
+      tier3: "💻 Solution: Walk to the lever -> turn around -> walk through the open gate to the banana."
+    } : {
       tier1: "💡 แนวคิด: สับคันโยกที่อยู่ด้านบน ประตูรั้วที่ขวางทางจะเปิดออกอัตโนมัติ",
       tier2: "🔍 ชี้ทาง: เดินไปที่สวิตช์คันโยก (2, 2) เรียก `pullLever();` แล้วเดินกลับมาเข้าประตู",
       tier3: "💻 โค้ดช่วย: ก้าวไปสับคันโยก -> หันกลับ -> เดินทะลุประตูที่เปิดแล้วไปหากล้วย"
@@ -369,8 +395,8 @@ const GAME_LEVELS = [
   },
   {
     id: 7,
-    title: "ระบบเซนเซอร์ตรวจจับ (Conditionals: if-else)",
-    desc: "ใช้คำสั่ง if (obstacleAhead()) ตรวจสอบว่าข้างหน้ามีหินขวางหรือไม่ ถ้ามีให้เลี้ยวหลบ!",
+    title: IS_EN ? "Conditionals: if-else" : "ระบบเซนเซอร์ตรวจจับ (Conditionals: if-else)",
+    desc: IS_EN ? "Use if (obstacleAhead()) to check if a rock is in front of you. If so, turn to avoid it!" : "ใช้คำสั่ง if (obstacleAhead()) ตรวจสอบว่าข้างหน้ามีหินขวางหรือไม่ ถ้ามีให้เลี้ยวหลบ!",
     parLines: 7,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 1, y: 4, dir: 0 },
@@ -380,8 +406,12 @@ const GAME_LEVELS = [
     turtles: [],
     levers: [],
     gates: [],
-    initialCode: "// ด่านที่ 7: การตัดสินใจเชิงตรรกะ (if-else)\nstep(1);\nif (obstacleAhead()) {\n  turnLeft();\n  step(2);\n  turnRight();\n  step(3);\n  turnRight();\n  step(2);\n}",
-    hints: {
+    initialCode: IS_EN ? "// Level 7: Conditional Logic (if-else)\nstep(1);\nif (obstacleAhead()) {\n  turnLeft();\n  step(2);\n  turnRight();\n  step(3);\n  turnRight();\n  step(2);\n}" : "// ด่านที่ 7: การตัดสินใจเชิงตรรกะ (if-else)\nstep(1);\nif (obstacleAhead()) {\n  turnLeft();\n  step(2);\n  turnRight();\n  step(3);\n  turnRight();\n  step(2);\n}",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: `if (obstacleAhead())` checks the tile directly in front of the monkey.",
+      tier2: "🔍 Clue: Step forward 1 tile, then use `if` to check whether a rock is blocking the way.",
+      tier3: "💻 Solution: Detect the rock, then detour upward around it to reach the banana."
+    } : {
       tier1: "💡 แนวคิด: คำสั่ง if (obstacleAhead()) จะตรวจสอบช่องตรงหน้าของน้องลิงทันที",
       tier2: "🔍 ชี้ทาง: เดินหน้า 1 ก้าวแล้วใช้ if เพื่อตรวจสอบว่ามีหินขวางอยู่หรือไม่",
       tier3: "💻 โค้ดช่วย: ตรวจสอบหิน แล้วสั่งให้อ้อมขึ้นด้านบนผ่านหินไปหากล้วย"
@@ -389,8 +419,8 @@ const GAME_LEVELS = [
   },
   {
     id: 8,
-    title: "ภารกิจผสมผสาน (The Grand Finale 🏆)",
-    desc: "บูรณาการทุกทักษะ: ข้ามแม่น้ำด้วยเพื่อนเต่า และเปิดประตูกลเพื่อคว้ากล้วยทองคำ!",
+    title: IS_EN ? "The Grand Finale 🏆" : "ภารกิจผสมผสาน (The Grand Finale 🏆)",
+    desc: IS_EN ? "Combine all your skills: cross the river with the turtle and open the gate to claim the golden banana!" : "บูรณาการทุกทักษะ: ข้ามแม่น้ำด้วยเพื่อนเต่า และเปิดประตูกลเพื่อคว้ากล้วยทองคำ!",
     parLines: 8,
     gridSize: { cols: 8, rows: 8 },
     monkey: { x: 0, y: 4, dir: 0 },
@@ -400,8 +430,12 @@ const GAME_LEVELS = [
     turtles: [{ x: 2, y: 2, dir: 1 }],
     levers: [{ x: 3, y: 2, pulled: false }],
     gates: [{ x: 5, y: 4, open: false }],
-    initialCode: "// ด่านที่ 8: ภารกิจรวมพลัง\nturtle.step(2);\nstep(3);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(4);",
-    hints: {
+    initialCode: IS_EN ? "// Level 8: Combined Mission\nturtle.step(2);\nstep(3);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(4);" : "// ด่านที่ 8: ภารกิจรวมพลัง\nturtle.step(2);\nstep(3);\nturnLeft();\nstep(2);\npullLever();\nturnLeft();\nturnLeft();\nstep(2);\nturnLeft();\nstep(4);",
+    hints: IS_EN ? {
+      tier1: "💡 Idea: 1. Move the turtle to bridge the river. 2. Walk up and pull the lever. 3. Pass through the open gate.",
+      tier2: "🔍 Clue: `turtle.step(2);` -> cross the river -> turn up to pull the lever -> walk through the gate.",
+      tier3: "💻 Solution: Plan in 3 stages: Turtle bridge -> Pull lever -> Collect the golden banana!"
+    } : {
       tier1: "💡 แนวคิด: 1. ให้เต่าว่ายน้ำมาเป็นสะพาน 2. เดินไปโยกคันโยก 3. เดินผ่านประตูไปเอากล้วย",
       tier2: "🔍 ชี้ทาง: turtle.step(2); -> ลิงเดินข้ามน้ำ -> เลี้ยวขึ้นไปสับคันโยก -> เดินทะลุประตู",
       tier3: "💻 โค้ดช่วย: วางแผนเป็น 3 ขั้นตอน: เต่าว่ายน้ำ -> สับคันโยก -> เก็บกล้วยทองคำ!"
@@ -602,8 +636,8 @@ class GameStage {
 
   exportLevelJSON() {
     const data = {
-      title: "ด่านที่สร้างเอง (Custom Level)",
-      desc: "เก็บกล้วยให้ครบเพื่อชนะภารกิจ!",
+      title: IS_EN ? "Custom Level" : "ด่านที่สร้างเอง (Custom Level)",
+      desc: IS_EN ? "Collect all bananas to win the mission!" : "เก็บกล้วยให้ครบเพื่อชนะภารกิจ!",
       parLines: 4,
       gridSize: { cols: this.cols, rows: this.rows },
       monkey: { x: this.monkey.x, y: this.monkey.y, dir: this.monkey.dir },
@@ -613,8 +647,12 @@ class GameStage {
       turtles: this.turtles.map(t => ({ x: t.x, y: t.y, dir: t.dir })),
       levers: this.levers.map(l => ({ x: l.x, y: l.y })),
       gates: this.gates.map(g => ({ x: g.x, y: g.y })),
-      initialCode: "// โค้ดสำหรับด่านของคุณ\nstep(1);",
-      hints: {
+      initialCode: IS_EN ? "// Code for your custom level\nstep(1);" : "// โค้ดสำหรับด่านของคุณ\nstep(1);",
+      hints: IS_EN ? {
+        tier1: "💡 Check the target positions and write your commands.",
+        tier2: "🔍 Use the ruler tool to count the steps.",
+        tier3: "💻 Plan your path step by step."
+      } : {
         tier1: "💡 ดูตำแหน่งของเป้าหมายแล้วเขียนคำสั่ง",
         tier2: "🔍 ใช้เครื่องมือวัดระยะช่วยนับจำนวนก้าว",
         tier3: "💻 วางแผนเส้นทางทีละขั้นตอน"
@@ -633,7 +671,7 @@ class GameStage {
       this.resetLevelState();
       return true;
     } catch (err) {
-      alert('รูปแบบรหัสด่าน JSON ไม่ถูกต้อง: ' + err.message);
+      alert((IS_EN ? 'Invalid level JSON format: ' : 'รูปแบบรหัสด่าน JSON ไม่ถูกต้อง: ') + err.message);
       return false;
     }
   }
@@ -669,7 +707,12 @@ class GameStage {
     const dy = Math.abs(this.rulerCurrent.y - this.rulerStart.y);
     const dist = dx + dy;
 
-    hud.innerHTML = `
+    hud.innerHTML = IS_EN ? `
+      <span>📏 Distance: <strong>${dist}</strong> step${dist === 1 ? '' : 's'}</span>
+      <button id="btnInsertStep" class="ruler-insert-btn" title="Click to insert step(${dist}) into your code">
+        + Insert step(${dist})
+      </button>
+    ` : `
       <span>📏 ระยะทาง: <strong>${dist}</strong> ก้าว</span>
       <button id="btnInsertStep" class="ruler-insert-btn" title="คลิกเพื่อแทรกคำสั่ง step(${dist}) ในโค้ด">
         + แทรก step(${dist})
@@ -863,7 +906,7 @@ class GameStage {
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('🛠️ โหมดสร้างด่าน', 70, 22);
+      ctx.fillText(IS_EN ? '🛠️ Maker Mode' : '🛠️ โหมดสร้างด่าน', 70, 22);
     }
 
     ctx.restore();
@@ -1156,13 +1199,14 @@ class GameStage {
     ctx.fillStyle = '#0f172a';
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 2;
-    ctx.fillRect(mx - 28, my - 14, 56, 28);
-    ctx.strokeRect(mx - 28, my - 14, 56, 28);
+    const boxW = IS_EN ? 68 : 56;
+    ctx.fillRect(mx - boxW / 2, my - 14, boxW, 28);
+    ctx.strokeRect(mx - boxW / 2, my - 14, boxW, 28);
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 13px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${steps} ก้าว`, mx, my);
+    ctx.fillText(IS_EN ? `${steps} step${steps === 1 ? '' : 's'}` : `${steps} ก้าว`, mx, my);
   }
 }
