@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ferrari 10 Iconic Models 3D | Automotive Engineering &amp; STEM Education - Dr. Apisit Tongchai</title>
+  <meta name="description" content="Interactive 3D simulation of 10 legendary Ferrari supercars (SF90, LaFerrari, F40, Enzo, Testarossa, 458, 250 GTO &amp; more) featuring powertrain X-Ray, active aerodynamics, and a 0-60 launch simulator.">
+  <meta name="keywords" content="Ferrari 3D, Ferrari SF90 Stradale, LaFerrari, Ferrari F40, Ferrari Enzo, Testarossa, 458 Italia, 250 GTO, STEM Education, Dr. Apisit Tongchai, Three.js, Automotive Engineering">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <meta name="theme-color" content="#07090e">
+  <link rel="apple-touch-icon" href="preview.png">
+  <link rel="canonical" href="https://apisit-man.github.io/applications/ferrari-sf90/index-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/applications/ferrari-sf90/index.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/applications/ferrari-sf90/index-en.html">
+  <meta property="og:title" content="Ferrari 10 Iconic Models 3D | Automotive Engineering &amp; STEM Education - Dr. Apisit Tongchai">
+  <meta property="og:description" content="Explore in-depth 3D models of 10 legendary Ferrari supercars with Hybrid/V12 powertrain X-Ray, wind tunnel aerodynamics, and a 0-60 acceleration simulator.">
+  <meta property="og:image" content="https://apisit-man.github.io/applications/ferrari-sf90/preview.png">
+  <meta property="og:url" content="https://apisit-man.github.io/applications/ferrari-sf90/index-en.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ferrari 10 Iconic Models 3D Showcase - Dr. Apisit Tongchai">
+  <meta name="twitter:description" content="Interactive 3D WebGL Ferrari Showcase: SF90, LaFerrari, F40, Enzo, Testarossa, 458, 250 GTO &amp; more with STEM engineering telemetry.">
+  <meta name="twitter:image" content="https://apisit-man.github.io/applications/ferrari-sf90/preview.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@400;600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen Overlay -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <div id="loading-text" class="loading-text">INITIALIZING FERRARI 3D SHOWCASE (10 ICONIC MODELS)...</div>
+  </div>
+
+  <!-- WebGL 3D Canvas -->
+  <div id="canvas-container" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+
+  <!-- Application UI Overlays -->
+  <div class="app-ui">
+    
+    <!-- Top Group: Navigation Bar & Mode Switcher -->
+    <div class="top-bar-container">
+      <header class="top-nav interactive">
+        <div class="brand-group">
+          <!-- Back Links Group -->
+          <div class="nav-back-group">
+            <!-- Return to Homepage -->
+            <a href="../../index-en.html" class="btn-back-home" title="Return to Dr. Apisit Tongchai Portfolio Home" aria-label="Back to Home">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+              <span class="back-btn-text">Home</span>
+            </a>
+
+            <!-- Return to STEM / Innovations Media Section -->
+            <a href="../../index-en.html?category=science#innovations" class="btn-back-home btn-back-media" title="Return to STEM &amp; Science Innovations Media Repository" aria-label="Back to STEM Media">
+              <span class="nav-btn-icon">🚀</span>
+              <span class="back-btn-text">STEM Media</span>
+            </a>
+          </div>
+
+          <div class="model-picker-container">
+            <button id="btn-prev-model" class="model-nav-arrow" title="Previous Ferrari Model" aria-label="Previous Ferrari Model">◀</button>
+            <button id="btn-model-picker" class="model-picker-trigger" title="Click to choose from 10 iconic Ferrari models">
+              <div class="car-title-box">
+                <div class="car-badge-row">
+                  <span id="header-car-badge" class="phev-badge">PHEV HYBRID</span>
+                  <span id="header-car-year" class="car-year">2021 PRODUCTION</span>
+                  <span class="picker-indicator">10 MODELS ▾</span>
+                </div>
+                <h1 id="header-car-title" class="car-title">FERRARI <span>SF90</span> STRADALE</h1>
+              </div>
+            </button>
+            <button id="btn-next-model" class="model-nav-arrow" title="Next Ferrari Model" aria-label="Next Ferrari Model">▶</button>
+          </div>
+        </div>
+
+        <!-- Quick Specs Ribbon (Center) -->
+        <div class="specs-ribbon glass-panel">
+          <div class="spec-item">
+            <span id="spec-hp-val" class="spec-val" style="color: #ff2800;">986 HP</span>
+            <span id="spec-hp-lbl" class="spec-lbl">Combined</span>
+          </div>
+          <div class="spec-sep"></div>
+          <div class="spec-item">
+            <span id="spec-engine-val" class="spec-val">4.0L V8</span>
+            <span id="spec-engine-lbl" class="spec-lbl">Twin-Turbo</span>
+          </div>
+          <div class="spec-sep"></div>
+          <div class="spec-item">
+            <span id="spec-motors-val" class="spec-val" style="color: #00e5ff;">3 MOTORS</span>
+            <span id="spec-motors-lbl" class="spec-lbl">Electric e-4WD</span>
+          </div>
+          <div class="spec-sep"></div>
+          <div class="spec-item">
+            <span id="spec-accel-val" class="spec-val" style="color: #f8cc00;">2.5s</span>
+            <span id="spec-accel-lbl" class="spec-lbl">0-60 MPH</span>
+          </div>
+          <div class="spec-sep"></div>
+          <div class="spec-item">
+            <span id="spec-speed-val" class="spec-val">211 MPH</span>
+            <span id="spec-speed-lbl" class="spec-lbl">Top Speed</span>
+          </div>
+        </div>
+
+        <!-- Actions (Right) -->
+        <div class="top-actions">
+          <button id="btn-hotspots-toggle" class="icon-btn active" title="Toggle 3D Hotspot Labels (H)" aria-label="Hotspots Toggle">
+            🏷️
+          </button>
+
+          <button id="btn-audio-toggle" class="icon-btn" title="Toggle Authentic Ferrari Exhaust Sound (M)" aria-label="Audio Mute Toggle">
+            🔇
+          </button>
+
+          <button id="btn-rotate-toggle" class="icon-btn" title="Toggle Auto-Rotation (R)" aria-label="Auto Rotate Toggle">
+            🔄
+          </button>
+
+          <button id="btn-fullscreen-toggle" class="icon-btn" title="Full Screen (F)" aria-label="Full screen Toggle">
+            <span class="fs-icon">⛶</span>
+          </button>
+
+          <button id="btn-help-modal" class="icon-btn" title="Keyboard Shortcuts &amp; Help (?)" aria-label="Keyboard Shortcuts and Help">
+            ⌨️
+          </button>
+        </div>
+      </header>
+
+      <!-- Interactive Mode Switcher (Floating Under Header) -->
+      <div class="mode-nav-wrap interactive">
+        <nav class="mode-nav glass-panel" aria-label="Showcase Modes">
+          <button class="mode-btn active" data-mode="showroom">
+            <span>🏎️</span>
+            <span>Showroom 360°</span>
+          </button>
+          <button class="mode-btn" data-mode="xray">
+            <span>⚡</span>
+            <span id="btn-mode-xray-text">PHEV X-Ray</span>
+          </button>
+          <button class="mode-btn" data-mode="aero">
+            <span>💨</span>
+            <span>Wind Tunnel Aero</span>
+          </button>
+          <button class="mode-btn" data-mode="launch">
+            <span>⏱️</span>
+            <span>0-60 Launch</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Left Camera Angle Quick-Jump Dock -->
+    <aside class="camera-dock glass-panel interactive" aria-label="Camera Presets">
+      <button class="cam-btn active" data-cam="iso">
+        <span>¾</span>
+        <span class="cam-tooltip">Isometric Orbit</span>
+      </button>
+      <button class="cam-btn" data-cam="front">
+        <span>F</span>
+        <span class="cam-tooltip">Front Aggressive Stance</span>
+      </button>
+      <button class="cam-btn" data-cam="side">
+        <span>S</span>
+        <span class="cam-tooltip">Aerodynamic Profile</span>
+      </button>
+      <button class="cam-btn" data-cam="rear">
+        <span>B</span>
+        <span class="cam-tooltip">Rear Diffuser &amp; Wing</span>
+      </button>
+      <button class="cam-btn" data-cam="top">
+        <span>T</span>
+        <span class="cam-tooltip">Top-Down Downforce View</span>
+      </button>
+    </aside>
+
+    <!-- 3D Hotspot Badges Container (Projected dynamically into 2D screen coordinates) -->
+    <div id="hotspots-container"></div>
+
+    <!-- Bottom Control Shelf / Configurator -->
+    <footer class="bottom-shelf interactive">
+      <div id="shelf-controls" class="shelf-panel glass-panel">
+        
+        <!-- Interactive Ferrari Bespoke Customizer (Visible in Showroom Mode) -->
+        <div id="color-swatch-group" class="control-group customizer-shelf">
+          <!-- Component Target Tabs -->
+          <div class="customizer-tabs" role="tablist" aria-label="Component Customization">
+            <button type="button" class="customizer-tab active" data-target="paint" id="tab-customizer-paint" title="Customize Body Paint">
+              <span>🎨 Body</span>
+            </button>
+            <button type="button" class="customizer-tab" data-target="caliper" id="tab-customizer-caliper" title="Customize Brembo Brake Calipers">
+              <span>🛑 Calipers</span>
+            </button>
+            <button type="button" class="customizer-tab" data-target="rim" id="tab-customizer-rim" title="Customize Wheel Rims">
+              <span>🔘 Rims</span>
+            </button>
+          </div>
+
+          <div class="customizer-sep"></div>
+
+          <!-- Dynamic Swatches Row -->
+          <div id="swatches-container" class="swatch-group" aria-label="Preset Colors">
+            <!-- Dynamically populated by JS for active target -->
+          </div>
+
+          <div class="customizer-sep"></div>
+
+          <!-- Custom Color Picker (Any Color via Color Wheel) -->
+          <div class="custom-color-control">
+            <label class="custom-picker-btn" for="custom-color-input" title="Click to Pick Any Custom Color">
+              <input type="color" id="custom-color-input" value="#e61d24" aria-label="Custom color picker">
+              <span class="custom-picker-rainbow"></span>
+              <span class="custom-picker-label">Custom Color...</span>
+            </label>
+            <span id="active-color-name" class="active-color-badge">Rosso Corsa (#e61d24)</span>
+          </div>
+
+          <!-- Reset Factory Button -->
+          <button type="button" id="btn-reset-color" class="btn-reset-custom" title="Reset to Factory Colors">
+            <span>↺ Reset</span>
+          </button>
+        </div>
+
+        <!-- Aerodynamic Telemetry & Active Flap HUD (Visible in Aero Mode) -->
+        <div id="aero-telemetry-shelf" class="control-group aero-telemetry-shelf" style="display: none;">
+          <!-- Telemetry Stats Group -->
+          <div class="aero-metrics-row">
+            <div class="aero-metric-item">
+              <span class="aero-metric-label">TOTAL DOWNFORCE</span>
+              <div class="aero-metric-val"><span id="aero-downforce-val">390</span> <span class="aero-metric-unit">KG</span></div>
+              <span class="aero-metric-sub" id="aero-speed-label">@ 250 KM/H</span>
+            </div>
+
+            <div class="aero-divider"></div>
+
+            <div class="aero-metric-item">
+              <span class="aero-metric-label">BALANCE (F:R)</span>
+              <div class="aero-metric-val" id="aero-balance-val">40 : 60</div>
+              <span class="aero-metric-sub" id="aero-balance-kg">156 KG : 234 KG</span>
+            </div>
+
+            <div class="aero-divider"></div>
+
+            <div class="aero-metric-item">
+              <span class="aero-metric-label">DRAG COEFF (Cd)</span>
+              <div class="aero-metric-val" id="aero-cd-val">0.355</div>
+              <span class="aero-metric-sub" id="aero-eff-val">L/D: 2.10</span>
+            </div>
+          </div>
+
+          <div class="aero-divider"></div>
+
+          <!-- Shut-Off Gurney Control -->
+          <div class="aero-control-group">
+            <div class="aero-control-header">
+              <span id="aero-device-name" class="group-label">Shut-off Gurney Flap:</span>
+              <span id="aero-mode-tag" class="aero-tag tag-hd">HIGH DOWNFORCE</span>
+            </div>
+            <div class="aero-slider-wrap">
+              <button type="button" class="aero-preset-btn" data-flap="0" title="0% - Low Drag Straight-Line Mode">Low Drag (0%)</button>
+              <input type="range" id="flap-slider" class="flap-slider" min="0" max="1" step="0.01" value="1.0">
+              <button type="button" class="aero-preset-btn active" data-flap="1" title="100% - Maximum Downforce Cornering Mode">High Downforce (100%)</button>
+            </div>
+          </div>
+
+          <div class="aero-divider"></div>
+
+          <!-- Flow Visualization Toggles -->
+          <div class="aero-view-toggles">
+            <button type="button" id="btn-aero-mode-smoke" class="aero-toggle-btn active" title="Photorealistic Wind Tunnel Laser Smoke">
+              <span>💨 Smoke Rake</span>
+            </button>
+            <button type="button" id="btn-aero-mode-cfd" class="aero-toggle-btn" title="Scientific CFD Velocity Colormap">
+              <span>🌈 CFD Colormap</span>
+            </button>
+            <button type="button" id="btn-aero-vectors" class="aero-toggle-btn active" title="Toggle 3D Downforce Load Vectors">
+              <span>⬇️ Force Vectors</span>
+            </button>
+            <button type="button" id="btn-aero-sound-toggle" class="aero-toggle-btn active" title="Toggle Ferrari Wind Tunnel Acoustics (M)">
+              <span id="aero-sound-icon">🔊</span>
+              <span id="aero-sound-label">Tunnel Acoustics</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 0-60 Launch Telemetry & Control (Visible in Launch Mode, Docked Cleanly at Bottom) -->
+        <div id="launch-shelf-group" class="control-group launch-shelf-group" style="display: none;">
+          <div class="shelf-speedo-box">
+            <div class="shelf-speedo-val">
+              <span id="speedo-number" class="shelf-speedo-num">0</span>
+              <span class="shelf-speedo-unit">MPH</span>
+            </div>
+            <span id="speedo-kmh" class="shelf-speedo-kmh">0 KM/H</span>
+          </div>
+
+          <div class="shelf-v-divider"></div>
+
+          <!-- Ferrari F1 Shift Rev LEDs -->
+          <div class="shelf-rev-lights" id="shelf-rev-lights" title="F1 Launch Rev Indicator">
+            <span class="rev-led" data-idx="0"></span>
+            <span class="rev-led" data-idx="1"></span>
+            <span class="rev-led" data-idx="2"></span>
+            <span class="rev-led" data-idx="3"></span>
+            <span class="rev-led" data-idx="4"></span>
+          </div>
+
+          <div class="shelf-v-divider"></div>
+
+          <!-- Telemetry Stats -->
+          <div class="shelf-stats-group">
+            <div class="shelf-stat-item">
+              <span class="shelf-stat-lbl">0-60 TIME</span>
+              <span id="stat-launch-time" class="shelf-stat-val">0.00s</span>
+            </div>
+            <div class="shelf-stat-item">
+              <span class="shelf-stat-lbl">G-FORCE</span>
+              <span id="stat-g-force" class="shelf-stat-val">0.00 G</span>
+            </div>
+            <div class="shelf-stat-item">
+              <span class="shelf-stat-lbl">TRACTION</span>
+              <span id="stat-traction-val" class="shelf-stat-val" style="color: #00e5ff;">e-4WD</span>
+            </div>
+          </div>
+
+          <div class="shelf-v-divider"></div>
+
+          <!-- Real Recorded Ferrari Exhaust Audio Badge -->
+          <div class="shelf-sound-badge" id="shelf-sound-badge" title="Authentic Recorded Ferrari Exhaust Audio (HQ Stereo)">
+            <span class="sound-wave-icon">🔊</span>
+            <span id="shelf-sound-label" class="shelf-sound-label">AUTHENTIC V8 HYBRID EXHAUST</span>
+          </div>
+
+          <!-- Launch Button -->
+          <button id="btn-launch-trigger" class="btn-shelf-launch">
+            <span>🚀</span>
+            <span id="btn-launch-text">LAUNCH (0-60 IN 2.5s)</span>
+          </button>
+        </div>
+
+        <!-- PHEV X-Ray Powertrain Specs (Visible in X-Ray Mode) -->
+        <div id="xray-info-group" class="control-group xray-shelf-group" style="display: none;">
+          <span class="xray-badge">⚡ 3 ELECTRIC MOTORS (220 HP)</span>
+          <span class="xray-plus">+</span>
+          <span class="xray-badge" style="color: #f87171; border-color: rgba(239, 68, 68, 0.4);">🔥 4.0L V8 TWIN-TURBO (769 HP)</span>
+          <span class="xray-equals">=</span>
+          <span class="xray-badge" style="color: #fbbf24; border-color: rgba(245, 158, 11, 0.5); font-weight: 800;">🏆 986 HP COMBINED (e-4WD)</span>
+        </div>
+
+      </div>
+      
+      <!-- Author Credit & AI Development Footer (Consistent with Personal Website Standard) -->
+      <div class="sf90-footer">
+        <p class="copyright">
+          © 2026 <a href="../../index-en.html" class="footer-author-link" title="Return to Dr. Apisit Tongchai Portfolio Home">Dr. Apisit Tongchai</a>. All Rights Reserved.
+        </p>
+        <p class="links" style="margin: 4px auto; font-size: 0.75rem; opacity: 0.85;">
+          <a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a>
+        </p>
+        <p class="sub-text">
+          <span>STEM Education Innovation</span>
+          <span class="hint-dot">·</span>
+          <span>Developed to foster scientific inquiry and conceptual understanding of science &amp; technology</span>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Detail Information Modal (Triggered by Hotspots) -->
+  <div id="detail-modal" class="detail-modal-backdrop" role="dialog" aria-modal="true">
+    <article class="detail-modal-card glass-panel">
+      <header class="modal-header">
+        <div>
+          <span class="phev-badge" style="background: #e61d24; color: #fff;">FERRARI STEM SPECIFICATION</span>
+          <h2 id="modal-title" class="car-title" style="font-size: 22px; margin-top: 6px;">Component Title</h2>
+        </div>
+        <button id="modal-close-btn" class="icon-btn" aria-label="Close dialog">✕</button>
+      </header>
+      
+      <div class="modal-body">
+        <div id="modal-specs" class="spec-badge-list"></div>
+
+        <p id="modal-desc" style="color: #f1f5f9; font-weight: 500;"></p>
+        <p id="modal-desc-th" style="display: none;"></p>
+
+        <div style="background: rgba(255, 255, 255, 0.04); padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); margin-top: 6px;">
+          <h4 style="font-size: 11px; font-weight: 700; color: #f8cc00; letter-spacing: 0.08em; text-transform: uppercase;">
+            💡 Physics &amp; STEM Principles
+          </h4>
+          <p style="font-size: 12px; color: #cbd5e1; margin-top: 4px;">
+            The PHEV hybrid system combines kinetic energy and electromagnetic induction to deliver instant torque, paired with aerodynamics governed by Bernoulli's Principle and the Venturi Effect to generate downforce without increasing the drag coefficient.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Ferrari 10 Iconic Models Selector Modal -->
+  <div id="model-selector-modal" class="model-modal-backdrop" role="dialog" aria-modal="true" style="display: none;">
+    <div class="model-modal-card glass-panel">
+      <header class="model-modal-header">
+        <div class="model-modal-title-group">
+          <div class="model-modal-badge-row">
+            <span class="phev-badge" style="background: var(--ferrari-red); color: #fff;">FERRARI HERITAGE &amp; INNOVATION</span>
+            <span class="model-count-tag">10 ICONIC MODELS</span>
+          </div>
+          <h2 class="model-modal-heading">Select a Legendary Ferrari (10 Iconic Ferrari Models)</h2>
+          <p class="model-modal-sub">Click a model to switch the 3D showcase in real time, with powertrain X-Ray, wind tunnel aerodynamics, and a 0-60 acceleration simulator.</p>
+        </div>
+        <button id="btn-close-model-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </header>
+      
+      <!-- Era / Category Filter Pills -->
+      <div class="model-filter-pills" role="tablist" aria-label="Ferrari Model Categories">
+        <button type="button" class="model-filter-tab active" data-filter="all" role="tab" aria-selected="true">
+          <span>All Models</span> <span class="filter-count-badge">10</span>
+        </button>
+        <button type="button" class="model-filter-tab" data-filter="halo" role="tab" aria-selected="false">
+          <span>Hypercars &amp; Halo</span> <span class="filter-count-badge">3</span>
+        </button>
+        <button type="button" class="model-filter-tab" data-filter="turbo" role="tab" aria-selected="false">
+          <span>Turbo Rockets</span> <span class="filter-count-badge">3</span>
+        </button>
+        <button type="button" class="model-filter-tab" data-filter="na" role="tab" aria-selected="false">
+          <span>Atmospheric V8/V12</span> <span class="filter-count-badge">4</span>
+        </button>
+      </div>
+
+      <div id="model-grid-container" class="model-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts & Help Guide Modal -->
+  <div id="help-modal" class="model-modal-backdrop" role="dialog" aria-modal="true" style="display: none;">
+    <div class="help-modal-card glass-panel">
+      <header class="model-modal-header">
+        <div class="model-modal-title-group">
+          <div class="model-modal-badge-row">
+            <span class="phev-badge" style="background: var(--ferrari-red); color: #fff;">QUICK REFERENCE &amp; GUIDE</span>
+            <span class="model-count-tag">KEYBOARD SHORTCUTS</span>
+          </div>
+          <h2 class="model-modal-heading">User Guide &amp; Keyboard Shortcuts (Interactive Controls)</h2>
+          <p class="model-modal-sub">Quickly control 3D orbit, switch analysis modes, and simulate vehicle performance.</p>
+        </div>
+        <button id="btn-close-help-modal" class="icon-btn" aria-label="Close guide">✕</button>
+      </header>
+
+      <div class="shortcut-content">
+        <div class="shortcut-grid">
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">1</kbd> - <kbd class="shortcut-key">4</kbd></div>
+            <div class="shortcut-desc">Switch modes (1: Showroom, 2: X-Ray, 3: Aero, 4: Launch)</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">Space</kbd></div>
+            <div class="shortcut-desc">Trigger 0-60 MPH Launch Simulator immediately</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">[</kbd> / <kbd class="shortcut-key">]</kbd> or <kbd class="shortcut-key">←</kbd> / <kbd class="shortcut-key">→</kbd></div>
+            <div class="shortcut-desc">Switch to Next / Previous Ferrari across the 10-model catalog</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">M</kbd></div>
+            <div class="shortcut-desc">Toggle Ferrari exhaust audio (Authentic HQ Stereo + Procedural)</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">R</kbd></div>
+            <div class="shortcut-desc">Toggle 360° Auto-Rotation</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">H</kbd></div>
+            <div class="shortcut-desc">Toggle 3D Engineering Hotspot Labels (STEM Hotspots)</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">F</kbd></div>
+            <div class="shortcut-desc">Toggle Full Screen mode</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">?</kbd> or <kbd class="shortcut-key">/</kbd></div>
+            <div class="shortcut-desc">Open this User Guide &amp; Keyboard Shortcuts dialog</div>
+          </div>
+          <div class="shortcut-item">
+            <div class="shortcut-keys"><kbd class="shortcut-key">Esc</kbd></div>
+            <div class="shortcut-desc">Close any active dialog</div>
+          </div>
+        </div>
+
+        <div class="help-tips-box">
+          <div class="help-tips-title">💡 Viewing Tips:</div>
+          <ul class="help-tips-list">
+            <li><strong>Orbit Camera:</strong> Hold Left-Click and drag (or drag with one finger on mobile)</li>
+            <li><strong>Zoom In/Out:</strong> Scroll Mouse Wheel (or pinch with two fingers)</li>
+            <li><strong>Pan View:</strong> Hold Right-Click and drag (or drag with two fingers)</li>
+            <li><strong>Customize Colors:</strong> Select Body / Calipers / Rims tabs below, or use the Color Wheel to pick any custom shade</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Fullscreen Info Toast (shown when standard Fullscreen API is unavailable on iPhone) -->
+  <div id="ios-fullscreen-toast" class="ios-fullscreen-toast" style="display: none;" role="status">
+    <div class="toast-card glass-panel">
+      <div class="toast-header">
+        <span>📱 Full Screen Mode</span>
+        <button id="btn-close-fs-toast" class="btn-close-toast" aria-label="Close notification">✕</button>
+      </div>
+      <p>Full Screen mode active. Tap ⛶ again to exit, or use Safari's "Add to Home Screen" option for a 100% distraction-free experience.</p>
+    </div>
+  </div>
+
+  <!-- Standalone Application Bundle (Zero CDN Delays, Zero CORS Issues) -->
+  <script src="bundle-en.js?v=9"></script>
+  <script>
+    // Failsafe: Ensure loading screen is always dismissed quickly
+    setTimeout(() => {
+      const ls = document.getElementById('loading-screen');
+      if (ls && ls.style.display !== 'none') {
+        ls.style.opacity = '0';
+        setTimeout(() => { ls.style.display = 'none'; }, 400);
+      }
+    }, 1200);
+  </script>
+</body>
+</html>

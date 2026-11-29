@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Controller: Space Physics Mission</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-header" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+    <div style="display:flex; align-items:center; gap:8px;">
+        <a href="../../index-en.html" class="btn-home">🏠 Home</a>
+        <button id="btn-fullscreen" class="btn-home" type="button" style="cursor:pointer;" title="Fullscreen (F)">⛶ Fullscreen</button>
+    </div>
+    <h1>🚀 MISSION CONTROLLER</h1>
+</header>
+
+<div id="game-container">
+    <!-- Game Intro Overlay -->
+    <div class="overlay active" id="gameIntroOverlay">
+        <div class="modal-card" style="text-align: left;">
+            <h2 style="text-align: center; margin-top: 0; font-size: 1.8em;">🚀 Welcome to MISSION CONTROLLER</h2>
+            <div style="background: rgba(0,0,0,0.3); padding: 15px 20px; border-radius: 10px; border: 1px solid rgba(102,252,241,0.2); margin-top: 20px;">
+                <p style="margin-top: 0; margin-bottom: 12px; color: var(--accent-cyan); font-size: 1.15em;">💡 <strong>How to Play:</strong></p>
+                <ul style="margin: 0; padding-left: 25px; line-height: 1.7; font-size: 1.05em; color: rgba(255,255,255,0.9);">
+                    <li><strong>Choose a Role:</strong> Engineer, Astronaut, or Scientist (each role has unique abilities).</li>
+                    <li><strong>Analyze the Situation:</strong> Read each simulated space physics scenario carefully.</li>
+                    <li><strong>Make a Decision:</strong> Select the physically accurate answer <strong>before time runs out</strong>.</li>
+                    <li><strong>Collect Badges:</strong> Complete missions across all roles to unlock every honor badge!</li>
+                </ul>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top: 25px; width: 100%; font-size: 1.2em; padding: 15px; border-radius: 12px;" onclick="const el = document.getElementById('gameIntroOverlay'); if(el) { el.classList.remove('active'); setTimeout(() => el.remove(), 300); }">
+                Got it, Let's Start! <span>➔</span>
+            </button>
+        </div>
+    </div>
+
+    <button class="teacher-toggle" onclick="toggleTeacherMode()">👩‍🏫 Teacher Mode: OFF</button>
+
+    <div class="game-header">
+        <div>
+            <h2 style="margin:0;">Space Physics Simulation Mission</h2>
+            <p style="margin:5px 0 0; color:var(--text-light); opacity:0.8;">Learn physics laws through interactive scenarios</p>
+        </div>
+        <div class="status-bar hidden" id="game-status">
+            <span>👤 <strong id="ui-role" style="color:var(--accent-cyan);">-</strong></span>
+            <span>❤️ <strong id="ui-lives" style="color:var(--danger);">3</strong></span>
+            <span>⭐ Score: <strong id="ui-score" style="color:var(--warning);">0</strong></span>
+        </div>
+    </div>
+
+    <div class="progress-container hidden" id="progress-container">
+        <div class="progress-bar" id="ui-progress"></div>
+    </div>
+
+    <div class="timer-container hidden" id="timer-container">
+        <div class="timer-bar" id="ui-timer-bar"></div>
+        <span id="ui-timer-text">30s</span>
+    </div>
+
+    <!-- Screen 1: Role Selection -->
+    <div id="screen-intro">
+        <h2>Welcome to Space Mission Control!</h2>
+        <p style="font-size:1.1em; line-height:1.6;">You are about to embark on an expedition to explore the moon "Luna-9". Space is full of hazards, and your understanding of the <strong>Laws of Physics</strong> is the only key to mission success.</p>
+        
+        <div class="badges-box" id="badges-container">
+            <h4 style="margin:0 0 10px; color:var(--text-light);">🏅 Honor Badges</h4>
+            <div>
+                <span class="badge" id="badge-engineer" title="Master Engineer">🔧</span>
+                <span class="badge" id="badge-pilot" title="Ace Astronaut">👨‍🚀</span>
+                <span class="badge" id="badge-scientist" title="Brilliant Scientist">🔬</span>
+            </div>
+            <small style="opacity:0.7;">Complete the mission with each role to unlock its badge</small>
+        </div>
+
+        <p style="font-size:1.1em; color:var(--accent-cyan);">Select your team role to begin:</p>
+        
+        <div class="role-grid">
+            <div class="role-card" onclick="selectRole('Mission Engineer', '🔧', 'Reinforced spacecraft hull (Starts with 4 lives)')">
+                <div class="role-icon">🔧</div>
+                <h3>Mission Engineer</h3>
+                <p style="margin:0; opacity:0.8; font-size:0.95em;">Manages forces &amp; spacecraft structure</p>
+            </div>
+            <div class="role-card" onclick="selectRole('Astronaut', '👨‍🚀', 'Rapid decision-making (20s per question)')">
+                <div class="role-icon">👨‍🚀</div>
+                <h3>Astronaut</h3>
+                <p style="margin:0; opacity:0.8; font-size:0.95em;">Manages velocity &amp; trajectory</p>
+            </div>
+            <div class="role-card" onclick="selectRole('Scientist', '🔬', 'Careful analysis (40s per question)')">
+                <div class="role-icon">🔬</div>
+                <h3>Scientist</h3>
+                <p style="margin:0; opacity:0.8; font-size:0.95em;">Analyzes gravity &amp; physics</p>
+            </div>
+        </div>
+
+        <div id="role-confirm" class="hidden" style="text-align: center; margin-top: 30px; padding:20px; background:rgba(0,0,0,0.3); border-radius:15px;">
+            <p style="font-size:1.2em; margin:0 0 10px;">You selected: <strong id="selected-role-name" style="color:var(--accent-cyan); font-size:1.3em;"></strong></p>
+            <p style="margin:0 0 20px; opacity:0.8; font-style:italic;" id="selected-role-desc"></p>
+            <button class="btn btn-primary" onclick="startGame()" style="width:auto; padding:12px 40px;">▶ Start Mission</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Gameplay / Scenes -->
+    <div id="screen-game" class="hidden">
+        <h2 id="scene-title" style="font-size: 1.6em; border-left: 4px solid var(--accent-cyan); padding-left: 15px;"></h2>
+        <p id="scene-desc" style="font-size: 1.15em; line-height: 1.7; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px;"></p>
+        
+        <div class="teacher-note" id="teacher-note-box">
+            <strong>💡 Teacher's Note:</strong> <span id="teacher-note-text"></span>
+        </div>
+
+        <div id="choices-container" style="margin-top: 25px;"></div>
+
+        <div class="feedback-box" id="feedback-box">
+            <h3 id="feedback-title" style="margin:0 0 12px 0; display:flex; align-items:center; gap:10px;"></h3>
+            <p id="feedback-text" style="margin:0 0 20px 0; line-height:1.6;"></p>
+            <button class="btn btn-primary" id="next-btn" onclick="nextScene()">Next Scenario ➔</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: End / Summary -->
+    <div id="screen-summary" class="hidden" style="text-align: center;">
+        <div id="end-icon" style="font-size: 5em; margin-bottom: 15px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));"></div>
+        <h2 id="end-title" style="font-size: 2.2em; margin-bottom:10px;"></h2>
+        <p id="end-desc" style="font-size: 1.25em; opacity:0.9; margin-bottom:30px;"></p>
+        
+        <div style="background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px; margin: 25px 0; text-align: left; border:1px solid rgba(255,255,255,0.1);">
+            <h3 style="margin-top:0; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:15px;"><span style="font-size:1.2em;">📊</span> Your Physics Learning Summary:</h3>
+            <ul id="summary-list" style="line-height: 1.9; font-size:1.1em; padding-left:25px;"></ul>
+        </div>
+
+        <button class="btn btn-primary" onclick="location.reload()" style="width:auto; padding:15px 40px;">🔄 Play Again / Change Role</button>
+    </div>
+</div>
+
+  <!-- Author Credit Footer -->
+  <footer class="site-footer" style="text-align: center; padding: 28px 16px 36px; margin-top: auto; font-family: 'Outfit', 'Prompt', 'Plus Jakarta Sans', system-ui, sans-serif;">
+    <div class="footer-container" style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <p class="copyright" style="margin: 0; font-size: 0.88rem; font-weight: 500; opacity: 0.85; line-height: 1.6;">© 2026 <a href="../../index-en.html" class="footer-author-link" style="color: inherit; text-decoration: underline; font-weight: 600;" title="Back to Dr. Apisit Tongchai's Portfolio">Dr. Apisit Tongchai</a> • Interactive EdTech Learning Media</p>
+      <p class="links" style="margin: 6px auto 0; font-size: 0.75rem; opacity: 0.8;"><a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a></p>
+      <p class="sub-text" style="margin: 4px auto 0; font-size: 0.72rem; opacity: 0.65; letter-spacing: 0.02em;">Developed to promote inquiry-based learning and conceptual understanding in science and technology</p>
+    </div>
+  </footer>
+
+<script src="script-en.js"></script>
+
+<script>
+  (function() {
+    var btn = document.getElementById('btn-fullscreen');
+    function toggleFS() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function(){});
+      } else {
+        document.exitFullscreen && document.exitFullscreen().catch(function(){});
+      }
+    }
+    if (btn) btn.addEventListener('click', toggleFS);
+    document.addEventListener('keydown', function(e) {
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') toggleFS();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

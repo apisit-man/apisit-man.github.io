@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Logic Forge - Interactive Logic Gate Simulator &amp; Puzzle Game</title>
+  <meta name="description" content="Interactive Logic Gate Simulator and Puzzle Game for students and teachers by Dr. Apisit Tongchai.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo">
+        <span>⚡ LOGIC FORGE</span>
+      </div>
+      <span id="mode-badge" class="mode-tag">Campaign: Level 1/8</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-reset" class="btn" title="Reset circuit in the current level">🔄 Reset</button>
+      <button id="btn-sandbox-toggle" class="btn btn-primary">🛠️ Sandbox Mode</button>
+      <a href="../../index-en.html" class="btn" style="text-decoration:none;">🏠 Home</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    
+    <!-- Sidebar Controls & Objectives -->
+    <aside class="sidebar">
+      
+      <div class="level-card">
+        <h2 id="level-title" class="level-title">Loading level...</h2>
+        <p id="level-desc" class="level-desc"></p>
+      </div>
+
+      <!-- Toolbox -->
+      <div>
+        <div class="section-label">Gate Toolbox</div>
+        <div id="toolbox-gates" class="toolbox-grid">
+          <!-- Gate buttons populated by JS -->
+        </div>
+      </div>
+
+      <!-- Truth Table Objective -->
+      <div>
+        <div class="section-label">Target Truth Table (Objective)</div>
+        <div class="truth-table-container">
+          <table class="truth-table">
+            <thead id="truth-table-head"></thead>
+            <tbody id="truth-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Hint -->
+      <div class="hint-text">
+        💡 <b>How to Wire:</b><br>
+        • Drag from an <b>Output Pin (right side)</b> to an <b>Input Pin (left side)</b> to connect a wire<br>
+        • Tap an input switch to toggle between <b>[0]</b> and <b>[1]</b><br>
+        • Tap an input pin to disconnect its wire<br>
+        • Press <b>Delete / Backspace</b> to remove the selected gate
+      </div>
+
+      <!-- Sandbox Extra Tools (Hidden in campaign) -->
+      <div id="sandbox-tools" style="display:none; gap:8px;">
+        <button id="btn-export" class="btn" style="flex:1;">📋 Copy JSON</button>
+        <button id="btn-import" class="btn" style="flex:1;">📥 Load JSON</button>
+      </div>
+
+    </aside>
+
+    <!-- Canvas Simulation Area -->
+    <section class="canvas-container">
+      <canvas id="circuit-canvas"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-backdrop hidden">
+    <div class="victory-card">
+      <div class="victory-icon">🎉</div>
+      <h3 class="victory-title">Congratulations! Level Complete</h3>
+      <p class="victory-text">Your circuit works accurately and matches every row of the truth table.</p>
+      <div class="victory-actions">
+        <button id="btn-close-modal" class="btn">Inspect Circuit</button>
+        <button id="btn-next-level" class="btn btn-success">Next Level ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/circuit-engine.js"></script>
+  <script src="js/canvas-renderer.js"></script>
+  <script src="js/levels-en.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app-en.js"></script>
+</body>
+</html>

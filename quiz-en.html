@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Interactive Quiz System (Player Room) - Dr. Apisit Tongchai</title>
+  <meta name="description" content="Interactive Quiz System Player Room for live classroom and workshop quizzes on mobile, supporting KaTeX math and science equations. Developed by Dr. Apisit Tongchai, Independent Educator &amp; Researcher.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <meta name="theme-color" content="#0b132b">
+  <link rel="canonical" href="https://apisit-man.github.io/quiz-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/quiz.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/quiz-en.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Interactive Quiz System (Player Room) - Dr. Apisit Tongchai">
+  <meta property="og:description" content="Live classroom and workshop quiz system. Scan and play instantly on mobile with real-time scoring and answer reveal.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apisit-man.github.io/quiz-en.html">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Interactive Quiz System (Player Room)",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalApplication",
+    "inLanguage": ["en", "th"],
+    "url": "https://apisit-man.github.io/quiz-en.html",
+    "author": {
+      "@type": "Person",
+      "name": "Dr. Apisit Tongchai",
+      "jobTitle": "Independent Educator & Researcher",
+      "url": "https://apisit-man.github.io/about-en.html"
+    },
+    "description": "Interactive Quiz System Player Room for live classroom and workshop quizzes on mobile, supporting real-time KaTeX math and science equations."
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+            prompt: ['Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Prompt, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for High-Performance LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Firebase App & Database & Functions (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+  <script src="quiz-firebase-config.js"></script>
+  <script src="assets/js/quiz-sound.js"></script>
+
+  <style>
+    * {
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+    body {
+      background-color: #0b132b;
+      touch-action: manipulation;
+    }
+    .pulse-btn:active {
+      transform: scale(0.96);
+    }
+    .choice-card {
+      transition: all 0.15s ease-out;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .choice-card:active {
+      transform: scale(0.97);
+      filter: brightness(0.9);
+    }
+    .choice-card.selected {
+      border: 3px solid #ffffff !important;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      transform: scale(1.02);
+    }
+    .choice-card.unselected {
+      opacity: 0.65;
+    }
+    .choice-card.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .safe-area-pad {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    .katex {
+      font-size: 1.1em;
+      color: inherit;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white safe-area-pad">
+
+  <!-- Header Bar (Humble & Clean Header Rule) -->
+  <header class="w-full bg-[#1c2541]/90 backdrop-blur-md px-3 sm:px-4 py-2.5 sm:py-3 border-b border-white/10 flex justify-between items-center z-10 sticky top-0 shadow-md">
+    <div class="flex items-center space-x-2 sm:space-x-3">
+      <!-- Home Navigation Link -->
+      <a href="index-en.html" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-slate-300 hover:text-white transition-all" title="Back to Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="hidden xs:inline font-medium">Home</span>
+      </a>
+
+      <div class="flex items-center space-x-2 pl-1">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+        <span class="font-black text-xs sm:text-sm tracking-wider text-cyan-300 font-mono">LIVE QUIZ</span>
+      </div>
+    </div>
+
+    <!-- Center/Right Badges & Controls -->
+    <div class="flex items-center space-x-1.5 sm:space-x-2">
+      <div id="playerBadge" class="hidden text-xs bg-white/10 px-2.5 py-1 rounded-full border border-white/20 text-slate-200 truncate max-w-[120px] sm:max-w-[160px]">
+        <span id="badgeName">Player</span>
+      </div>
+      <div id="playerScoreBadge" class="hidden text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full font-mono">
+        <span id="badgeScore">0</span> pts
+      </div>
+      
+      <!-- Sound Toggle -->
+      <button id="playerSoundToggleBtn" onclick="togglePlayerSound()" class="p-1.5 sm:p-2 rounded-xl bg-white/10 text-xs text-slate-200 hover:bg-white/20 transition-all" title="Toggle Sound">
+        <span id="playerSoundIcon">🔊</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button id="btnFullscreen" onclick="toggleAppFullscreen()" class="p-1.5 sm:p-2 rounded-xl bg-white/10 text-slate-200 hover:bg-white/20 transition-all" title="Fullscreen">
+        <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        <svg id="fullscreen-exit-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 flex flex-col justify-center items-center p-4 max-w-md mx-auto w-full relative">
+
+    <!-- 0. Config Warning (If Firebase not configured) -->
+    <div id="screenConfigNotice" class="hidden w-full bg-amber-500/20 border border-amber-500/40 rounded-2xl p-5 text-center text-slate-200">
+      <div class="text-3xl mb-2">⚙️</div>
+      <h2 class="text-lg font-bold text-amber-300 mb-1">Firebase Not Connected</h2>
+      <p class="text-xs text-slate-300 mb-4">
+        The host has not saved the Firebase configuration in the system yet.<br>
+        If you are the host, please go to the control panel.
+      </p>
+      <a href="quiz-host-en.html" class="inline-block bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">
+        Go to Host Dashboard
+      </a>
+    </div>
+
+    <!-- 1. Lobby / Join Screen -->
+    <div id="screenLobby" class="w-full space-y-5 text-center">
+      <div class="space-y-2">
+        <div class="inline-block p-3 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-2xl shadow-lg shadow-cyan-500/20">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight text-white">Live Quiz</h1>
+        <p class="text-xs text-slate-400">Please enter your name or nickname to join</p>
+      </div>
+
+      <div class="bg-[#1c2541] border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+        <div class="text-left">
+          <label for="playerNameInput" class="block text-xs font-semibold text-slate-300 mb-2">Full Name or Nickname (School / Org)</label>
+          <input 
+            type="text" 
+            id="playerNameInput" 
+            placeholder="e.g., Teacher Alex (Demo School)" 
+            maxlength="30"
+            class="w-full bg-[#0b132b] border border-white/20 rounded-xl px-4 py-3.5 text-base text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
+            autocomplete="off"
+            onkeydown="if(event.key==='Enter') joinGame()"
+          >
+        </div>
+
+        <button 
+          id="btnJoin" 
+          onclick="joinGame()" 
+          class="w-full pulse-btn bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3.5 rounded-xl text-base shadow-lg shadow-cyan-500/30 flex items-center justify-center space-x-2"
+        >
+          <span>Join Activity</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+      
+      <p class="text-[11px] text-slate-500">Supports up to 200 participants over high-speed network</p>
+    </div>
+
+    <!-- 2. Waiting Room Screen -->
+    <div id="screenWaiting" class="hidden w-full text-center space-y-6">
+      <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-cyan-500/20 border-t-cyan-400 animate-spin"></div>
+        <div class="text-3xl">☕</div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-xl font-bold text-white">Welcome, <span id="waitPlayerName" class="text-cyan-400">Participant</span>!</h2>
+        <p class="text-sm text-slate-300">You are in the classroom</p>
+        <p class="text-xs text-slate-400">Please look at the host's screen. The question will begin shortly...</p>
+      </div>
+
+      <div class="p-4 bg-[#1c2541]/80 rounded-2xl border border-white/10 flex items-center justify-center space-x-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-xs text-slate-300">System ready to receive real-time questions</span>
+      </div>
+    </div>
+
+    <!-- 3. Question Screen -->
+    <div id="screenQuestion" class="hidden w-full flex-col h-full space-y-4">
+      
+      <!-- Top Question Info & Timer Bar -->
+      <div class="w-full space-y-2">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-300 px-1">
+          <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1 rounded-full">
+            Question <span id="currentQNum">1</span> / <span id="totalQNum">5</span>
+          </span>
+          <span id="timerText" class="text-base font-bold text-amber-400 flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="countdownSeconds">20</span>s
+          </span>
+        </div>
+
+        <!-- Progress Bar Timer -->
+        <div class="w-full bg-[#1c2541] h-2 rounded-full overflow-hidden border border-white/10">
+          <div id="timerProgress" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-full w-full transition-all duration-100 ease-linear"></div>
+        </div>
+      </div>
+
+      <!-- Question Text Card -->
+      <div class="w-full bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-lg min-h-[90px] flex items-center justify-center text-center">
+        <h3 id="questionText" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+          Loading question...
+        </h3>
+      </div>
+
+      <!-- 4 Answer Choices (Large Touch Targets for Mobile) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full flex-1">
+        
+        <!-- Choice A: Red / Rose -->
+        <button 
+          id="btnChoiceA" 
+          onclick="selectChoice('A')"
+          class="choice-card bg-rose-600 hover:bg-rose-500 rounded-2xl p-4 flex items-center space-x-3 text-left shadow-lg shadow-rose-900/30 border-2 border-transparent"
+        >
+          <span class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center font-black text-lg text-white shrink-0 font-mono">▲ A</span>
+          <span id="textChoiceA" class="text-sm font-semibold text-white leading-snug flex-1">Option A</span>
+        </button>
+
+        <!-- Choice B: Blue -->
+        <button 
+          id="btnChoiceB" 
+          onclick="selectChoice('B')"
+          class="choice-card bg-blue-600 hover:bg-blue-500 rounded-2xl p-4 flex items-center space-x-3 text-left shadow-lg shadow-blue-900/30 border-2 border-transparent"
+        >
+          <span class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center font-black text-lg text-white shrink-0 font-mono">◆ B</span>
+          <span id="textChoiceB" class="text-sm font-semibold text-white leading-snug flex-1">Option B</span>
+        </button>
+
+        <!-- Choice C: Amber / Yellow -->
+        <button 
+          id="btnChoiceC" 
+          onclick="selectChoice('C')"
+          class="choice-card bg-amber-500 hover:bg-amber-400 rounded-2xl p-4 flex items-center space-x-3 text-left shadow-lg shadow-amber-900/30 border-2 border-transparent"
+        >
+          <span class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center font-black text-lg text-white shrink-0 font-mono">● C</span>
+          <span id="textChoiceC" class="text-sm font-semibold text-white leading-snug flex-1">Option C</span>
+        </button>
+
+        <!-- Choice D: Green / Emerald -->
+        <button 
+          id="btnChoiceD" 
+          onclick="selectChoice('D')"
+          class="choice-card bg-emerald-600 hover:bg-emerald-500 rounded-2xl p-4 flex items-center space-x-3 text-left shadow-lg shadow-emerald-900/30 border-2 border-transparent"
+        >
+          <span class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center font-black text-lg text-white shrink-0 font-mono">■ D</span>
+          <span id="textChoiceD" class="text-sm font-semibold text-white leading-snug flex-1">Option D</span>
+        </button>
+
+      </div>
+
+      <!-- Confirm Action Button Container -->
+      <div id="confirmActionArea" class="w-full pt-1 space-y-2">
+        <button 
+          id="btnConfirmAnswer" 
+          onclick="confirmAndSubmitAnswer()"
+          disabled
+          class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-700/60 text-slate-400 border border-white/10 flex items-center justify-center space-x-2 transition-all cursor-not-allowed"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span id="btnConfirmText">Please tap an answer first</span>
+        </button>
+
+        <!-- Selected feedback -->
+        <div id="answerStatusFeedback" class="hidden text-center py-1 text-xs font-semibold text-emerald-300">
+          ✅ Answer confirmed and submitted. Waiting for host reveal...
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Question Result & Top 3 Screen -->
+    <div id="screenReview" class="hidden w-full space-y-5 text-center">
+      
+      <!-- Personal Result Card -->
+      <div id="personalResultCard" class="rounded-2xl p-5 border shadow-xl space-y-2">
+        <div id="resultIcon" class="text-4xl">🎉</div>
+        <h3 id="resultTitle" class="text-xl font-bold">Correct!</h3>
+        <p id="resultScoreDelta" class="text-sm font-medium">+850 pts</p>
+      </div>
+
+      <!-- Top 3 Leaderboard of this Question -->
+      <div class="bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="font-bold text-sm text-cyan-300 flex items-center gap-1.5">
+            🏆 TOP 3 FOR THIS QUESTION
+          </span>
+          <span class="text-xs text-slate-400">End of Q<span id="reviewQNum">1</span></span>
+        </div>
+
+        <div id="top3List" class="space-y-2">
+          <!-- Dynamically inserted Top 3 -->
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 animate-pulse">
+        Waiting for host to start the next question...
+      </p>
+    </div>
+
+    <!-- 5. Final Podium Screen (Top 3 Grand Finale) -->
+    <div id="screenFinished" class="hidden w-full space-y-6 text-center">
+      <div class="space-y-1">
+        <div class="text-5xl">👑</div>
+        <h2 class="text-2xl font-black text-amber-300">TOP 3 FINAL RESULTS</h2>
+        <p class="text-xs text-slate-300">Congratulations to all participants!</p>
+      </div>
+
+      <!-- Podium Grid -->
+      <div id="finalPodiumContainer" class="bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-2xl space-y-3">
+        <!-- Render 1st, 2nd, 3rd -->
+      </div>
+
+      <!-- Personal Rank Card -->
+      <div class="bg-cyan-900/30 border border-cyan-500/30 rounded-2xl p-4 text-center">
+        <span class="text-xs text-slate-300 block mb-1">Your Total Score</span>
+        <div class="text-2xl font-black text-cyan-400">
+          <span id="finalMyScore">0</span> pts
+        </div>
+      </div>
+
+      <button 
+        onclick="location.reload()" 
+        class="text-xs text-slate-400 hover:text-white underline"
+      >
+        Play Again
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900/90 border-t border-slate-800 text-slate-400 text-center py-6 px-4 transition-colors space-y-2 mt-auto">
+    <div class="flex items-center justify-center gap-3 mb-2">
+      <a aria-label="LinkedIn" class="p-2 rounded-xl bg-slate-800 border border-slate-700 hover:text-brand-400 transition-colors" href="https://www.linkedin.com/in/apisit-tongchai-6a5333100/" target="_blank" rel="noopener">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 0 0-1.64 1.64c0 .91.73 1.64 1.64 1.64 1 0 1.64-.73 1.64-1.64 0-.91-.64-1.64-1.64-1.64Z"></path></svg>
+      </a>
+      <a aria-label="Facebook" class="p-2 rounded-xl bg-slate-800 border border-slate-700 hover:text-brand-400 transition-colors" href="https://web.facebook.com/apisit.tongchai" target="_blank" rel="noopener">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"></path></svg>
+      </a>
+      <a aria-label="YouTube" class="p-2 rounded-xl bg-slate-800 border border-slate-700 hover:text-brand-400 transition-colors" href="https://www.youtube.com/@lifelucky" target="_blank" rel="noopener">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="m10 15 5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 22c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73Z"></path></svg>
+      </a>
+      <a aria-label="GitHub" class="p-2 rounded-xl bg-slate-800 border border-slate-700 hover:text-brand-400 transition-colors" href="https://github.com/apisit-man" target="_blank" rel="noopener">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path></svg>
+      </a>
+    </div>
+    <p class="text-xs font-semibold text-slate-300">
+      Developed and published by Dr. Apisit Tongchai · Independent Educator &amp; Researcher
+    </p>
+    <p class="text-[11px] text-slate-400">
+      © 2026 Apisit Tongchai. All Rights Reserved · Personal Portfolio Website 
+      <a href="https://apisit-man.github.io/index-en.html" class="hover:text-brand-400 font-medium">apisit-man.github.io</a>
+    </p>
+    <p class="text-[10px] text-slate-500 pt-0.5">
+      Empowering learning through Science, STEM, and AI for Education
+    </p>
+  </footer>
+
+  <script>
+    // --- Application State ---
+    let db = null;
+    let playerId = localStorage.getItem('quiz_player_id');
+    let playerName = localStorage.getItem('quiz_player_name') || '';
+    let currentScore = 0;
+    let currentQuestionData = null;
+    let currentQuizState = null;
+    let lastRenderedQuestionIndex = null;
+    let hasAnsweredCurrentQuestion = false;
+    let mySelectedChoice = null;
+    let myEarnedPoints = 0;
+    let timerInterval = null;
+    let remainingSeconds = 20;
+    let questionTotalTime = 20;
+    let serverTimeOffset = 0;
+    let lastSeenResetId = localStorage.getItem('quiz_last_reset_id');
+    let playerScoreRef = null;
+
+    const SUBMITTED_ANSWERS_KEY = 'quiz_submitted_answers_v1';
+
+    function getServerNow() {
+      return Date.now() + (serverTimeOffset || 0);
+    }
+
+    function getSavedAnswersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(SUBMITTED_ANSWERS_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAnswerLocally(qIndex, choice, points) {
+      try {
+        const map = getSavedAnswersMap();
+        map[`q${qIndex}`] = { choice, points, timestamp: Date.now() };
+        localStorage.setItem(SUBMITTED_ANSWERS_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function clearSavedAnswersLocally() {
+      try {
+        localStorage.removeItem(SUBMITTED_ANSWERS_KEY);
+      } catch (e) {}
+    }
+
+    // --- Fullscreen Toggle ---
+    function toggleAppFullscreen() {
+      const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+      const enterIcon = document.getElementById('fullscreen-enter-icon');
+      const exitIcon = document.getElementById('fullscreen-exit-icon');
+
+      if (!isFullscreen) {
+        const root = document.documentElement;
+        if (root.requestFullscreen) {
+          root.requestFullscreen().catch(() => {});
+        } else if (root.webkitRequestFullscreen) {
+          root.webkitRequestFullscreen();
+        }
+        if (enterIcon) enterIcon.classList.add('hidden');
+        if (exitIcon) exitIcon.classList.remove('hidden');
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        if (enterIcon) enterIcon.classList.remove('hidden');
+        if (exitIcon) exitIcon.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const enterIcon = document.getElementById('fullscreen-enter-icon');
+      const exitIcon = document.getElementById('fullscreen-exit-icon');
+      if (enterIcon && exitIcon) {
+        if (isFullscreen) {
+          enterIcon.classList.add('hidden');
+          exitIcon.classList.remove('hidden');
+        } else {
+          enterIcon.classList.remove('hidden');
+          exitIcon.classList.add('hidden');
+        }
+      }
+    });
+
+    // --- Math Rendering Helper (KaTeX) ---
+    function renderMathFormulas() {
+      if (typeof window.renderMathInElement === 'function') {
+        const s = String.fromCharCode(36);
+        const dbl = s + s;
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: dbl, right: dbl, display: true },
+            { left: s, right: s, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const screens = {
+      configNotice: document.getElementById('screenConfigNotice'),
+      lobby: document.getElementById('screenLobby'),
+      waiting: document.getElementById('screenWaiting'),
+      question: document.getElementById('screenQuestion'),
+      review: document.getElementById('screenReview'),
+      finished: document.getElementById('screenFinished')
+    };
+
+    // --- Player Sound Control ---
+    function updatePlayerSoundUI() {
+      const isMuted = window.QuizSound ? QuizSound.getMuted() : false;
+      const icon = document.getElementById('playerSoundIcon');
+      if (icon) icon.innerText = isMuted ? '🔇' : '🔊';
+    }
+
+    function togglePlayerSound() {
+      if (window.QuizSound) {
+        const isMuted = QuizSound.toggleMute();
+        updatePlayerSoundUI();
+        if (!isMuted) QuizSound.playSelect();
+      }
+    }
+
+    function showScreen(name) {
+      Object.keys(screens).forEach(key => {
+        if (key === name) {
+          screens[key].classList.remove('hidden');
+        } else {
+          screens[key].classList.add('hidden');
+        }
+      });
+    }
+
+    // --- Firebase Initialization ---
+    function initFirebase() {
+      const storedConfigStr = localStorage.getItem('quiz_firebase_config');
+      let config = null;
+
+      if (storedConfigStr) {
+        try { config = JSON.parse(storedConfigStr); } catch (e) {}
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlConfig = urlParams.get('cfg');
+      if (urlConfig) {
+        try {
+          config = JSON.parse(decodeURIComponent(escape(atob(urlConfig))));
+          localStorage.setItem('quiz_firebase_config', JSON.stringify(config));
+        } catch (e) {}
+      }
+
+      if (!config && window.DEFAULT_FIREBASE_CONFIG) {
+        config = window.DEFAULT_FIREBASE_CONFIG;
+        localStorage.setItem('quiz_firebase_config', JSON.stringify(config));
+      }
+
+      if (!config || !config.databaseURL) {
+        showScreen('configNotice');
+        return;
+      }
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(config);
+      }
+      db = firebase.database();
+
+      // Track server clock offset so mobile device clock skew never breaks timers or speed scores
+      db.ref('.info/serverTimeOffset').on('value', snap => {
+        serverTimeOffset = snap.val() || 0;
+      });
+
+      // If already logged in
+      if (playerId && playerName) {
+        document.getElementById('playerNameInput').value = playerName;
+        showLobbyOrWait();
+        db.ref('live_quiz/players/' + playerId).update({
+          id: playerId,
+          name: playerName,
+          lastActive: getServerNow()
+        });
+        bindMyPlayerScoreListener();
+      } else {
+        showScreen('lobby');
+      }
+
+      setupRealtimeListeners();
+    }
+
+    function showLobbyOrWait() {
+      document.getElementById('badgeName').innerText = playerName;
+      document.getElementById('waitPlayerName').innerText = playerName;
+      document.getElementById('playerBadge').classList.remove('hidden');
+      document.getElementById('playerScoreBadge').classList.remove('hidden');
+    }
+
+    function bindMyPlayerScoreListener() {
+      if (!db || !playerId) return;
+      if (playerScoreRef) {
+        playerScoreRef.off();
+      }
+      playerScoreRef = db.ref('live_quiz/players/' + playerId);
+      playerScoreRef.on('value', snapshot => {
+        const val = snapshot.val();
+        if (val && typeof val.score === 'number') {
+          currentScore = val.score;
+          document.getElementById('badgeScore').innerText = currentScore.toLocaleString();
+          document.getElementById('finalMyScore').innerText = currentScore.toLocaleString();
+        }
+      });
+    }
+
+    // --- Join Game ---
+    function joinGame() {
+      const input = document.getElementById('playerNameInput');
+      const name = input.value.trim();
+      if (!name) {
+        input.focus();
+        input.classList.add('ring-2', 'ring-rose-500');
+        return;
+      }
+      input.classList.remove('ring-2', 'ring-rose-500');
+
+      if (!playerId) {
+        playerId = 'p_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now().toString(36);
+        localStorage.setItem('quiz_player_id', playerId);
+      }
+      playerName = name;
+      localStorage.setItem('quiz_player_name', playerName);
+
+      showLobbyOrWait();
+      bindMyPlayerScoreListener();
+
+      if (db) {
+        db.ref('live_quiz/players/' + playerId).update({
+          id: playerId,
+          name: playerName,
+          lastActive: getServerNow()
+        });
+      }
+
+      // Immediately enter current active state if a question or review is already underway
+      if (currentQuizState && currentQuizState.status && currentQuizState.status !== 'lobby') {
+        handleStateChange(currentQuizState);
+      } else {
+        showScreen('waiting');
+      }
+    }
+
+    // --- Realtime Listeners ---
+    function setupRealtimeListeners() {
+      if (!db) return;
+
+      // 1. Listen for Current Question Data
+      db.ref('live_quiz/current_question').on('value', snapshot => {
+        const q = snapshot.val();
+        currentQuestionData = q;
+        if (!q) return;
+
+        // Only reset question UI if this is a NEW question index
+        if (lastRenderedQuestionIndex !== q.index) {
+          renderQuestionContent(q);
+        } else {
+          // Same question index updated (e.g. correct answer revealed during review)
+          if (currentQuizState && currentQuizState.status === 'review') {
+            renderReviewResult(q.index);
+          }
+        }
+      });
+
+      // 2. Listen for Quiz State (Status, current question index, etc.)
+      db.ref('live_quiz/state').on('value', snapshot => {
+        const state = snapshot.val();
+        if (!state) return;
+        currentQuizState = state;
+        handleStateChange(state);
+      });
+
+      // 3. Listen for Leaderboard / Review State
+      db.ref('live_quiz/leaderboard_top3').on('value', snapshot => {
+        const top3 = snapshot.val() || [];
+        renderTop3(top3);
+      });
+    }
+
+    function handleStateChange(state) {
+      // Check if host issued a room reset
+      if (state.reset_id && state.reset_id.toString() !== lastSeenResetId) {
+        lastSeenResetId = state.reset_id.toString();
+        localStorage.setItem('quiz_last_reset_id', lastSeenResetId);
+        // Clear local player profile & answers so participant starts fresh
+        localStorage.removeItem('quiz_player_id');
+        localStorage.removeItem('quiz_player_name');
+        clearSavedAnswersLocally();
+        if (playerScoreRef) {
+          playerScoreRef.off();
+          playerScoreRef = null;
+        }
+        playerId = null;
+        playerName = '';
+        currentScore = 0;
+        lastRenderedQuestionIndex = null;
+        hasAnsweredCurrentQuestion = false;
+        mySelectedChoice = null;
+        myEarnedPoints = 0;
+        document.getElementById('playerNameInput').value = '';
+        document.getElementById('badgeScore').innerText = '0';
+        document.getElementById('finalMyScore').innerText = '0';
+        document.getElementById('playerBadge').classList.add('hidden');
+        document.getElementById('playerScoreBadge').classList.add('hidden');
+        showScreen('lobby');
+        return;
+      }
+
+      if (!playerId || !playerName) {
+        showScreen('lobby');
+        return;
+      }
+
+      const status = state.status || 'lobby';
+
+      if (status === 'lobby') {
+        clearInterval(timerInterval);
+        showScreen('waiting');
+      } else if (status === 'question') {
+        showScreen('question');
+        if (window.QuizSound) QuizSound.playQuestionStart();
+        if (!currentQuestionData || currentQuestionData.index !== state.current_question_index) {
+          db.ref('live_quiz/current_question').once('value', snap => {
+            const q = snap.val();
+            if (q) {
+              currentQuestionData = q;
+              if (lastRenderedQuestionIndex !== q.index) {
+                renderQuestionContent(q);
+              }
+            }
+          });
+        } else if (lastRenderedQuestionIndex !== currentQuestionData.index) {
+          renderQuestionContent(currentQuestionData);
+        }
+        startTimer(state.time_limit || 20, state.question_start_time);
+      } else if (status === 'review') {
+        clearInterval(timerInterval);
+        showScreen('review');
+        if (window.QuizSound) QuizSound.playReviewReveal();
+        renderReviewResult(state.current_question_index);
+      } else if (status === 'finished') {
+        clearInterval(timerInterval);
+        showScreen('finished');
+        if (window.QuizSound) QuizSound.playFinishGrandFanfare();
+        if (window.confetti) {
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+      }
+    }
+
+    // --- Question Rendering & Timer ---
+    function renderQuestionContent(q) {
+      lastRenderedQuestionIndex = q.index;
+      document.getElementById('currentQNum').innerText = q.index;
+      document.getElementById('totalQNum').innerText = q.total || 5;
+      document.getElementById('reviewQNum').innerText = q.index;
+      document.getElementById('questionText').innerText = q.text || 'Question';
+
+      document.getElementById('textChoiceA').innerText = q.options ? q.options[0] : '';
+      document.getElementById('textChoiceB').innerText = q.options ? q.options[1] : '';
+      document.getElementById('textChoiceC').innerText = q.options ? q.options[2] : '';
+      document.getElementById('textChoiceD').innerText = q.options ? q.options[3] : '';
+
+      // Reset choices UI for the new question
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        const btn = document.getElementById('btnChoice' + c);
+        btn.classList.remove('selected', 'unselected', 'disabled');
+      });
+      document.getElementById('answerStatusFeedback').classList.add('hidden');
+      
+      const confirmBtn = document.getElementById('btnConfirmAnswer');
+      confirmBtn.disabled = true;
+      confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-700/60 text-slate-400 border border-white/10 flex items-center justify-center space-x-2 transition-all cursor-not-allowed";
+      document.getElementById('btnConfirmText').innerText = "Please tap an answer first";
+
+      hasAnsweredCurrentQuestion = false;
+      mySelectedChoice = null;
+      myEarnedPoints = 0;
+
+      // Check if player already answered this question (e.g. before a mobile browser refresh)
+      restoreExistingAnswerForQuestion(q.index);
+      setTimeout(renderMathFormulas, 50);
+    }
+
+    function restoreExistingAnswerForQuestion(qIndex) {
+      const localMap = getSavedAnswersMap();
+      const saved = localMap[`q${qIndex}`];
+      if (saved && saved.choice) {
+        applyAlreadySubmittedUI(saved.choice, saved.points || 500);
+      } else if (db && playerId) {
+        db.ref(`live_quiz/answers/q${qIndex}/${playerId}`).once('value', snap => {
+          const val = snap.val();
+          if (val && val.choice && lastRenderedQuestionIndex === qIndex) {
+            saveAnswerLocally(qIndex, val.choice, val.calculatedPoints || 500);
+            applyAlreadySubmittedUI(val.choice, val.calculatedPoints || 500);
+            if (currentQuizState && currentQuizState.status === 'review') {
+              renderReviewResult(qIndex);
+            }
+          }
+        });
+      }
+    }
+
+    function applyAlreadySubmittedUI(choice, points) {
+      hasAnsweredCurrentQuestion = true;
+      mySelectedChoice = choice;
+      myEarnedPoints = points;
+
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        const btn = document.getElementById('btnChoice' + c);
+        btn.classList.add('disabled');
+        if (c === choice) {
+          btn.classList.add('selected');
+          btn.classList.remove('unselected');
+        } else {
+          btn.classList.remove('selected');
+          btn.classList.add('unselected');
+        }
+      });
+
+      const confirmBtn = document.getElementById('btnConfirmAnswer');
+      confirmBtn.disabled = true;
+      confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-800 text-emerald-400 border border-emerald-500/40 flex items-center justify-center space-x-2 transition-all cursor-default";
+      document.getElementById('btnConfirmText').innerText = `Answer ${choice} submitted`;
+
+      const feedback = document.getElementById('answerStatusFeedback');
+      feedback.innerText = `✅ Answer ${choice} saved. Waiting for host reveal...`;
+      feedback.className = 'text-center py-1 text-xs font-semibold text-emerald-300';
+      feedback.classList.remove('hidden');
+    }
+
+    function startTimer(duration, startTime) {
+      clearInterval(timerInterval);
+      questionTotalTime = Math.max(5, Number(duration) || 20);
+      
+      const serverStart = startTime || getServerNow();
+      const localFallbackStart = Date.now();
+
+      function update() {
+        let elapsed = (getServerNow() - serverStart) / 1000;
+        // Guard against extreme clock skew if serverTimeOffset hasn't arrived yet
+        if (elapsed < -2 || elapsed > questionTotalTime + 300) {
+          elapsed = (Date.now() - localFallbackStart) / 1000;
+        }
+        elapsed = Math.max(0, elapsed);
+        remainingSeconds = Math.min(questionTotalTime, Math.max(0, questionTotalTime - elapsed));
+        
+        const ceilSec = Math.ceil(remainingSeconds);
+        if (window.lastTickedSecond !== ceilSec && ceilSec <= 5 && ceilSec >= 1) {
+          window.lastTickedSecond = ceilSec;
+          if (window.QuizSound) QuizSound.playTick(ceilSec <= 2);
+        }
+        document.getElementById('countdownSeconds').innerText = ceilSec;
+        const percent = Math.min(100, Math.max(0, (remainingSeconds / questionTotalTime) * 100));
+        document.getElementById('timerProgress').style.width = percent + '%';
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          if (!hasAnsweredCurrentQuestion) {
+            disableAllChoices();
+            const confirmBtn = document.getElementById('btnConfirmAnswer');
+            confirmBtn.disabled = true;
+            confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-800 text-slate-500 border border-white/5 flex items-center justify-center space-x-2 transition-all cursor-not-allowed hidden";
+            document.getElementById('answerStatusFeedback').innerText = '⏰ Time is up!';
+            document.getElementById('answerStatusFeedback').className = 'text-center py-1 text-xs font-semibold text-rose-400';
+            document.getElementById('answerStatusFeedback').classList.remove('hidden');
+          }
+        }
+      }
+
+      update();
+      timerInterval = setInterval(update, 100);
+    }
+
+    // --- 1. Select Choice (Allows changing selection before confirming) ---
+    function selectChoice(choice) {
+      if (hasAnsweredCurrentQuestion || remainingSeconds <= 0) return;
+
+      mySelectedChoice = choice;
+      if (window.QuizSound) QuizSound.playSelect();
+
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        const btn = document.getElementById('btnChoice' + c);
+        if (c === choice) {
+          btn.classList.add('selected');
+          btn.classList.remove('unselected');
+        } else {
+          btn.classList.remove('selected');
+          btn.classList.add('unselected');
+        }
+      });
+
+      const confirmBtn = document.getElementById('btnConfirmAnswer');
+      confirmBtn.disabled = false;
+      confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white shadow-lg shadow-emerald-500/30 flex items-center justify-center space-x-2 transition-all cursor-pointer pulse-btn";
+      document.getElementById('btnConfirmText').innerText = `Confirm Answer (Option ${choice})`;
+    }
+
+    // --- 2. Confirm and Submit Answer to Server ---
+    function confirmAndSubmitAnswer() {
+      if (!mySelectedChoice || hasAnsweredCurrentQuestion || remainingSeconds <= 0) return;
+
+      hasAnsweredCurrentQuestion = true;
+      const chosen = mySelectedChoice;
+
+      // Calculate Speed Bonus Points (strictly clamped between 500 and 1000)
+      const speedRatio = Math.min(1, Math.max(0, remainingSeconds / (questionTotalTime || 20)));
+      const points = Math.round(500 + (500 * speedRatio));
+      myEarnedPoints = points;
+      const timeTakenVal = Number(Math.max(0, (questionTotalTime || 20) - remainingSeconds).toFixed(2));
+
+      disableAllChoices();
+
+      const confirmBtn = document.getElementById('btnConfirmAnswer');
+      confirmBtn.disabled = true;
+      confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-800 text-emerald-400 border border-emerald-500/40 flex items-center justify-center space-x-2 transition-all cursor-default";
+      document.getElementById('btnConfirmText').innerText = `Submitting answer ${chosen}...`;
+
+      const qIndex = (currentQuestionData && currentQuestionData.index) || (currentQuizState && currentQuizState.current_question_index) || 1;
+      saveAnswerLocally(qIndex, chosen, points);
+
+      if (db && playerId) {
+        const updates = {};
+        updates[`live_quiz/answers/q${qIndex}/${playerId}`] = {
+          playerId: playerId,
+          playerName: playerName,
+          choice: chosen,
+          timeTaken: timeTakenVal,
+          calculatedPoints: points,
+          timestamp: getServerNow()
+        };
+        updates[`live_quiz/players/${playerId}/id`] = playerId;
+        updates[`live_quiz/players/${playerId}/name`] = playerName;
+        updates[`live_quiz/players/${playerId}/lastActive`] = getServerNow();
+
+        db.ref().update(updates, err => {
+          if (err) {
+            console.error('Submit answer error:', err);
+            hasAnsweredCurrentQuestion = false;
+            ['A', 'B', 'C', 'D'].forEach(c => {
+              document.getElementById('btnChoice' + c).classList.remove('disabled');
+            });
+            confirmBtn.disabled = false;
+            confirmBtn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-500 text-white shadow-lg flex items-center justify-center space-x-2 transition-all cursor-pointer";
+            document.getElementById('btnConfirmText').innerText = `Tap again to submit answer (Option ${chosen})`;
+            document.getElementById('answerStatusFeedback').innerText = '⚠️ Connection error. Please tap confirm again.';
+            document.getElementById('answerStatusFeedback').className = 'text-center py-1 text-xs font-semibold text-rose-400';
+            document.getElementById('answerStatusFeedback').classList.remove('hidden');
+          } else {
+            document.getElementById('btnConfirmText').innerText = `Answer ${chosen} submitted`;
+            document.getElementById('answerStatusFeedback').innerText = `✅ Answer ${chosen} saved. Waiting for host reveal...`;
+            document.getElementById('answerStatusFeedback').className = 'text-center py-1 text-xs font-semibold text-emerald-300';
+            document.getElementById('answerStatusFeedback').classList.remove('hidden');
+          }
+        });
+      }
+    }
+
+    function disableAllChoices() {
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        document.getElementById('btnChoice' + c).classList.add('disabled');
+      });
+    }
+
+    // --- Render Review & Top 3 ---
+    function renderReviewResult(qIndex) {
+      const idx = qIndex || (currentQuizState && currentQuizState.current_question_index) || (currentQuestionData && currentQuestionData.index) || 1;
+      document.getElementById('reviewQNum').innerText = idx;
+
+      // Ensure local answer state is restored if needed
+      if (!mySelectedChoice) {
+        const saved = getSavedAnswersMap()[`q${idx}`];
+        if (saved && saved.choice) {
+          mySelectedChoice = saved.choice;
+          myEarnedPoints = saved.points || 500;
+          hasAnsweredCurrentQuestion = true;
+        }
+      }
+
+      const card = document.getElementById('personalResultCard');
+      const icon = document.getElementById('resultIcon');
+      const title = document.getElementById('resultTitle');
+      const delta = document.getElementById('resultScoreDelta');
+
+      const correctChoice = (currentQuizState && currentQuizState.correct) || (currentQuestionData && currentQuestionData.correct) || null;
+
+      if (!mySelectedChoice) {
+        card.className = "rounded-2xl p-5 border shadow-xl space-y-2 bg-slate-800/80 border-slate-700 text-slate-300";
+        icon.innerText = "⏳";
+        title.innerText = "No answer submitted for this question";
+        delta.innerText = "+0 pts";
+      } else if (!correctChoice) {
+        card.className = "rounded-2xl p-5 border shadow-xl space-y-2 bg-cyan-950/50 border-cyan-500/40 text-cyan-200";
+        icon.innerText = "📡";
+        title.innerText = `You answered ${mySelectedChoice} (Checking answer...)`;
+        delta.innerText = "Waiting for host answer sync";
+        // Fetch current_question once in case listener hasn't arrived yet
+        if (db) {
+          db.ref('live_quiz/current_question').once('value', snap => {
+            const q = snap.val();
+            if (q && q.correct) {
+              currentQuestionData = q;
+              renderReviewResult(idx);
+            }
+          });
+        }
+      } else if (mySelectedChoice === correctChoice) {
+        card.className = "rounded-2xl p-5 border shadow-xl space-y-2 bg-emerald-950/50 border-emerald-500/50 text-emerald-300";
+        icon.innerText = "🎉";
+        title.innerText = `Correct! (You answered ${mySelectedChoice})`;
+        delta.innerText = `+${(myEarnedPoints || 500).toLocaleString()} pts`;
+      } else {
+        card.className = "rounded-2xl p-5 border shadow-xl space-y-2 bg-rose-950/50 border-rose-500/50 text-rose-300";
+        icon.innerText = "❌";
+        title.innerText = `Incorrect (You chose ${mySelectedChoice} • Correct: ${correctChoice})`;
+        delta.innerText = "+0 pts";
+      }
+    }
+
+    function renderTop3(top3) {
+      const container = document.getElementById('top3List');
+      const podium = document.getElementById('finalPodiumContainer');
+      
+      const medals = ['🥇', '🥈', '🥉'];
+      const bgColors = [
+        'bg-amber-500/20 border-amber-500/40 text-amber-200',
+        'bg-slate-300/20 border-slate-300/40 text-slate-200',
+        'bg-amber-700/20 border-amber-700/40 text-amber-300'
+      ];
+
+      // Top 3 in review
+      if (!top3 || top3.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-500 py-3">No participants scored on this question yet</div>`;
+      } else {
+        container.innerHTML = top3.slice(0, 3).map((item, idx) => `
+          <div class="flex items-center justify-between p-3 rounded-xl border ${bgColors[idx] || 'bg-white/5 border-white/10'}">
+            <div class="flex items-center space-x-3 truncate">
+              <span class="text-xl">${medals[idx] || (idx + 1)}</span>
+              <span class="font-bold text-sm truncate text-white">${escapeHtml(item.name || 'Player')}</span>
+            </div>
+            <span class="font-mono font-bold text-sm ml-2 text-cyan-300">${(item.score || 0).toLocaleString()}</span>
+          </div>
+        `).join('');
+      }
+
+      // Final Podium
+      if (top3 && top3.length > 0) {
+        podium.innerHTML = top3.slice(0, 3).map((item, idx) => `
+          <div class="flex items-center justify-between p-4 rounded-xl border ${bgColors[idx]}">
+            <div class="flex items-center space-x-3 truncate">
+              <span class="text-2xl">${medals[idx]}</span>
+              <div class="text-left truncate">
+                <span class="font-bold text-base block text-white truncate">${escapeHtml(item.name || 'Player')}</span>
+                <span class="text-[11px] opacity-75">Rank #${idx + 1}</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-mono font-black text-lg text-amber-300">${(item.score || 0).toLocaleString()}</span>
+              <span class="text-[10px] block opacity-75">pts</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    // Run on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebase();
+      if (window.QuizSound) updatePlayerSoundUI();
+      renderMathFormulas();
+    });
+  </script>
+</body>
+</html>

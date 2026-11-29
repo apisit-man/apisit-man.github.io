@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stickman vs. The Clock — 9:16 Animation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1412;
+      --panel-bg: rgba(23, 32, 28, 0.85);
+      --panel-border: rgba(163, 201, 168, 0.2);
+      --accent-green: #3A7D44;
+      --accent-sage: #A3C9A8;
+      --accent-gold: #D4AF37;
+      --text-light: #F7F5EB;
+      --text-dim: #9FA8A3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 20%, #1a2920 0%, #0d1410 100%);
+      color: var(--text-light);
+      font-family: 'Prompt', -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .studio-container {
+      display: flex;
+      flex-direction: row;
+      gap: 28px;
+      max-width: 1380px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Phone Mockup Canvas Wrapper */
+    .viewport-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-mockup {
+      width: 375px;
+      height: 667px;
+      background: #000;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 18px;
+      width: 110px;
+      height: 20px;
+      background: #000;
+      border-radius: 12px;
+      z-index: 20;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      background: #17261E;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Studio Controls Panel */
+    .controls-panel {
+      flex: 1;
+      max-width: 580px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .badge-loop {
+      background: rgba(58, 125, 68, 0.25);
+      color: var(--accent-sage);
+      border: 1px solid var(--accent-green);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Beat Indicator */
+    .beat-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .beat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .beat-name {
+      font-weight: 600;
+      color: var(--accent-sage);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .beat-time {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .beat-text-preview {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    .beat-text-preview span.hl {
+      color: #5ade74;
+      font-weight: 600;
+    }
+
+    .beat-vo-preview {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* Scrubber & Timeline */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    input[type="range"].scrubber {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-sage);
+      box-shadow: 0 0 10px var(--accent-green);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Audio Sync Section */
+    .audio-sync-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .audio-sync-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .audio-sync-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .audio-sync-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .btn-file-upload {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-file-upload:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--accent-sage);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Buttons Row */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #23372B;
+      border: 1px solid var(--accent-sage);
+      color: #F7F5EB;
+    }
+
+    .btn-primary:hover {
+      background: #2e4738;
+      box-shadow: 0 4px 16px rgba(58, 125, 68, 0.3);
+    }
+
+    .btn-record {
+      background: linear-gradient(135deg, #2D5A27 0%, #1A3A16 100%);
+      color: #ffffff;
+      border: 1px solid #5ade74;
+      box-shadow: 0 4px 20px rgba(90, 222, 116, 0.25);
+    }
+
+    .btn-record:hover {
+      background: linear-gradient(135deg, #376f30 0%, #20491b 100%);
+      box-shadow: 0 6px 25px rgba(90, 222, 116, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-record.recording {
+      background: linear-gradient(135deg, #c0392b 0%, #962d22 100%);
+      border-color: #ff6b6b;
+      animation: pulseRecord 1.5s infinite;
+    }
+
+    @keyframes pulseRecord {
+      0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(231, 76, 60, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+    }
+
+    /* Sound Synthesizer Toggle */
+    .synth-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-dim);
+      padding: 0 4px;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Recording Status Banner */
+    .status-toast {
+      padding: 8px 14px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--accent-sage);
+      text-align: center;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .studio-container {
+        flex-direction: column;
+      }
+      .controls-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-container">
+    <!-- Viewport Column (Vertical 9:16) -->
+    <div class="viewport-column">
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="canvas-wrapper">
+          <canvas id="animCanvas" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Column -->
+    <div class="controls-panel">
+      <div class="panel-header">
+        <div class="title-group">
+          <h1>⏱️ Stickman vs. The Clock</h1>
+          <p>Viral 9:16 Minimalist Life Lesson Animation (English)</p>
+        </div>
+        <div class="badge-loop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/>
+          </svg>
+          38s Loop
+        </div>
+      </div>
+
+      <!-- Live Beat Info -->
+      <div class="beat-card">
+        <div class="beat-header">
+          <span class="beat-name" id="beatName">Beat 1: The Futile Struggle</span>
+          <span class="beat-time" id="beatTimeRange">00:00 - 00:06</span>
+        </div>
+        <div class="beat-text-preview" id="beatTextPreview">
+          We often spend our lives <span class="hl">fighting</span> against time
+        </div>
+        <div class="beat-vo-preview" id="beatVoPreview">
+          "We spend so much energy fighting back... trying to stop what never stops moving."
+        </div>
+      </div>
+
+      <!-- Scrubber -->
+      <div class="timeline-container">
+        <div class="time-labels">
+          <span id="currentTimeDisplay">00:00.0</span>
+          <span>00:38.0</span>
+        </div>
+        <input type="range" class="scrubber" id="timeScrubber" min="0" max="38" step="0.05" value="0">
+      </div>
+
+      <!-- Audio VO Input -->
+      <div class="audio-sync-box">
+        <div class="audio-sync-info">
+          <div class="audio-sync-title" id="audioFileName">🎙️ TTS Voiceover (Optional)</div>
+          <div class="audio-sync-desc">Upload a .wav / .mp3 file from Google AI Studio to sync into the clip</div>
+        </div>
+        <label class="btn-file-upload">
+          Choose Audio File
+          <input type="file" id="voFileInput" accept="audio/*">
+        </label>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button class="btn btn-primary" id="playBtn">
+          <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="playBtnText">Play Animation</span>
+        </button>
+
+        <button class="btn btn-record" id="recordBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="8"></circle>
+          </svg>
+          <span id="recordBtnText">Record Video (Export MP4/WebM)</span>
+        </button>
+      </div>
+
+      <div class="synth-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="synthBgmCheck" checked>
+          <span>Enable Web Audio Synth (Lo-Fi Chords &amp; Friction FX)</span>
+        </label>
+      </div>
+
+      <div class="status-toast" id="statusToast">
+        Recording 60 FPS video with audio... Please wait for the 38s loop to finish
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DATA STRUCTURE & BEAT DEFINITIONS (38s Loop)
+       ========================================================================== */
+    const TOTAL_DURATION = 38.0;
+
+    const BEATS = [
+      {
+        id: 1,
+        start: 0.0,
+        end: 6.5,
+        name: "Beat 1: The Futile Struggle",
+        line1: "We often spend our lives",
+        line2: "fighting against time",
+        highlight: "fighting",
+        vo: "We spend so much energy fighting back... trying to stop what never stops moving.",
+        bgTop: [37, 57, 46],      // #25392E
+        bgBottom: [23, 38, 30],   // #17261E
+        state: "struggle"
+      },
+      {
+        id: 2,
+        start: 6.5,
+        end: 16.5,
+        name: "Beat 2: The Shift in Perspective",
+        line1: "Until we accept and",
+        line2: "let time carry us",
+        highlight: "let time carry us",
+        vo: "Until the day we understand... just climb up, sit back, and let time do its work.",
+        bgTop: [244, 242, 234],   // #F4F2EA
+        bgBottom: [197, 214, 200],// #C5D6C8
+        state: "sit_relax"
+      },
+      {
+        id: 3,
+        start: 16.5,
+        end: 22.5,
+        name: "Beat 3: Adapting to Change",
+        line1: "Every moment has its own",
+        line2: "perfect rhythm",
+        highlight: "perfect rhythm",
+        vo: "When life begins to flow, every beat feels light and effortless.",
+        bgTop: [244, 242, 234],   // #F4F2EA
+        bgBottom: [205, 224, 212],// Soft Sage
+        state: "swing_gravity"
+      },
+      {
+        id: 4,
+        start: 22.5,
+        end: 29.5,
+        name: "Beat 4: Human Imperfection",
+        line1: "Yet sometimes, fear pulls us back to",
+        line2: "square one",
+        highlight: "square one",
+        vo: "Yet sometimes... worry makes us let go and struggle against it all over again.",
+        bgTop: [37, 57, 46],      // #25392E
+        bgBottom: [23, 38, 30],   // #17261E
+        state: "struggle_again"
+      },
+      {
+        id: 5,
+        start: 29.5,
+        end: 34.5,
+        name: "Beat 5: Mindful Choice",
+        line1: "Just gather your awareness and",
+        line2: "choose again",
+        highlight: "choose again",
+        vo: "Yet this time, we catch ourselves sooner... knowing when to pause and step back up.",
+        bgTop: [247, 245, 238],   // #F7F5EE
+        bgBottom: [215, 228, 218],
+        state: "step_up"
+      },
+      {
+        id: 6,
+        start: 34.5,
+        end: 38.0,
+        name: "Beat 6: The Eternal Loop",
+        line1: "Life is not meant to be fought, but",
+        line2: "lived in harmony",
+        highlight: "lived in harmony",
+        vo: "Because life is not meant to be fought... it is meant for us to learn to journey together.",
+        bgTop: [247, 245, 238],   // #F7F5EE
+        bgBottom: [226, 212, 186],// #E2D4BA (Golden cream)
+        state: "sit_peaceful"
+      }
+    ];
+
+    /* ==========================================================================
+       2. PROCEDURAL WEB AUDIO SYNTHESIZER (Lo-Fi Chords & Friction FX)
+       ========================================================================== */
+    class AudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.dest = null;
+        this.isPlaying = false;
+        this.noiseNode = null;
+        this.noiseFilter = null;
+        this.noiseGain = null;
+        this.padGain = null;
+        this.userAudio = new Audio();
+        this.userAudioSource = null;
+        this.isUserAudioLoaded = false;
+        this.nextChordTime = 0;
+      }
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+        this.dest = this.ctx.createMediaStreamDestination();
+
+        // Friction noise generator
+        const bufferSize = this.ctx.sampleRate * 2;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        this.noiseNode = this.ctx.createBufferSource();
+        this.noiseNode.buffer = noiseBuffer;
+        this.noiseNode.loop = true;
+
+        this.noiseFilter = this.ctx.createBiquadFilter();
+        this.noiseFilter.type = 'bandpass';
+        this.noiseFilter.frequency.value = 1200;
+        this.noiseFilter.Q.value = 3.0;
+
+        this.noiseGain = this.ctx.createGain();
+        this.noiseGain.gain.value = 0;
+
+        this.noiseNode.connect(this.noiseFilter);
+        this.noiseFilter.connect(this.noiseGain);
+        this.noiseGain.connect(this.ctx.destination);
+        this.noiseGain.connect(this.dest);
+        this.noiseNode.start();
+
+        // Master BGM Gain
+        this.padGain = this.ctx.createGain();
+        this.padGain.gain.value = 0.28;
+        this.padGain.connect(this.ctx.destination);
+        this.padGain.connect(this.dest);
+      }
+
+      loadUserVoice(file) {
+        this.init();
+        const url = URL.createObjectURL(file);
+        this.userAudio.src = url;
+        this.userAudio.load();
+        this.isUserAudioLoaded = true;
+
+        if (!this.userAudioSource) {
+          this.userAudioSource = this.ctx.createMediaElementSource(this.userAudio);
+          this.userAudioSource.connect(this.ctx.destination);
+          this.userAudioSource.connect(this.dest);
+        }
+      }
+
+      setFriction(amount) {
+        if (!this.noiseGain || !this.ctx) return;
+        const target = Math.max(0, Math.min(1, amount)) * 0.18;
+        this.noiseGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.05);
+      }
+
+      playChord(freqs, duration = 3.5) {
+        if (!this.ctx || !document.getElementById('synthBgmCheck').checked) return;
+        freqs.forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+
+          const now = this.ctx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.padGain);
+          osc.start(now);
+          osc.stop(now + duration);
+        });
+      }
+
+      triggerChordForBeat(beatId) {
+        if (!this.ctx) return;
+        // Emotional chord maps (Lo-Fi 7th & 9th chords)
+        if (beatId === 1 || beatId === 4) {
+          // Dark moody struggle (A minor low / friction)
+          this.playChord([110, 164.81, 220, 261.63], 3.0);
+        } else if (beatId === 2) {
+          // Warm opening (F maj7 / C)
+          this.playChord([174.61, 220, 261.63, 329.63], 4.0);
+        } else if (beatId === 3) {
+          // Floating melodic (G6 / D)
+          this.playChord([196, 246.94, 293.66, 329.63], 3.5);
+        } else if (beatId === 5) {
+          // Awoken clarity (E minor to F)
+          this.playChord([164.81, 196, 246.94, 293.66], 3.2);
+        } else if (beatId === 6) {
+          // Peaceful Golden Resolution (C maj9)
+          this.playChord([130.81, 164.81, 196, 246.94, 293.66], 4.5);
+        }
+      }
+
+      syncAudioTime(timeInSec, isPlaying) {
+        if (this.isUserAudioLoaded) {
+          if (Math.abs(this.userAudio.currentTime - timeInSec) > 0.25) {
+            this.userAudio.currentTime = timeInSec;
+          }
+          if (isPlaying && this.userAudio.paused) {
+            this.userAudio.play().catch(() => {});
+          } else if (!isPlaying && !this.userAudio.paused) {
+            this.userAudio.pause();
+          }
+        }
+      }
+    }
+
+    const audioSys = new AudioEngine();
+
+    /* ==========================================================================
+       3. CANVAS ENGINE & PROCEDURAL STICKMAN RIG
+       ========================================================================== */
+    const canvas = document.getElementById('animCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let currentTime = 0;
+    let isPlaying = false;
+    let lastTimestamp = 0;
+    let currentBeatIndex = 0;
+    let particles = [];
+    let lastChordBeatId = -1;
+
+    // Canvas coordinate spaces (1080 x 1920 logical space)
+    const CW = 1080;
+    const CH = 1920;
+    const CLOCK_CENTER_X = CW / 2;
+    const CLOCK_CENTER_Y = CH / 2 + 120;
+    const CLOCK_RADIUS = 390;
+    const HAND_LENGTH = 370;
+
+    class Particle {
+      constructor(x, y, vx, vy, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.alpha = 1.0;
+        this.color = color;
+        this.size = Math.random() * 4 + 2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= 0.04;
+      }
+      draw(c) {
+        if (this.alpha <= 0) return;
+        c.save();
+        c.globalAlpha = this.alpha;
+        c.fillStyle = this.color;
+        c.beginPath();
+        c.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+    }
+
+    function emitFrictionParticles(x, y, isDark) {
+      const color = isDark ? 'rgba(255,255,255,0.8)' : 'rgba(30,30,30,0.8)';
+      for (let i = 0; i < 3; i++) {
+        particles.push(new Particle(
+          x + (Math.random() * 16 - 8),
+          y + (Math.random() * 6 - 3),
+          (Math.random() - 0.5) * 5 - 2,
+          -Math.random() * 3 - 1,
+          color
+        ));
+      }
+    }
+
+    function getCurrentBeat(time) {
+      for (let i = 0; i < BEATS.length; i++) {
+        if (time >= BEATS[i].start && time < BEATS[i].end) {
+          return { beat: BEATS[i], index: i };
+        }
+      }
+      return { beat: BEATS[BEATS.length - 1], index: BEATS.length - 1 };
+    }
+
+    // Linear color interpolation
+    function lerpColor(c1, c2, t) {
+      t = Math.max(0, Math.min(1, t));
+      return [
+        Math.round(c1[0] + (c2[0] - c1[0]) * t),
+        Math.round(c1[1] + (c2[1] - c1[1]) * t),
+        Math.round(c1[2] + (c2[2] - c1[2]) * t)
+      ];
+    }
+
+    /* --------------------------------------------------------------------------
+       Stickman Drawing with Kinematic Hierarchy
+       -------------------------------------------------------------------------- */
+    function drawStickman(c, {
+      x, y,
+      pose = "push",       // "push", "sit", "swing", "step"
+      jitter = 0,
+      t = 0,
+      scale = 1.0,
+      color = "#111111"
+    }) {
+      c.save();
+      c.translate(x + (jitter ? (Math.random() - 0.5) * jitter : 0),
+                  y + (jitter ? (Math.random() - 0.5) * jitter : 0));
+      c.scale(scale, scale);
+
+      c.lineWidth = 9;
+      c.lineCap = "round";
+      c.lineJoin = "round";
+      c.strokeStyle = color;
+      c.fillStyle = color;
+
+      const HEAD_R = 22;
+      const SPINE_LEN = 62;
+      const LIMB_SEG = 32;
+
+      if (pose === "push") {
+        // Leaning forward at ~42 degrees straining against the hand
+        const pelvisX = 0;
+        const pelvisY = 0;
+        const neckX = -38;
+        const neckY = -SPINE_LEN + 10;
+
+        // Curved spine (C-curve)
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.quadraticCurveTo(-15, -28, neckX, neckY);
+        c.stroke();
+
+        // Head pushed down
+        c.beginPath();
+        c.arc(neckX - 12, neckY - HEAD_R + 6, HEAD_R, 0, Math.PI * 2);
+        c.fill();
+
+        // Straining arms reaching right against the clock hand
+        // Arm 1
+        c.beginPath();
+        c.moveTo(neckX, neckY + 8);
+        c.lineTo(neckX + 32, neckY - 2);
+        c.lineTo(neckX + 68, neckY - 14);
+        c.stroke();
+        // Arm 2
+        c.beginPath();
+        c.moveTo(neckX, neckY + 12);
+        c.lineTo(neckX + 26, neckY + 14);
+        c.lineTo(neckX + 64, neckY + 2);
+        c.stroke();
+
+        // Deeply bent legs digging into the ground
+        // Front Leg
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX - 18, pelvisY + 34);
+        c.lineTo(pelvisX + 16, pelvisY + 68);
+        c.stroke();
+        // Back Leg slipping
+        const slipX = Math.sin(t * 30) * 4;
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX - 42, pelvisY + 28);
+        c.lineTo(pelvisX - 68 + slipX, pelvisY + 68);
+        c.stroke();
+
+      } else if (pose === "sit") {
+        // Sitting relaxed on top of the clock hand, gentle breathing
+        const breath = Math.sin(t * 2.4) * 3;
+        const pelvisX = 0;
+        const pelvisY = 0;
+        const neckX = -4;
+        const neckY = -SPINE_LEN + breath;
+
+        // Relaxed S-curve spine
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.quadraticCurveTo(-8, -SPINE_LEN / 2, neckX, neckY);
+        c.stroke();
+
+        // Head tilted slightly upwards (peaceful)
+        c.beginPath();
+        c.arc(neckX + 4, neckY - HEAD_R + 2, HEAD_R, 0, Math.PI * 2);
+        c.fill();
+
+        // Resting arms on knees / thighs
+        c.beginPath();
+        c.moveTo(neckX, neckY + 8);
+        c.lineTo(neckX + 18, neckY + 32);
+        c.lineTo(neckX + 34, pelvisY + 10);
+        c.stroke();
+
+        // Dangling legs swinging gently
+        const legSwing = Math.sin(t * 1.8) * 8;
+        // Thigh horizontal on the hand, calf dangling down
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX + 36, pelvisY + 4);
+        c.lineTo(pelvisX + 38 + legSwing, pelvisY + 48);
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX + 28, pelvisY + 6);
+        c.lineTo(pelvisX + 28 - legSwing, pelvisY + 44);
+        c.stroke();
+
+      } else if (pose === "swing") {
+        // Hanging underneath the hand with hands holding on, body swinging like pendulum
+        const swingAngle = Math.sin(t * 2.8) * 0.35;
+        c.save();
+        c.rotate(swingAngle);
+
+        const handX = 0;
+        const handY = 0;
+        const neckY = 46;
+        const pelvisY = neckY + SPINE_LEN;
+
+        // Hands gripping hand
+        c.beginPath();
+        c.moveTo(handX - 10, handY);
+        c.lineTo(handX - 5, neckY);
+        c.moveTo(handX + 10, handY);
+        c.lineTo(handX + 5, neckY);
+        c.stroke();
+
+        // Torso hanging down
+        c.beginPath();
+        c.moveTo(0, neckY);
+        c.lineTo(0, pelvisY);
+        c.stroke();
+
+        // Head looking down/playful
+        c.beginPath();
+        c.arc(0, neckY - HEAD_R + 6, HEAD_R, 0, Math.PI * 2);
+        c.fill();
+
+        // Dangling legs lagging the swing
+        const legLag = Math.sin(t * 2.8 - 0.6) * 22;
+        c.beginPath();
+        c.moveTo(0, pelvisY);
+        c.lineTo(-12 + legLag * 0.5, pelvisY + LIMB_SEG);
+        c.lineTo(-16 + legLag, pelvisY + LIMB_SEG * 2);
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(0, pelvisY);
+        c.lineTo(12 + legLag * 0.5, pelvisY + LIMB_SEG);
+        c.lineTo(16 + legLag, pelvisY + LIMB_SEG * 2);
+        c.stroke();
+
+        c.restore();
+
+      } else if (pose === "step") {
+        // Stepping calmly back onto the hand
+        const pelvisX = 0;
+        const pelvisY = 0;
+        const neckX = 10;
+        const neckY = -SPINE_LEN;
+
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(neckX, neckY);
+        c.stroke();
+
+        c.beginPath();
+        c.arc(neckX + 4, neckY - HEAD_R, HEAD_R, 0, Math.PI * 2);
+        c.fill();
+
+        // Arms reaching forward calmly
+        c.beginPath();
+        c.moveTo(neckX, neckY + 10);
+        c.lineTo(neckX + 28, neckY + 28);
+        c.lineTo(neckX + 50, neckY + 16);
+        c.stroke();
+
+        // One leg stepping up high onto hand, other on base
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX + 25, pelvisY - 14);
+        c.lineTo(pelvisX + 48, pelvisY + 8);
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(pelvisX, pelvisY);
+        c.lineTo(pelvisX - 16, pelvisY + 34);
+        c.lineTo(pelvisX - 18, pelvisY + 68);
+        c.stroke();
+      }
+
+      c.restore();
+    }
+
+    /* --------------------------------------------------------------------------
+       Render Main Frame
+       -------------------------------------------------------------------------- */
+    function drawScene(timeSec) {
+      const currentBeatData = getCurrentBeat(timeSec);
+      const beat = currentBeatData.beat;
+
+      // Background color interpolation
+      const prevBeat = BEATS[(currentBeatData.index - 1 + BEATS.length) % BEATS.length];
+      const timeInBeat = timeSec - beat.start;
+      const transitionTime = 0.8;
+      let curTop, curBottom;
+
+      if (timeInBeat < transitionTime && timeSec > 0.5) {
+        const factor = timeInBeat / transitionTime;
+        curTop = lerpColor(prevBeat.bgTop, beat.bgTop, factor);
+        curBottom = lerpColor(prevBeat.bgBottom, beat.bgBottom, factor);
+      } else {
+        curTop = beat.bgTop;
+        curBottom = beat.bgBottom;
+      }
+
+      // 1. Draw Canvas Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, CH);
+      grad.addColorStop(0, `rgb(${curTop[0]}, ${curTop[1]}, ${curTop[2]})`);
+      grad.addColorStop(1, `rgb(${curBottom[0]}, ${curBottom[1]}, ${curBottom[2]})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, CW, CH);
+
+      const isDarkMode = (beat.id === 1 || beat.id === 4);
+      const mainColor = isDarkMode ? '#111111' : '#1A1A1A';
+      const dialColor = isDarkMode ? 'rgba(247, 245, 235, 0.14)' : 'rgba(26, 26, 26, 0.12)';
+      const handColor = isDarkMode ? '#F7F5EB' : '#1A1A1A';
+      const highlightTextColor = isDarkMode ? '#A3C9A8' : '#3A7D44';
+
+      // 2. Draw Typography at Safe Zone (Y = 280)
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Title Line 1
+      ctx.font = '400 48px "Prompt", sans-serif';
+      ctx.fillStyle = isDarkMode ? '#F7F5EB' : '#1A1A1A';
+      ctx.fillText(beat.line1, CW / 2, 260);
+
+      // Punchline Line 2 (with highlighted colored word)
+      ctx.font = '600 58px "Prompt", sans-serif';
+      const fullLine2 = beat.line2;
+      const hlWord = beat.highlight;
+
+      if (fullLine2.includes(hlWord)) {
+        // Draw centered with highlighted section
+        const parts = fullLine2.split(hlWord);
+        const prefix = parts[0] || "";
+        const suffix = parts[1] || "";
+
+        ctx.font = '600 58px "Prompt", sans-serif';
+        const wPrefix = ctx.measureText(prefix).width;
+        const wHl = ctx.measureText(hlWord).width;
+        const wSuffix = ctx.measureText(suffix).width;
+        const totalW = wPrefix + wHl + wSuffix;
+
+        let curX = CW / 2 - totalW / 2;
+        if (prefix) {
+          ctx.fillStyle = isDarkMode ? '#F7F5EB' : '#1A1A1A';
+          ctx.fillText(prefix, curX + wPrefix / 2, 332);
+          curX += wPrefix;
+        }
+        // Highlight word
+        ctx.fillStyle = highlightTextColor;
+        ctx.fillText(hlWord, curX + wHl / 2, 332);
+        curX += wHl;
+
+        if (suffix) {
+          ctx.fillStyle = isDarkMode ? '#F7F5EB' : '#1A1A1A';
+          ctx.fillText(suffix, curX + wSuffix / 2, 332);
+        }
+      } else {
+        ctx.fillStyle = isDarkMode ? '#F7F5EB' : '#1A1A1A';
+        ctx.fillText(fullLine2, CW / 2, 332);
+      }
+      ctx.restore();
+
+      // 3. Draw Minimalist Clock Prop
+      ctx.save();
+      ctx.translate(CLOCK_CENTER_X, CLOCK_CENTER_Y);
+
+      // Clock Outer Rim
+      ctx.strokeStyle = dialColor;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(0, 0, CLOCK_RADIUS, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Clock Hour Dots
+      ctx.fillStyle = dialColor;
+      for (let i = 0; i < 12; i++) {
+        const dotAngle = (i / 12) * Math.PI * 2;
+        const dotR = (i % 3 === 0) ? 9 : 5;
+        const dx = Math.cos(dotAngle) * (CLOCK_RADIUS - 30);
+        const dy = Math.sin(dotAngle) * (CLOCK_RADIUS - 30);
+        ctx.beginPath();
+        ctx.arc(dx, dy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Calculate Clock Hand Angle (One continuous 360 degree revolution in 38s)
+      const START_ANGLE = (210 * Math.PI) / 180;
+      const handAngle = START_ANGLE + (timeSec / TOTAL_DURATION) * Math.PI * 2;
+
+      // Draw Center Pivot
+      ctx.fillStyle = handColor;
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw Revolving Needle / Hand
+      ctx.save();
+      ctx.rotate(handAngle);
+      ctx.strokeStyle = handColor;
+      ctx.lineWidth = 18;
+      ctx.lineCap = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(-35, 0);
+      ctx.lineTo(HAND_LENGTH, 0);
+      ctx.stroke();
+
+      // Hand Arrow / Finial
+      ctx.fillStyle = handColor;
+      ctx.beginPath();
+      ctx.arc(HAND_LENGTH - 10, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore(); // Restore needle rotation
+      ctx.restore(); // Restore clock center translate
+
+      // 4. Stickman Rigging & Physics Action per Beat
+      const handCos = Math.cos(handAngle);
+      const handSin = Math.sin(handAngle);
+      const midHandX = CLOCK_CENTER_X + handCos * (HAND_LENGTH * 0.62);
+      const midHandY = CLOCK_CENTER_Y + handSin * (HAND_LENGTH * 0.62);
+
+      let frictionAmount = 0;
+
+      if (beat.id === 1) {
+        const floorY = CLOCK_CENTER_Y + CLOCK_RADIUS - 10;
+        const pushX = CLOCK_CENTER_X - 60;
+        const stickColor = "#111111";
+
+        drawStickman(ctx, {
+          x: pushX,
+          y: floorY - 68,
+          pose: "push",
+          jitter: 3.0,
+          t: timeSec,
+          color: stickColor
+        });
+
+        frictionAmount = 1.0;
+        emitFrictionParticles(pushX + 20, floorY, isDarkMode);
+
+      } else if (beat.id === 2) {
+        const stickColor = "#1A1A1A";
+        const sitOffsetX = -handSin * 30;
+        const sitOffsetY = handCos * 30;
+
+        ctx.save();
+        ctx.translate(midHandX + sitOffsetX, midHandY + sitOffsetY);
+        ctx.rotate(handAngle);
+        drawStickman(ctx, {
+          x: 0,
+          y: -10,
+          pose: "sit",
+          jitter: 0,
+          t: timeSec,
+          color: stickColor
+        });
+        ctx.restore();
+
+      } else if (beat.id === 3) {
+        const stickColor = "#1A1A1A";
+        ctx.save();
+        ctx.translate(midHandX, midHandY);
+        drawStickman(ctx, {
+          x: 0,
+          y: 0,
+          pose: "swing",
+          jitter: 0,
+          t: timeSec,
+          color: stickColor
+        });
+        ctx.restore();
+
+      } else if (beat.id === 4) {
+        const floorY = CLOCK_CENTER_Y + CLOCK_RADIUS - 10;
+        const pushX = CLOCK_CENTER_X + 110;
+        const stickColor = "#111111";
+
+        drawStickman(ctx, {
+          x: pushX,
+          y: floorY - 68,
+          pose: "push",
+          jitter: 2.5,
+          scale: -1.0,
+          t: timeSec,
+          color: stickColor
+        });
+
+        frictionAmount = 0.85;
+        emitFrictionParticles(pushX - 20, floorY, isDarkMode);
+
+      } else if (beat.id === 5) {
+        const floorY = CLOCK_CENTER_Y + CLOCK_RADIUS - 10;
+        const stickColor = "#1A1A1A";
+
+        drawStickman(ctx, {
+          x: CLOCK_CENTER_X - 100,
+          y: floorY - 68,
+          pose: "step",
+          jitter: 0,
+          t: timeSec,
+          color: stickColor
+        });
+
+      } else if (beat.id === 6) {
+        const stickColor = "#1A1A1A";
+        const sitOffsetX = -handSin * 32;
+        const sitOffsetY = handCos * 32;
+
+        ctx.save();
+        ctx.translate(midHandX + sitOffsetX, midHandY + sitOffsetY);
+        ctx.rotate(handAngle);
+        drawStickman(ctx, {
+          x: 0,
+          y: -12,
+          pose: "sit",
+          jitter: 0,
+          t: timeSec,
+          color: stickColor
+        });
+        ctx.restore();
+      }
+
+      audioSys.setFriction(frictionAmount);
+
+      // 5. Update & Draw Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw(ctx);
+        if (particles[i].alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      return beat;
+    }
+
+    // Expose frame renderer for video exporter scripts
+    window.renderFrameAtTime = function(timeSec) {
+      drawScene(timeSec);
+      return canvas.toDataURL('image/jpeg', 0.92);
+    };
+
+    function render(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = 0; // Seamless loop!
+          if (isRecording) {
+            stopRecording();
+          }
+        }
+        document.getElementById('timeScrubber').value = currentTime;
+        audioSys.syncAudioTime(currentTime, true);
+      }
+
+      const beat = drawScene(currentTime);
+      updateUIForBeat(beat, currentTime);
+
+      if (beat.id !== lastChordBeatId) {
+        audioSys.triggerChordForBeat(beat.id);
+        lastChordBeatId = beat.id;
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    /* --------------------------------------------------------------------------
+       UI Helper Updates
+       -------------------------------------------------------------------------- */
+    function updateUIForBeat(beat, time) {
+      document.getElementById('beatName').textContent = beat.name;
+      document.getElementById('beatTimeRange').textContent =
+        `00:${String(Math.floor(beat.start)).padStart(2, '0')} - 00:${String(Math.floor(beat.end)).padStart(2, '0')}`;
+
+      // Update text preview
+      const previewEl = document.getElementById('beatTextPreview');
+      previewEl.innerHTML = `${beat.line1} <span class="hl">${beat.highlight}</span> ${beat.line2.replace(beat.highlight, '').trim()}`;
+
+      document.getElementById('beatVoPreview').textContent = `"${beat.vo}"`;
+
+      const sec = Math.floor(time);
+      const ms = Math.floor((time - sec) * 10);
+      document.getElementById('currentTimeDisplay').textContent =
+        `00:${String(sec).padStart(2, '0')}.${ms}`;
+    }
+
+    /* ==========================================================================
+       4. CONTROLS, RECORDING & VIDEO EXPORT (MediaRecorder)
+       ========================================================================== */
+    const playBtn = document.getElementById('playBtn');
+    const recordBtn = document.getElementById('recordBtn');
+    const timeScrubber = document.getElementById('timeScrubber');
+    const voFileInput = document.getElementById('voFileInput');
+    const statusToast = document.getElementById('statusToast');
+
+    playBtn.addEventListener('click', () => {
+      audioSys.init();
+      isPlaying = !isPlaying;
+      playBtn.classList.toggle('playing', isPlaying);
+      document.getElementById('playBtnText').textContent = isPlaying ? "Pause Animation" : "Play Animation";
+      if (!isPlaying) {
+        audioSys.syncAudioTime(currentTime, false);
+      }
+    });
+
+    timeScrubber.addEventListener('input', (e) => {
+      currentTime = parseFloat(e.target.value);
+      audioSys.syncAudioTime(currentTime, isPlaying);
+    });
+
+    voFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        audioSys.loadUserVoice(file);
+        document.getElementById('audioFileName').textContent = `✅ Audio loaded: ${file.name}`;
+      }
+    });
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    recordBtn.addEventListener('click', () => {
+      if (isRecording) {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    });
+
+    function startRecording() {
+      audioSys.init();
+      recordedChunks = [];
+      currentTime = 0;
+      timeScrubber.value = 0;
+      isPlaying = true;
+      isRecording = true;
+
+      // Merge Canvas 60fps Video Stream + Web Audio Destination Audio Stream
+      const canvasStream = canvas.captureStream(60);
+      const audioStream = audioSys.dest.stream;
+
+      const combinedTracks = [
+        ...canvasStream.getVideoTracks(),
+        ...audioStream.getAudioTracks()
+      ];
+      const combinedStream = new MediaStream(combinedTracks);
+
+      const mimeType = MediaRecorder.isTypeSupported('video/mp4; codecs=avc1')
+        ? 'video/mp4'
+        : 'video/webm; codecs=vp9';
+
+      mediaRecorder = new MediaRecorder(combinedStream, {
+        mimeType: mimeType,
+        videoBitsPerSecond: 8000000 // 8 Mbps High Quality
+      });
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+        const blob = new Blob(recordedChunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `stickman_clock_lesson_38s.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        statusToast.style.display = 'none';
+        recordBtn.classList.remove('recording');
+        document.getElementById('recordBtnText').textContent = "Record Video (Export MP4/WebM)";
+        isRecording = false;
+      };
+
+      mediaRecorder.start();
+      recordBtn.classList.add('recording');
+      document.getElementById('recordBtnText').textContent = "Recording... (Click to stop)";
+      statusToast.style.display = 'block';
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    // Kick off animation loop
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

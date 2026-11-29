@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Atlas 3D · Interactive Anatomy - Dr. Apisit Tongchai</title>
+  <meta name="description" content="Interactive 3D Human Anatomy Atlas with layered anatomical systems, explode view, and real-time structure inspection.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <link rel="canonical" href="https://apisit-man.github.io/applications/human-atlas/index-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/applications/human-atlas/index.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/applications/human-atlas/index-en.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Top Navigation / Header -->
+    <header class="atlas-header">
+      <div class="brand-group">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span>BRITANNICA ANATOMICAL STANDARD</span>
+        </div>
+        <h1 class="brand-title">Human Atlas <span class="badge-3d">3D</span></h1>
+        <p class="brand-sub">Standard 206 bones of the human skeleton (Encyclopaedia Britannica) · Biology &amp; Medical Learning Media</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="model-select-wrapper">
+          <svg class="model-select-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <select id="model-selector" class="model-select" aria-label="Select Anatomical 3D Model">
+            <option value="full-body-skeleton" selected>💀 Standard 206 Bones of Human Skeleton (Britannica)</option>
+            <option value="skeleton-thoracic">🦴 Clinical Thorax &amp; Skeleton (LUMC · 51 Bones)</option>
+            <option value="respiratory-system">🫁 Respiratory Tree &amp; Lungs (Z-Anatomy · 35 Parts)</option>
+          </select>
+        </div>
+
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="structure-search" placeholder="Find a structure..." autocomplete="off">
+          <kbd class="search-kbd">/</kbd>
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <!-- Return to Biology & Medical Media Section -->
+        <a href="../../index-en.html?category=science#innovations" class="btn-header-nav btn-nav-science" title="Return to Science Simulations Library">
+          <span class="nav-btn-icon">🧬</span>
+          <span>Biology Media</span>
+        </a>
+
+        <!-- Return to Homepage -->
+        <a href="../../index-en.html" class="btn-header-nav btn-nav-home" title="Return to Home" aria-label="Return to Home">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <!-- About & Reference Button -->
+        <button id="btn-info" class="btn-icon" title="About &amp; Reference" aria-label="About Human Atlas">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Britannica Standard Views & Insets Bar -->
+    <nav class="region-quick-dock" id="region-quick-dock" aria-label="Britannica Standard Views &amp; Insets">
+      <span class="dock-label">Britannica Views:</span>
+      <button class="dock-btn active" data-view="anterior" title="Anterior (Frontal) View">👁️ Anterior</button>
+      <button class="dock-btn" data-view="posterior" title="Posterior (Dorsal) View">🔄 Posterior</button>
+      <button class="dock-btn" data-view="hand_inset" title="Manus Inset · Hand Bones Detail">🖐️ Hand Inset</button>
+      <button class="dock-btn" data-view="foot_inset" title="Pes Inset · Foot Bones Detail">🦶 Foot Inset</button>
+      <button class="dock-btn" data-view="all" title="Full Skeleton Reset">🌐 Full</button>
+      <div class="dock-divider"></div>
+      <button class="dock-btn btn-labels-toggle active" id="btn-labels-toggle" title="Toggle Britannica Anatomical Callout Labels">🏷️ Labels: ON</button>
+    </nav>
+
+    <!-- Left Systems Control Drawer -->
+    <aside class="systems-panel">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h2>206 Standard Bones</h2>
+          <span class="badge-count" id="systems-count-badge">206</span>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-tab="all">All (206)</button>
+          <button class="tab-btn" data-tab="axial">Axial (80)</button>
+          <button class="tab-btn" data-tab="appendicular">Appendicular (126)</button>
+          <button class="tab-btn" data-tab="auxiliary">Cartilage</button>
+        </div>
+      </div>
+
+      <div class="systems-list" id="systems-list">
+        <!-- System toggles injected by app-en.js -->
+      </div>
+
+      <div class="panel-footer">
+        <span class="visible-stats" id="visible-parts-count">206 Canonical Bones</span>
+        <button id="btn-toggle-all" class="text-btn">Hide all</button>
+      </div>
+    </aside>
+
+    <!-- Right Camera & Orientation Controls -->
+    <div class="viewport-controls">
+      <button class="ctrl-btn" data-cam="iso" title="Three-quarter perspective">¾</button>
+      <button class="ctrl-btn active" data-cam="front" title="Front coronal view">F</button>
+      <button class="ctrl-btn" data-cam="side" title="Sagittal lateral view">S</button>
+      <button class="ctrl-btn" data-cam="back" title="Posterior dorsal view">B</button>
+      <div class="ctrl-divider"></div>
+      <button class="ctrl-btn" id="btn-cam-reset" title="Reset camera angle">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+      <button class="ctrl-btn" id="btn-fullscreen" title="Toggle Fullscreen">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right Explode Anatomy Vertical Controller (Sleek, Unobstructive Side Dock) -->
+    <div class="explode-vertical-widget" id="explode-widget">
+      <div class="widget-header" title="Explode anatomy / Disarticulate skeleton">
+        <span class="widget-icon">💥</span>
+        <span class="widget-title">Explode</span>
+      </div>
+      <div class="widget-percent-pill" id="explode-percent">0%</div>
+      <div class="vertical-slider-track-wrap">
+        <button class="preset-tick-btn" data-val="100" title="Full anatomical explosion (100%)">100%</button>
+        <button class="preset-tick-btn" data-val="50" title="Layer separation (50%)">50%</button>
+        <div class="slider-v-container">
+          <input type="range" id="explode-slider" min="0" max="100" value="0" step="0.5" orient="vertical" class="vertical-slider" aria-label="Explode anatomy percentage">
+        </div>
+        <button class="preset-tick-btn" data-val="0" title="Assembled skeleton (0%)">0%</button>
+      </div>
+      <div class="widget-state-badge" id="assembly-state-text">Assembled</div>
+      <button id="btn-explode-reset" class="btn-reset-v" title="Reset assembly">
+        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        Reset
+      </button>
+    </div>
+
+    <!-- Center 3D WebGL Canvas -->
+    <main class="canvas-viewport" id="viewport">
+      <canvas id="webgl-canvas"></canvas>
+      <div class="model-caption">STANDARD 206 BONES · BRITANNICA REFERENCE</div>
+      <div id="hover-tooltip" class="hover-tooltip hidden"></div>
+      <!-- Britannica Anatomical Labels Overlay -->
+      <div id="britannica-labels-container" class="britannica-labels-container"></div>
+    </main>
+
+    <!-- Bottom Non-Obstructing Hint & Site Footer -->
+    <footer class="atlas-footer">
+      <div class="interaction-hints">
+        <span>Drag to orbit</span>
+        <span class="hint-dot">·</span>
+        <span>Pinch / Wheel to zoom</span>
+        <span class="hint-dot">·</span>
+        <span>Click to inspect</span>
+      </div>
+
+      <!-- Author Credit & AI Use Footer (Consistent with Personal Website Standard) -->
+      <div class="site-footer">
+        <p class="copyright">
+          © 2026 <a href="../../index-en.html" class="footer-author-link" title="Return to Dr. Apisit Tongchai's Portfolio">Dr. Apisit Tongchai</a> • Interactive EdTech
+        </p>
+        <p class="links" style="margin: 4px auto; font-size: 0.75rem; opacity: 0.85;">
+          <a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a>
+        </p>
+        <p class="sub-text">
+          <span>Interactive 3D Anatomy for Learning</span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating Inspection Card (Pop-in upon part click) -->
+    <article id="inspect-card" class="inspect-card hidden" role="region" aria-label="Structure details">
+      <button id="btn-close-inspect" class="close-card-btn" aria-label="Close details">&times;</button>
+      <div class="card-system-tag" id="card-system">SYSTEM</div>
+      <h3 class="card-title" id="card-title">Structure Name</h3>
+      <p class="card-latin" id="card-latin">Terminologia Anatomica</p>
+      <p class="card-thai" id="card-thai">Common Name</p>
+      <p class="card-desc" id="card-desc">Anatomical details and physiological function will appear here.</p>
+      
+      <!-- High-Yield Bony Landmarks -->
+      <div class="card-landmarks-box" id="card-landmarks-box">
+        <span class="landmarks-heading">📍 Key Bony Landmarks:</span>
+        <div class="landmarks-tags" id="card-landmarks-tags"></div>
+      </div>
+
+      <!-- High-Yield Clinical Pearl -->
+      <div class="card-clinical-box" id="card-clinical-box">
+        <div class="clinical-header">
+          <span class="clinical-badge">🩺 HIGH-YIELD CLINICAL PEARL</span>
+        </div>
+        <p class="clinical-text" id="card-clinical-text"></p>
+      </div>
+
+      <div class="card-metadata">
+        <div class="meta-item">
+          <span class="meta-label">Category</span>
+          <span class="meta-val" id="card-category">-</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Coordinates</span>
+          <span class="meta-val" id="card-coords">-</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button id="btn-isolate-part" class="card-btn primary">Isolate</button>
+        <button id="btn-focus-part" class="card-btn secondary">Focus Camera</button>
+      </div>
+    </article>
+
+    <!-- Info / Help Dialog -->
+    <dialog id="info-dialog" class="atlas-dialog">
+      <div class="dialog-content">
+        <div class="dialog-header">
+          <h2>About Human Atlas 3D</h2>
+          <button id="btn-close-dialog" class="btn-icon" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="dialog-body">
+          <p><strong>Human Atlas 3D</strong> is an interactive 3D anatomical learning media and simulation developed by <strong>Dr. Apisit Tongchai</strong> to promote STEM education, biology, and medical sciences, supporting osteology and clinical anatomy learning for medical students, biology educators, and learners.</p>
+          
+          <h3>Key Features:</h3>
+          <ul>
+            <li><strong>Standard 206 Bones (Britannica):</strong> Standard 206-bone human skeletal model (80 axial + 126 appendicular) with 89 cartilage/intervertebral disc components and 28 teeth.</li>
+            <li><strong>Right-Side Explode View:</strong> Sleek vertical right-docked bone disarticulation slider with fine-grained 0%–100% separation and quick preset ticks.</li>
+            <li><strong>Clinical Pearls &amp; Landmarks:</strong> High-yield clinical insights, fracture mechanisms, nerves at risk, and key bony attachment landmarks.</li>
+            <li><strong>Britannica Views &amp; Insets:</strong> Anterior, Posterior, detailed Hand Inset, and Foot Inset views with 3D anatomical callout labels.</li>
+          </ul>
+
+          <div class="shortcuts-box">
+            <h4>Keyboard Shortcuts</h4>
+            <p><kbd>/</kbd> Quick Search</p>
+            <p><kbd>Esc</kbd> Clear Selection / Close Card</p>
+            <p><kbd>F</kbd> Front View · <kbd>S</kbd> Side View · <kbd>B</kbd> Back View</p>
+          </div>
+
+          <div class="author-ai-box">
+            <h4>Author &amp; AI Use</h4>
+            <p><strong>Author:</strong> <a href="../../index-en.html" class="footer-author-link" style="color: #7c3aed; text-decoration: underline; font-weight: 600;">Dr. Apisit Tongchai</a> · Independent Educator &amp; Researcher</p>
+            <p><strong>AI Use:</strong> Designed and developed with Three.js WebGL and Generative AI to structure 3D anatomical data and clinical pearl content.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <!-- Three.js and Application Bundle (IIFE Standalone - Zero CORS Issues) -->
+  <script src="bundle-en.js"></script>
+</body>
+</html>

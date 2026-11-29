@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a3d">
+  <meta name="description" content="Bangkok Road Watch · Personal interactive map and watchlist of flood-prone roads in Bangkok. Check flood risk and traffic conditions before traveling. Zoomable real-world map, 100% free, no watermarks.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <link rel="canonical" href="https://apisit-man.github.io/projects/bangkokflood/index-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/projects/bangkokflood/index.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/projects/bangkokflood/index-en.html">
+  <meta property="og:title" content="Bangkok Road Watch · Flood & Traffic Watchlist">
+  <meta property="og:description" content="Check Bangkok roads before traveling. Track flood-prone and congested routes with a detailed interactive zoomable map.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apisit-man.github.io/projects/bangkokflood/index-en.html">
+  <title>Bangkok Road Watch · Personal Flood & Traffic Notebook</title>
+
+  <!-- Typography: Web fonts with graceful local system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map CSS & JS (Open Source, Zero API Key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <link rel="stylesheet" href="styles.css?v=3.3">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bangkok Road Watch",
+    "description": "Personal interactive map and watchlist of flood-prone roads in Bangkok with search, custom data management, and open-source street-level zoom.",
+    "url": "https://apisit-man.github.io/projects/bangkokflood/index-en.html",
+    "author": {
+      "@type": "Person",
+      "name": "Dr. Apisit Tongchai",
+      "jobTitle": "Independent Educator & Researcher",
+      "url": "https://apisit-man.github.io/index-en.html"
+    },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to road list</a>
+
+  <div class="wrap">
+    <!-- Topbar Navigation -->
+    <header class="topbar" role="banner">
+      <a class="brand" href="#" aria-label="Bangkok Road Watch Home">
+        <span class="brand-icon" aria-hidden="true">↗</span>
+        <div class="brand-text">
+          <span class="brand-title">Bangkok Road Watch</span>
+          <span class="brand-sub">FLOOD &amp; TRAFFIC WATCHLIST</span>
+        </div>
+      </a>
+      <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="Primary and reference links">
+          <a href="https://apisit-man.github.io/index-en.html" target="_blank" rel="noopener noreferrer" class="topbar-link" title="Back to Dr. Apisit Tongchai's Main Website">
+            <span class="topbar-link-icon" aria-hidden="true">🌐</span>
+            <span class="topbar-link-text">Main Website ↗</span>
+          </a>
+          <a href="https://claude.ai/artifact/N6umcENfSgoY6GMkhVKwZs" target="_blank" rel="noopener noreferrer" class="topbar-link" title="View original reference artifact (Claude Artifact)">
+            <span class="topbar-link-icon" aria-hidden="true">📄</span>
+            <span class="topbar-link-text">Original Reference ↗</span>
+          </a>
+        </nav>
+        <div class="topbar-divider" aria-hidden="true"></div>
+        <div class="actions">
+          <button id="copy-summary" class="button button-subtle" title="Copy situation summary as text">
+            <span class="btn-icon">📋</span> <span class="btn-text">Copy Summary</span>
+          </button>
+          <button id="manage" class="button" title="Manage or edit road data">
+            <span class="btn-icon">⚙️</span> <span class="btn-text">Manage Data</span>
+          </button>
+          <button id="theme" class="button icon-button" aria-label="Toggle color theme">
+            <span class="theme-icon">◐</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        Real-Time Bangkok Road &amp; Traffic Watch<br>
+        <span class="accent" id="total">31 Routes</span> Flood Watchlist
+      </h1>
+      <p class="lead" id="lead-text">
+        Explore 31 recurring flood-prone watchpoints across Bangkok. Zoom into real streets, intersections, canals, and expressways. Tap any route for details or open Google Maps live traffic and weather radar.
+      </p>
+
+      <!-- Timestamp & Age badge -->
+      <div class="stamp-bar">
+        <div class="stamp">
+          <span class="stamp-icon" aria-hidden="true">⏱️</span>
+          <span id="stamp-label">Live Check Time:</span>
+          <time id="observed"></time>
+        </div>
+        <span id="age" class="age-badge badge-live">🟢 Live Real-Time</span>
+        <button type="button" id="btn-refresh-live" class="button button-subtle btn-refresh-compact" title="Click to refresh timestamp and fetch latest sensor data">
+          <span class="btn-icon">🔄</span> <span class="btn-text">Refresh Live Data</span>
+        </button>
+      </div>
+
+      <!-- Live Quick Tools Bar -->
+      <div class="live-quick-bar" id="live-quick-bar">
+        <span class="quick-title">⚡ Live Check:</span>
+        <span id="sensor-summary" class="sensor-summary-badge" style="display:none;" title="Latest BMA DDS road flood sensor telemetry">
+          <span class="live-dot-pulse" style="width:7px;height:7px;background:#dc2626;" aria-hidden="true"></span>
+          <span>Flooded: <b id="sensor-flooded-count">0</b> pts</span>
+        </span>
+        <a href="https://weather.bangkok.go.th/radar/" target="_blank" rel="noopener noreferrer" class="button button-radar-link quick-link" title="Open live Bangkok weather radar (Nong Chok & Nong Khaem)">
+          🌧️ BMA Rain Radar ↗
+        </a>
+        <a href="https://www.google.com/maps/@13.7563,100.5018,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="Open Google Maps live traffic across Bangkok">
+          🚦 Google Maps Traffic ↗
+        </a>
+        <a href="https://weather.bangkok.go.th/flood/" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="BMA Department of Drainage and Sewerage Flood Watchpoints">
+          🌊 BMA Flood Points ↗
+        </a>
+        <a href="https://cpudapp.bangkok.go.th/bmatraffic/" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="Bangkok Metropolitan Administration Traffic CCTV">
+          📹 BMA CCTV ↗
+        </a>
+      </div>
+
+      <!-- Quick Alert: Top 3 Critical Roads -->
+      <div class="top-critical-section" id="top-critical-wrapper">
+        <div class="critical-head">
+          <span class="badge-fire" id="top-alert-title">🔥 Priority Watchpoints with High Flood History (Top Watchlist)</span>
+          <span class="critical-sub">Tap to zoom to location on map</span>
+        </div>
+        <div class="top-critical-grid" id="top-critical-grid"></div>
+      </div>
+
+      <!-- Zone Distribution Meter -->
+      <div class="zone-meter-card" aria-label="Distribution of affected roads by zone">
+        <div class="zone-meter-head">
+          <span>Watchlist Distribution by Zone (Click to zoom &amp; filter)</span>
+          <span id="zone-summary-text" class="zone-meter-stat"></span>
+        </div>
+        <div class="zone-bar-track" id="zone-bar-track"></div>
+        <div class="zone-bar-legend" id="zone-bar-legend"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend" aria-label="Color and alert level legend">
+        <span class="key avoid"><i></i>Avoid (Severe delay / Closed) <b id="all-avoid"></b></span>
+        <span class="key caution"><i></i>Caution (Slow down) <b id="all-caution"></b></span>
+        <span class="key normal"><i></i>Normal per record</span>
+      </div>
+    </section>
+
+    <!-- Main Layout Container (Desktop Split / Mobile Stream) -->
+    <div class="dashboard-body">
+      <!-- Left/Top: Interactive Map Card -->
+      <section class="mapcard" id="map-section" aria-labelledby="map-title">
+        <div class="maphead">
+          <div>
+            <span class="section-kicker" id="map-mode-label">INTERACTIVE MAP</span>
+            <h2 id="map-title">Flood &amp; Traffic Watchlist Map</h2>
+          </div>
+          <div class="map-controls">
+            <!-- Multi Map Mode Toggles: Street, Satellite, Schematic -->
+            <div class="map-mode-toggles" role="group" aria-label="Switch map view">
+              <button type="button" class="map-mode-btn active" id="btn-mode-real" title="High-resolution street map (Esri Street Map • No Watermark)">
+                🗺️ Street
+              </button>
+              <button type="button" class="map-mode-btn" id="btn-mode-sat" title="High-resolution satellite imagery (Esri Imagery)">
+                🛰️ Satellite
+              </button>
+              <button type="button" class="map-mode-btn" id="btn-mode-svg" title="Geometric schematic overview">
+                📐 Schematic
+              </button>
+              <button type="button" class="map-mode-btn active" id="btn-toggle-sensors" title="Toggle live BMA DDS flood sensor markers (262 stations)">
+                💧 Live Sensors
+              </button>
+            </div>
+            <!-- Reset View Button -->
+            <button type="button" class="button button-subtle btn-reset-view" id="btn-reset-map-view" title="Reset view to Bangkok overview">
+              🎯 BKK
+            </button>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <!-- Real-world Leaflet Interactive Map -->
+          <div id="leaflet-map" class="leaflet-map-view" tabindex="0" role="region" aria-label="Zoomable real-world map"></div>
+
+          <!-- Schematic SVG Map (Togglable) -->
+          <svg id="map" class="schematic-map-view" viewBox="0 0 840 640" role="group" aria-label="Bangkok road schematic map with selectable routes" style="display: none;"></svg>
+
+          <!-- Floating Interactive Map Tooltip for SVG mode -->
+          <div id="map-tooltip" class="map-tooltip" role="tooltip" aria-hidden="true"></div>
+        </div>
+
+        <div class="mapfoot">
+          <div class="mapfoot-legend">
+            <span><i class="road-avoid-sample"></i>Avoid (Red)</span>
+            <span><i class="road-caution-sample"></i>Caution (Amber)</span>
+            <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#dc2626;border:1.5px solid #fff;box-shadow:0 0 4px rgba(220,38,38,0.8);margin-right:4px;"></i>Flooded Sensor (BMA)</span>
+            <span id="map-zoom-hint" class="map-zoom-hint">🔍 Scroll mouse wheel or pinch to zoom in/out</span>
+          </div>
+          <span class="mapfoot-note">OpenStreetMap &amp; Esri • 100% Free, No Watermark</span>
+        </div>
+      </section>
+
+      <!-- Right/Bottom: Controls & Road Cards List -->
+      <div class="list-column">
+        <!-- Search & Filter Controls -->
+        <section class="tools" id="tools-section" aria-label="Search and filter roads">
+          <div class="search-row">
+            <label class="sr-only" for="search">Search road or district</label>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Search road or district, e.g. Lat Phrao, Lak Si, Min Buri…" autocomplete="off">
+              <button id="clear" class="clear" aria-label="Clear search" hidden>×</button>
+            </div>
+          </div>
+
+          <!-- Zone Filter Chips -->
+          <div class="chips-row">
+            <div class="chips" id="chips" role="group" aria-label="Select zone"></div>
+          </div>
+
+          <!-- Advanced Quick Filters & Sorter -->
+          <div class="filter-subrow">
+            <div class="quick-filters">
+              <button type="button" class="subfilter-btn" id="filter-closure" data-active="false">
+                <span>⛔ Closures / Notes Only</span>
+              </button>
+              <button type="button" class="subfilter-btn" id="filter-delay" data-active="false">
+                <span>⏱️ Delay &gt; 20 min</span>
+              </button>
+            </div>
+            <div class="sorter">
+              <label for="sort-select" class="sr-only">Sort order</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort road list">
+                <option value="severity-delay">Severity + Longest Delay</option>
+                <option value="delay-desc">Delay: High → Low</option>
+                <option value="delay-asc">Delay: Low → High</option>
+                <option value="name-asc">Road Name (A - Z)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results List Section -->
+        <main id="results" tabindex="-1">
+          <div class="result-summary">
+            <span id="result-count" role="status" aria-live="polite"></span>
+            <button id="reset-filters" class="text-button">Reset All Filters</button>
+          </div>
+
+          <!-- Avoid Section -->
+          <section class="road-group" aria-labelledby="avoid-heading">
+            <h2 class="list-heading" id="avoid-heading">
+              <span class="status-dot red"></span>
+              Avoid (Red)
+              <span class="count-pill" id="avoid-count"></span>
+            </h2>
+            <ul class="road-list" id="avoid-list"></ul>
+          </section>
+
+          <!-- Caution Section -->
+          <section class="road-group" aria-labelledby="caution-heading">
+            <h2 class="list-heading" id="caution-heading">
+              <span class="status-dot amber"></span>
+              Caution / Slow Down (Amber)
+              <span class="count-pill" id="caution-count"></span>
+            </h2>
+            <ul class="road-list" id="caution-list"></ul>
+          </section>
+
+          <!-- Observations Details Grid -->
+          <div class="details-grid">
+            <section class="info-box closure-box">
+              <span class="section-kicker">Special Alerts</span>
+              <h2>Roads with Notes / Closures</h2>
+              <ul id="closure-list"></ul>
+            </section>
+            <section class="info-box normal-box">
+              <span class="section-kicker">Alternative Routes</span>
+              <h2>Routes Normal per Record</h2>
+              <ul id="normal-list"></ul>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- Mobile Quick View Switcher (Floating Button) -->
+    <div class="mobile-view-toggle-bar">
+      <button id="mobile-toggle-btn" class="mobile-toggle-btn" aria-label="Switch between map and list view">
+        <span class="toggle-icon">🗺️</span>
+        <span class="toggle-text">View Map</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <b>About This Watchlist</b>
+          <p id="source-text"></p>
+          <p>Red or amber indicators denote traffic anomalies, potential flooding, or reported road closures. Please verify live traffic conditions on Google Maps before traveling.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="author-credit">
+          <span>Bangkok Road Watch · Developed by <strong>Dr. Apisit Tongchai</strong> (Independent Educator &amp; Researcher)</span>
+          <span class="sub-credit">Built with OpenStreetMap &amp; Leaflet (100% Free &amp; Open Source), connected to live road flood sensors from BMA Department of Drainage and Sewerage (BMA DDS) via the National Hydroinformatics Data Center (HII).</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Manage Data Dialog (Enhanced with Form Mode + Raw JSON) -->
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">Personal Data Manager</span>
+          <h2 id="editor-title">Edit &amp; Backup Road Data</h2>
+        </div>
+        <button type="button" id="close-editor" class="close-button" aria-label="Close dialog">✕</button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-form-btn" role="tab" aria-selected="true" aria-controls="panel-form">
+          <span>📝 Manage Roads (Form)</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-json-btn" role="tab" aria-selected="false" aria-controls="panel-json">
+          <span>💻 Raw JSON Code</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Form Mode -->
+      <div class="tab-panel active" id="panel-form" role="tabpanel">
+        <div class="form-instructions">
+          <p>Add new roads, edit existing entries, or delete routes directly from this form. Data is stored locally in your browser.</p>
+        </div>
+
+        <div class="road-management-panel">
+          <div class="road-picker-row">
+            <label for="road-select-edit"><strong>Select road to edit:</strong></label>
+            <div class="road-select-actions">
+              <select id="road-select-edit" class="road-select-edit">
+                <option value="new">+ Add New Road</option>
+              </select>
+              <button type="button" id="btn-delete-road" class="button button-danger" style="display:none;">Delete This Road</button>
+            </div>
+          </div>
+
+          <form id="road-form" class="road-form-grid">
+            <div class="form-group">
+              <label for="form-road-id">Reference ID (alphanumeric):</label>
+              <input type="text" id="form-road-id" required pattern="[a-zA-Z0-9_-]+" placeholder="e.g. vibhavadi-2">
+            </div>
+            <div class="form-group">
+              <label for="form-road-name">Road Name:</label>
+              <input type="text" id="form-road-name" required placeholder="e.g. Vibhavadi Rangsit Rd.">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-segment">Affected Segment:</label>
+              <input type="text" id="form-road-segment" placeholder="e.g. Lat Phrao Intersection – Bang Khen">
+            </div>
+            <div class="form-group">
+              <label for="form-road-districts">Districts (comma-separated):</label>
+              <input type="text" id="form-road-districts" required placeholder="e.g. Chatuchak, Lak Si">
+            </div>
+            <div class="form-group">
+              <label for="form-road-zone">Zone:</label>
+              <select id="form-road-zone" required>
+                <option value="north">North Zone (north)</option>
+                <option value="central">Central Zone (central)</option>
+                <option value="east">East Zone (east)</option>
+                <option value="thonburi">Thonburi Side (thonburi)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-road-severity">Severity Level:</label>
+              <select id="form-road-severity" required>
+                <option value="avoid">Avoid (avoid)</option>
+                <option value="caution">Caution (caution)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-road-delay">Delay vs. Normal (minutes, or leave blank):</label>
+              <input type="number" id="form-road-delay" min="0" max="1440" placeholder="e.g. 25">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-note">Special Note / Road Closure:</label>
+              <input type="text" id="form-road-note" placeholder="e.g. 1 lane closed">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-coords">Coordinates [[lat, lng], ...]:</label>
+              <textarea id="form-road-coords" rows="2" placeholder="[[13.816, 100.561], [13.830, 100.566]]"></textarea>
+              <small class="helper-text">Enter at least 2 [latitude, longitude] points to draw the route on the map.</small>
+            </div>
+            <div class="form-actions-row">
+              <button type="submit" id="btn-save-road-item" class="button primary">Save This Road</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel 2: Raw JSON Editor -->
+      <div class="tab-panel" id="panel-json" role="tabpanel" hidden>
+        <p class="editor-hint">
+          Edit the JSON below. Data will be validated before saving to your browser.
+        </p>
+        <label for="json-editor" class="sr-only">All data in JSON format</label>
+        <textarea id="json-editor" spellcheck="false" wrap="off" aria-label="JSON Code"></textarea>
+      </div>
+
+      <p id="editor-error" class="editor-error-msg" role="alert"></p>
+
+      <div class="dialog-foot">
+        <div class="backup-actions">
+          <button type="button" class="button" id="import">
+            <span class="btn-icon">📥</span> Import JSON
+          </button>
+          <input type="file" accept="application/json,.json" id="import-file" hidden>
+          <button type="button" class="button" id="export">
+            <span class="btn-icon">📤</span> Download Backup
+          </button>
+          <button type="button" class="button button-subtle" id="btn-reset-default">
+            🔄 Reset Defaults
+          </button>
+        </div>
+        <div class="main-dialog-actions">
+          <button type="button" class="button primary" id="btn-save-all">
+            Save All to Browser
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      <p>Please enable JavaScript in your browser to use the interactive map and road search.</p>
+    </div>
+  </noscript>
+
+  <script src="data-en.js?v=3.3"></script>
+  <script src="app-en.js?v=3.3"></script>
+</body>
+</html>

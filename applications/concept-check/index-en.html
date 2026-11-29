@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Concept Check AI - Misconception Diagnostic & Analysis</title>
+    <link rel="stylesheet" href="style.css?v=2.5.0">
+    <script>
+        if (new URLSearchParams(window.location.search).has('testId')) {
+            document.documentElement.classList.add('is-student-mode');
+        }
+    </script>
+    <style>
+        html.is-student-mode #adminHubBtn { display: none !important; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for Scientific & Math notation -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        /* History Controls Bar & Segmented Tabs */
+        .history-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin: 1.15rem 0 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .history-tabs {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            gap: 4px;
+        }
+        .history-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .history-tab-btn i { font-size: 0.85rem; }
+        .history-tab-btn:hover {
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .history-tab-btn.active {
+            background: #ffffff;
+            color: #4F46E5;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .history-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 18px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: #e0e7ff;
+            color: #4338ca;
+            line-height: 1;
+            margin-left: 0.2rem;
+        }
+        .history-tab-btn.active .history-count-badge {
+            background: #4F46E5;
+            color: #ffffff;
+        }
+        /* History Search Box */
+        .history-search-box {
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 360px;
+            min-width: 240px;
+        }
+        .history-search-box .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+        .history-search-box input {
+            width: 100%;
+            padding: 0.45rem 2rem 0.45rem 2.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: #ffffff;
+            color: #1e293b;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .history-search-box input:focus {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+        .history-search-clear {
+            position: absolute;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            width: 22px;
+            height: 22px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .history-search-clear:hover {
+            color: #475569;
+            background: #f1f5f9;
+        }
+        /* History Pagination */
+        .history-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 0.25rem 0.25rem;
+            margin-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .pagination-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+        .pagination-btn:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #4F46E5;
+            color: #4F46E5;
+        }
+        .pagination-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+        }
+        .pagination-indicator {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64748b;
+            text-align: center;
+        }
+        @media (max-width: 640px) {
+            .history-controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .history-tabs {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .history-tab-btn {
+                justify-content: center;
+            }
+            .history-search-box {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            .history-pagination {
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            .pagination-indicator {
+                width: 100%;
+                order: -1;
+            }
+        }
+
+        /* Concept Check Footer Card Styles */
+        .concept-check-footer {
+            margin-top: 3rem;
+            padding: 1.5rem 1.25rem 1.35rem;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+            width: 100%;
+        }
+        .concept-check-footer .footer-ai-disclaimer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-size: 0.76rem;
+            line-height: 1.45;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            margin-bottom: 0.2rem;
+            max-width: 100%;
+        }
+        .concept-check-footer .footer-ai-disclaimer i {
+            color: #d97706;
+            font-size: 0.85rem;
+        }
+        .concept-check-footer .footer-ai-disclaimer .en-note {
+            color: #b45309;
+            opacity: 0.9;
+            font-family: 'Inter', sans-serif;
+        }
+        .concept-check-footer .footer-copyright {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .concept-check-footer .author-link {
+            color: #1e293b;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .concept-check-footer .author-link:hover {
+            color: #4F46E5;
+            text-decoration: underline;
+        }
+        .concept-check-footer .role-badge {
+            display: inline-block;
+            padding: 0.15rem 0.55rem;
+            border-radius: 9999px;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            color: #4F46E5;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .concept-check-footer .edtech-label {
+            color: #64748b;
+            font-size: 0.82rem;
+        }
+        .concept-check-footer .sep {
+            color: #cbd5e1;
+            font-size: 0.75rem;
+        }
+        .concept-check-footer .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0;
+            font-size: 0.82rem;
+        }
+        .concept-check-footer .footer-links a {
+            color: #4F46E5;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        .concept-check-footer .footer-links a:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+        .concept-check-footer .footer-mission {
+            margin: 0;
+            font-size: 0.72rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+        @media (max-width: 640px) {
+            .concept-check-footer {
+                margin-top: 2rem;
+                padding: 1.25rem 1rem;
+                gap: 0.55rem;
+            }
+            .concept-check-footer .footer-ai-disclaimer {
+                border-radius: 12px;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.72rem;
+                text-align: center;
+            }
+            .concept-check-footer .footer-copyright {
+                font-size: 0.8rem;
+            }
+            .concept-check-footer .footer-links {
+                font-size: 0.78rem;
+            }
+        }
+        @media print {
+            .concept-check-footer {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <a href="../../admin.html" id="adminHubBtn" class="admin-hub-btn" title="Back to Personal App Hub (Admin Hub)">
+                    <svg class="admin-hub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span>App Hub</span>
+                </a>
+                <div class="logo">
+                    <i class="fa-solid fa-brain"></i> Concept Check AI
+                </div>
+            </div>
+            <div class="mode-indicator" id="modeIndicator">Checking permissions...</div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent">
+            
+            <!-- TEACHER VIEW: CREATE TEST -->
+            <section id="teacherCreateSection" class="view-section hidden">
+                <div class="hero-text">
+                    <h1>Diagnose Student Misconceptions <br><span class="highlight">with Precision</span></h1>
+                    <p>Specify the topic and grade level so AI can generate a diagnostic test tailored to your learners.</p>
+                    <div style="margin-top: 1.25rem;">
+                        <a href="https://youtu.be/mEzu8DKczU8?si=khe8CVxR5OCAA2y8" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1.15rem; border-radius: 9999px; background: #fee2e2; color: #b91c1c; font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1px solid #fecaca; transition: all 0.2s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                            <i class="fa-brands fa-youtube" style="font-size: 1.15rem; color: #dc2626;"></i>
+                            <span>Watch Demo Video (YouTube)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card create-card">
+                    <h2>Create a Diagnostic Test</h2>
+                    <div class="create-test-fields">
+                        <div class="input-group">
+                            <label for="topicInput">1. Topic / Subject</label>
+                            <input type="text" id="topicInput" placeholder="e.g., Friction or Circulatory System" autocomplete="off" maxlength="300">
+                            <p class="input-hint">Specify the core content you want to assess</p>
+                        </div>
+                        <div class="input-group">
+                            <label for="gradeLevelInput">2. Grade Level</label>
+                            <input type="text" id="gradeLevelInput" placeholder="e.g., Grade 6 or Grade 7" autocomplete="off" maxlength="50">
+                            <p class="input-hint">Specify the grade level to calibrate language and difficulty</p>
+                        </div>
+                    </div>
+                    <div class="input-group question-count-group">
+                        <label>3. Number of Questions</label>
+                        <div class="count-selector" role="radiogroup" aria-label="Select number of questions">
+                            <button type="button" class="count-pill" data-count="3">3 Questions</button>
+                            <button type="button" class="count-pill active" data-count="5">5 Questions (Recommended)</button>
+                            <button type="button" class="count-pill" data-count="10">10 Questions</button>
+                            <div class="count-pill custom-count-box" id="customCountBox" data-count="custom">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Custom:</span>
+                                <input type="number" id="customQuestionInput" min="3" max="30" placeholder="3-30" aria-label="Enter custom number of questions (3-30)">
+                                <span>Questions</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="questionCountInput" value="5">
+                        <p class="input-hint">Choose a preset or enter a custom number of questions (from 3 to 30).</p>
+                    </div>
+
+                    <button id="generateTestBtn" class="primary-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Test with AI
+                    </button>
+                    <div class="loading hidden" id="createLoading">
+                        <div class="spinner"></div>
+                        <p id="createLoadingText">AI is generating a diagnostic test with misconception-based distractors...</p>
+                    </div>
+                </div>
+
+                <div class="card result-card hidden" id="draftReadyCard">
+                    <div class="draft-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <p class="section-kicker">DRAFT</p>
+                    <h2>Draft Test Ready for Review</h2>
+                    <p class="draft-context" id="draftContextDisplay"></p>
+                    <p class="draft-message" id="draftMessageDisplay">Review the questions, edit wording or options, and confirm the answer key before publishing to students.</p>
+                    <p class="test-id-display">Test ID: <span id="draftTestId"></span></p>
+                    <button id="editDraftBtn" class="primary-btn" type="button">
+                        <i class="fa-solid fa-pen-to-square"></i> Review & Edit Questions
+                    </button>
+                </div>
+
+                <div class="card draft-editor-card hidden" id="draftEditorCard">
+                    <div class="draft-editor-heading">
+                        <div>
+                            <p class="section-kicker">REVIEW BEFORE PUBLISHING</p>
+                            <h2>Review & Edit Questions</h2>
+                            <p id="draftEditorInstructions">Questions are listed below. Please select one correct answer for every question (drafts are auto-saved).</p>
+                        </div>
+                        <div class="draft-badges">
+                            <span class="auto-save-indicator" id="autoSaveIndicator"><i class="fa-solid fa-floppy-disk"></i> Saved</span>
+                            <span class="draft-status"><i class="fa-solid fa-circle"></i> Draft</span>
+                        </div>
+                    </div>
+                    <div class="draft-table-wrap" tabindex="0" aria-label="Question review and editing table">
+                        <table class="draft-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">No.</th>
+                                    <th scope="col">Question</th>
+                                    <th scope="col">Options & Correct Answer</th>
+                                </tr>
+                            </thead>
+                            <tbody id="draftTableBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="draft-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe horizontally to view and edit the full table</p>
+                    <div class="draft-editor-actions">
+                        <button id="backToDraftBtn" class="secondary-btn" type="button"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button id="publishTestBtn" class="primary-btn" type="button"><i class="fa-solid fa-paper-plane"></i> Confirm & Publish Test</button>
+                    </div>
+                    <div class="loading hidden" id="publishLoading">
+                        <div class="spinner"></div>
+                        <p>Saving edits and publishing test...</p>
+                    </div>
+                </div>
+
+                <div class="card result-card hidden" id="testCreatedCard">
+                    <div class="success-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <h2>Test Published Successfully</h2>
+                    <p class="share-instruction">Share the link or have students scan the QR Code to start the test</p>
+                    <div class="share-box">
+                        <input type="text" id="shareLink" readonly>
+                        <button id="copyLinkBtn" class="icon-btn" type="button" aria-label="Copy student link" title="Copy student link"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <p class="test-id-display">Test ID: <span id="displayTestId"></span></p>
+
+                    <div class="qr-share-section" id="qrShareSection">
+                        <div class="qr-canvas-card" id="qrCanvasCard" role="button" tabindex="0" aria-label="Click to expand QR Code fullscreen" title="Click to expand QR Code fullscreen">
+                            <canvas id="shareQrCanvas" width="512" height="512" aria-label="QR Code for scanning to take the test"></canvas>
+                        </div>
+                        <div class="qr-actions-row">
+                            <button id="downloadQrBtn" type="button" class="qr-util-btn" title="Download QR Code image (High-res PNG)">
+                                <i class="fa-solid fa-download"></i> Download PNG
+                            </button>
+                            <button id="copyQrBtn" type="button" class="qr-util-btn" title="Copy QR Code image">
+                                <i class="fa-regular fa-copy"></i> <span id="copyQrBtnText">Copy QR</span>
+                            </button>
+                            <button id="expandQrBtn" type="button" class="qr-util-btn" title="Expand fullscreen for classroom scanning">
+                                <i class="fa-solid fa-expand"></i> Fullscreen
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="previewTestBtn" class="secondary-btn">Open Published Test</button>
+                        <button id="viewReportsBtn" class="primary-btn">View Reports & Lesson Plan</button>
+                    </div>
+                </div>
+
+                <!-- Teacher Test History Dashboard -->
+                <div class="card history-card" id="teacherHistoryCard">
+                    <div class="history-heading">
+                        <div>
+                            <p class="section-kicker">YOUR TEST LIBRARY · MY TESTS</p>
+                            <h2>Created Test History</h2>
+                            <p class="history-subtitle">View summary reports or copy the student link right away</p>
+                        </div>
+                        <button id="refreshHistoryBtn" class="icon-btn-secondary" type="button" title="Refresh test list">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Segmented Tabs & Search Controls -->
+                    <div class="history-controls-bar">
+                        <div class="history-tabs" role="tablist" aria-label="Test history view options">
+                            <button type="button" id="historyTabRecent" class="history-tab-btn active" role="tab" aria-selected="true">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Latest 3
+                            </button>
+                            <button type="button" id="historyTabAll" class="history-tab-btn" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-layer-group"></i> All / Search <span class="history-count-badge" id="historyTotalCount">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Search Input Box -->
+                        <div class="history-search-box hidden" id="historySearchBox">
+                            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                            <input type="text" id="historySearchInput" placeholder="Search by topic, grade level, or Test ID..." autocomplete="off">
+                            <button type="button" id="historySearchClear" class="history-search-clear hidden" title="Clear search" aria-label="Clear search">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="historyLoading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Loading test list...</p>
+                    </div>
+                    <div id="historyEmpty" class="history-empty hidden">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p id="historyEmptyText">No tests have been created yet.</p>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+
+                    <!-- Pagination Bar -->
+                    <div id="historyPagination" class="history-pagination hidden">
+                        <button type="button" id="historyPrevPageBtn" class="pagination-btn" disabled>
+                            <i class="fa-solid fa-chevron-left"></i> Previous
+                        </button>
+                        <span id="historyPageIndicator" class="pagination-indicator">Page 1 of 1</span>
+                        <button type="button" id="historyNextPageBtn" class="pagination-btn" disabled>
+                            Next <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEACHER VIEW: REPORTS -->
+            <section id="teacherReportSection" class="view-section hidden">
+                <button class="back-btn" id="backToCreateBtn"><i class="fa-solid fa-arrow-left"></i> Back to Create Test</button>
+                <div class="card report-card">
+                    <h2>Classroom Learning Management Plan</h2>
+                    <p class="subtitle">AI Misconception Analysis for Learners</p>
+                    
+                    <div class="test-id-input-group" id="reportInputGroup">
+                        <input type="text" id="reportTestIdInput" placeholder="Enter Test ID" aria-label="Test ID">
+                        <div class="report-actions">
+                            <button id="fetchReportBtn" class="primary-btn" type="button">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Analysis
+                            </button>
+                            <button id="fetchResponsesBtn" class="secondary-btn" type="button">
+                                <i class="fa-solid fa-table-list"></i> View Student Responses
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="loading hidden" id="reportLoading" role="status" aria-live="polite">
+                        <div class="spinner"></div>
+                        <p id="reportLoadingText">AI is analyzing responses and preparing instructional strategies...</p>
+                    </div>
+
+                    <section id="responsesPanel" class="responses-panel hidden" aria-labelledby="responsesTitle">
+                        <div class="responses-heading">
+                            <div>
+                                <p class="section-kicker">CLASS RESULTS</p>
+                                <h3 id="responsesTitle">Student Responses</h3>
+                                <p id="responsesSummary" class="responses-summary"></p>
+                            </div>
+                            <button id="downloadCsvBtn" class="download-btn" type="button" disabled>
+                                <i class="fa-solid fa-file-csv"></i> Download CSV
+                            </button>
+                        </div>
+                        <div id="responsesEmpty" class="responses-empty hidden">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <p>No students have submitted responses for this test yet.</p>
+                        </div>
+                        <div id="responsesTableWrap" class="responses-table-wrap hidden" tabindex="0" aria-label="Scrollable student responses table">
+                            <table class="responses-table">
+                                <thead id="responsesTableHead"></thead>
+                                <tbody id="responsesTableBody"></tbody>
+                            </table>
+                        </div>
+                        <p id="tableScrollHint" class="table-scroll-hint hidden"><i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to view all questions</p>
+                    </section>
+
+                    <!-- Report Export & Header Bar -->
+                    <div class="report-header-bar hidden" id="reportHeaderBar">
+                        <div class="report-meta" id="reportMetaDisplay"></div>
+                        <div class="report-btn-group">
+                            <button id="copyReportBtn" class="download-btn" type="button" title="Copy analysis content">
+                                <i class="fa-solid fa-copy"></i> Copy Analysis
+                            </button>
+                            <button id="printReportBtn" class="download-btn" type="button" title="Print or save as PDF">
+                                <i class="fa-solid fa-print"></i> Print / Save PDF
+                            </button>
+                            <button id="regenerateReportBtn" class="download-btn regenerate-btn" type="button" title="Re-analyze when new responses arrive">
+                                <i class="fa-solid fa-arrows-rotate"></i> Re-analyze with AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="reportContent" class="report-content hidden">
+                        <!-- AI Generated Report HTML will go here -->
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- STUDENT VIEW: TAKE TEST -->
+            <section id="studentTakeSection" class="view-section hidden">
+                <div class="card student-login-card" id="studentLoginCard">
+                    <h2>Welcome to the Diagnostic Test</h2>
+                    <p>Topic: <span id="studentTopicDisplay">Loading...</span></p>
+                    <div class="input-group">
+                        <label for="studentNameInput">Full Name / Nickname</label>
+                        <input type="text" id="studentNameInput" placeholder="Enter your name">
+                    </div>
+                    <button id="startTestBtn" class="primary-btn" disabled>Start Test</button>
+                    <div id="studentAlreadySubmittedAlert" class="already-submitted-alert hidden">
+                        <i class="fa-solid fa-info-circle"></i> You have already submitted responses for this test, but you may retake it if needed.
+                    </div>
+                </div>
+
+                <div class="card test-card hidden" id="activeTestCard">
+                    <div class="progress-bar">
+                        <div class="progress" id="testProgress"></div>
+                    </div>
+                    <div class="question-container">
+                        <h3 id="questionText">Question will appear here</h3>
+                        <div class="options" id="optionsContainer">
+                            <!-- Options rendered via JS -->
+                        </div>
+                    </div>
+                    <div class="test-navigation">
+                        <button id="prevQuestionBtn" class="secondary-btn nav-btn" type="button" disabled>
+                            <i class="fa-solid fa-arrow-left"></i> Previous
+                        </button>
+                        <span id="questionCounter">Question 1</span>
+                        <button id="nextQuestionBtn" class="primary-btn nav-btn" disabled>
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card result-card hidden" id="studentResultCard">
+                    <div class="success-icon"><i class="fa-solid fa-award"></i></div>
+                    <h2>Responses Submitted Successfully</h2>
+                    <p>Thank you for completing the test. Your teacher has received your responses.</p>
+
+                    <details class="student-answer-review" open>
+                        <summary>
+                            <span><i class="fa-solid fa-clipboard-check"></i> Review My Answers</span>
+                            <i class="fa-solid fa-chevron-down review-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <div class="student-review-content">
+                            <p class="student-review-intro">Submitted by <strong id="studentReviewName"></strong></p>
+                            <div class="student-review-table-wrap" tabindex="0" aria-label="Table of your submitted answers">
+                                <table class="student-review-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">No.</th>
+                                            <th scope="col">Question</th>
+                                            <th scope="col">My Answer</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="studentReviewTableBody"></tbody>
+                                </table>
+                            </div>
+                            <p class="student-review-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe horizontally to view the full table</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+        <!-- Site Footer Card -->
+        <footer class="concept-check-footer no-print" aria-label="Developer information, AI disclaimer, and website links">
+            <div class="footer-ai-disclaimer">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <span>Content and analysis are generated by Artificial Intelligence (AI). Please verify academic accuracy before using in instruction.</span>
+            </div>
+
+            <p class="footer-copyright">
+                <span>© 2026</span>
+                <a href="../../index-en.html" class="author-link" title="Back to Dr. Apisit Tongchai's Portfolio Home">Dr. Apisit Tongchai</a>
+                <span class="role-badge">Independent Educator &amp; Researcher</span>
+                <span class="sep">•</span>
+                <span class="edtech-label">Interactive EdTech</span>
+            </p>
+
+            <p class="footer-links">
+                <a href="../../index-en.html">Home</a>
+                <span class="sep">•</span>
+                <a href="../../about-en.html">About</a>
+                <span class="sep">•</span>
+                <a href="../../sitemap-en.html">Sitemap</a>
+            </p>
+
+            <p class="footer-mission">
+                Developed to foster scientific inquiry and conceptual understanding in STEM education.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Fullscreen QR Projector Modal -->
+    <div id="qrProjectorModal" class="qr-projector-modal hidden" role="dialog" aria-modal="true" aria-label="Large QR Code for classroom scanning">
+        <div class="qr-projector-content">
+            <p class="qr-projector-title" id="qrProjectorTitle">Scan QR Code to start the test</p>
+            <canvas id="qrProjectorCanvas" width="1024" height="1024" aria-label="Large QR Code"></canvas>
+            <p class="qr-projector-meta" id="qrProjectorMeta"></p>
+            <button id="closeQrProjectorBtn" type="button" class="qr-projector-close">
+                <i class="fa-solid fa-xmark"></i> Close Fullscreen (Press Esc)
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script src="../../assets/js/admin-config.js"></script>
+    <script src="../../assets/js/admin-api.js"></script>
+    <script src="app-en.js?v=2.5.0"></script>
+</body>
+</html>

@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STEM Tug of War: Interactive STEM Quiz Battle - Dr. Apisit Tongchai</title>
+  
+  <!-- Meta SEO & Author Branding -->
+  <meta name="description" content="An interactive STEM and technology tug-of-war quiz battle for two student teams competing simultaneously on one screen, by Dr. Apisit Tongchai.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <link rel="canonical" href="https://apisit-man.github.io/projects/stem-tug-of-war/index-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/projects/stem-tug-of-war/index.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/projects/stem-tug-of-war/index-en.html">
+  <meta property="og:title" content="STEM Tug of War: Interactive STEM Quiz Battle - Dr. Apisit Tongchai">
+  <meta property="og:description" content="An interactive STEM and technology tug-of-war quiz battle for two student teams competing simultaneously on one screen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apisit-man.github.io/projects/stem-tug-of-war/index-en.html">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M7 35H57' stroke='%23f59e0b' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='35' r='9' fill='%23fbbf24'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+            prompt: ['Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            },
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Theme Switcher Init -->
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+/* STEM Tug of War: Custom Styles & Transitions for apisit-man.github.io */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.glass-header {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Screens fade-in */
+.screen {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Category Option Selection */
+.category-option:has(input:checked) {
+  border-color: #7c3aed;
+  background-color: rgba(124, 58, 237, 0.08);
+}
+.dark .category-option:has(input:checked) {
+  border-color: #8b5cf6;
+  background-color: rgba(139, 92, 246, 0.15);
+}
+
+/* Answer Buttons Feedback */
+.answer-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.answer-btn:hover:not(:disabled) {
+  border-color: #a78bfa;
+}
+.dark .answer-btn:hover:not(:disabled) {
+  border-color: #8b5cf6;
+}
+.answer-btn.right {
+  border-color: #10b981 !important;
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.3) !important;
+}
+.dark .answer-btn.right {
+  border-color: #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.25) !important;
+  color: #a7f3d0 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.4) !important;
+}
+.answer-btn.wrong {
+  border-color: #f43f5e !important;
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.3) !important;
+}
+.dark .answer-btn.wrong {
+  border-color: #f43f5e !important;
+  background-color: rgba(244, 63, 94, 0.25) !important;
+  color: #fecdd3 !important;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.4) !important;
+}
+
+.quiz-side.is-locked .answer-btn:not(.right):not(.wrong) {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Quiz Feedback Styling */
+.quiz-feedback.good {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #059669 !important;
+}
+.dark .quiz-feedback.good {
+  background-color: rgba(16, 185, 129, 0.25) !important;
+  color: #34d399 !important;
+}
+.quiz-feedback.bad {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+  color: #e11d48 !important;
+}
+.dark .quiz-feedback.bad {
+  background-color: rgba(244, 63, 94, 0.25) !important;
+  color: #fb7185 !important;
+}
+
+/* Arena SVG and Glow */
+.arena-surface svg {
+  width: 100%;
+  max-width: 580px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
+}
+.dark .arena-surface svg {
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.35));
+}
+.arena.rope-blue {
+  box-shadow: inset 6px 0 0 rgba(14, 165, 233, 0.4);
+}
+.arena.rope-red {
+  box-shadow: inset -6px 0 0 rgba(244, 63, 94, 0.4);
+}
+
+/* Timer Warning Pulse */
+.timer-box.danger .timer-digits {
+  color: #f43f5e;
+  animation: timerPulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes timerPulse {
+  to {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+/* Toasts */
+.toast {
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  border-left: 4px solid #7c3aed;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  font-weight: 700;
+  animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dark .toast {
+  background: #1e293b;
+  color: #f8fafc;
+  border-left: 4px solid #a78bfa;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+.toast.error {
+  border-left-color: #f43f5e;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Teacher Studio Tile */
+.question-tile {
+  transition: all 0.15s ease;
+}
+.question-tile:hover {
+  transform: translateY(-2px);
+}
+
+/* Screen Reader Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile & Smartboard Responsiveness */
+@media (max-width: 1024px) {
+  .battle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arena {
+    grid-column: span 2;
+    order: -1;
+    min-height: 280px;
+  }
+  .quiz-side {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .battle-grid {
+    grid-template-columns: 1fr;
+  }
+  .arena {
+    grid-column: span 1;
+  }
+  .quiz-prompt {
+    min-height: 80px;
+    font-size: 13px;
+  }
+  .answer-btn {
+    min-height: 60px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body class="bg-[#fafafa] dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-50 glass-header shadow-sm transition-colors border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        
+        <!-- Back Link & Branding -->
+        <div class="flex items-center gap-3">
+          <a href="../../index-en.html" class="flex items-center gap-2 text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors group" title="Back to Home">
+            <div class="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200/50 dark:border-brand-800/40 group-hover:scale-105 transition-all">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <button class="brand flex items-center gap-2.5 text-left bg-transparent border-0 p-0 cursor-pointer" id="go-home" type="button" aria-label="Return to game home">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-base shadow-md shadow-brand-500/20">
+              S●T
+            </div>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span>STEM TUG OF WAR</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60 hidden sm:inline-block">
+                  Classroom Edition
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-normal m-0 hidden sm:block">
+                Interactive Physics &amp; STEM Tug-of-War Game
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="index.html" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-all" title="Switch to Thai">TH</a>
+
+          <button class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:scale-105 active:scale-95 transition-all" id="header-sound" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+            <i data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+
+          <button class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:scale-105 active:scale-95 transition-all" id="header-fullscreen" type="button" title="Fullscreen" aria-label="Fullscreen">
+            <i data-lucide="maximize" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+
+          <!-- Theme Toggle (Sun / Moon) -->
+          <button id="theme-toggle" class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:scale-105 active:scale-95 transition-all" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+            <i data-lucide="sun" id="theme-toggle-light-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-amber-500"></i>
+            <i data-lucide="moon" id="theme-toggle-dark-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-brand-400"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrap -->
+  <main id="app-main" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+    <!-- HOME SCREEN -->
+    <section class="screen home-screen is-active" id="screen-home" aria-labelledby="home-title">
+      <!-- Breadcrumb -->
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb">
+        <a href="../../index-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-slate-700 dark:text-slate-200 font-medium">Interactive Learning Games &amp; Tools</span>
+        <span>/</span>
+        <span class="text-brand-600 dark:text-brand-400 font-semibold">STEM Tug of War</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-4 lg:py-8">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 border border-brand-200/80 dark:border-brand-800/80 text-brand-700 dark:text-brand-300 text-xs font-semibold">
+            <span>⚡ INTERACTIVE STEM BATTLE</span>
+            <span class="w-1 h-1 rounded-full bg-brand-400"></span>
+            <span>TWO TEAMS · ONE ROPE</span>
+          </div>
+
+          <h1 id="home-title" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+            Think Fast, <span class="bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-300 bg-clip-text text-transparent">Pull Hard!</span><br>
+            <span class="text-slate-900 dark:text-white">STEM TUG</span> <span class="text-amber-500 dark:text-amber-400">OF WAR</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            An interactive mind-battle tug of war. Answer Science, Technology, Engineering Design, and Computational Thinking challenges to pull your team to victory on one shared screen.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+              ⚙️ 5 STEM Categories
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+              🧠 100 Curated Questions
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+              👥 2 Teams on One Screen
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+              📊 Teacher Studio Manager
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-3">
+            <button class="px-6 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-lg shadow-brand-500/25 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border-0" id="home-play" type="button">
+              <span>Start Competition</span>
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </button>
+            <button class="px-5 py-3.5 rounded-xl text-base font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer" id="home-studio" type="button">
+              <i data-lucide="settings" class="w-4 h-4"></i>
+              <span>Manage Questions (Teacher Studio)</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Ready for Smartboard / Interactive Whiteboard / Tablet / PC</span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Scene -->
+        <div class="lg:col-span-6">
+          <div class="relative glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 shadow-xl overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-500/10 dark:bg-brand-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-amber-500/10 dark:bg-amber-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex justify-between items-center mb-4 text-xs font-mono font-semibold text-slate-400">
+              <span>TUG-ARENA // PREVIEW</span>
+              <span class="text-amber-500">60s ROUND</span>
+            </div>
+
+            <div class="hero-scene w-full flex items-center justify-center" id="hero-illustration" aria-hidden="true"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+              <div>
+                <strong class="block font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">60<span class="text-xs text-brand-600 dark:text-brand-400">s</span></strong>
+                <small class="text-[11px] text-slate-500 dark:text-slate-400">Time per Round</small>
+              </div>
+              <div>
+                <strong class="block font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">6<span class="text-xs text-brand-600 dark:text-brand-400"> STAGES</span></strong>
+                <small class="text-[11px] text-slate-500 dark:text-slate-400">Instant Win Goal</small>
+              </div>
+              <div>
+                <strong class="block font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">+1 / -0.5</strong>
+                <small class="text-[11px] text-slate-500 dark:text-slate-400">Right / Wrong Pull</small>
+              </div>
+              <div>
+                <strong class="block font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">BEST 2/3</strong>
+                <small class="text-[11px] text-slate-500 dark:text-slate-400">Win 2 Rounds</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP SCREEN -->
+    <section class="screen setup-screen" id="screen-setup" aria-labelledby="setup-title" hidden>
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+        <button class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer bg-transparent border-0" id="setup-back" type="button">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Back to Home</span>
+        </button>
+        <span class="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">01 / GAME SETUP</span>
+      </div>
+
+      <div class="mb-6">
+        <h2 id="setup-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Prepare Teams &amp; Match Settings<span class="text-brand-600">.</span>
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Name both teams, select STEM categories and difficulty level, then start pulling!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Settings Panel -->
+        <div class="lg:col-span-8 p-6 sm:p-8 rounded-3xl glass-card border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 shadow-sm space-y-6">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 text-xs font-mono font-bold flex items-center justify-center">01</span>
+              <span>Name Both Teams</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60">
+                <label for="team-blue-name" class="block text-xs font-bold text-sky-700 dark:text-sky-300 mb-1.5 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                  <span>Blue Team (Left Side)</span>
+                </label>
+                <input id="team-blue-name" maxlength="18" value="Blue Team" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+              </div>
+              <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/60">
+                <label for="team-red-name" class="block text-xs font-bold text-rose-700 dark:text-rose-300 mb-1.5 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  <span>Red Team (Right Side)</span>
+                </label>
+                <input id="team-red-name" maxlength="18" value="Red Team" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 dark:border-rose-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold text-sm focus:ring-2 focus:ring-rose-500 outline-none">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 text-xs font-mono font-bold flex items-center justify-center">02</span>
+              <span>Select STEM Categories</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="setup-categories"></div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <label for="setup-difficulty" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+              Question Difficulty Level
+            </label>
+            <select id="setup-difficulty" class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+              <option value="mixed">Mixed Levels (Recommended for Matches)</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Rules & Start Aside -->
+        <aside class="lg:col-span-4 p-6 sm:p-8 rounded-3xl glass-card border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 shadow-sm flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+              <i data-lucide="flag" class="w-4 h-4 text-brand-600"></i>
+              <span>Competition Rules</span>
+            </h3>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="text-xl">⏱</span>
+                <div class="flex-1">
+                  <strong class="block text-slate-900 dark:text-white">60 Seconds per Round</strong>
+                  <span class="text-slate-500 dark:text-slate-400 text-xs">Answer quickly and accurately</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="text-xl">⚡</span>
+                <div class="flex-1">
+                  <strong class="block text-slate-900 dark:text-white">Instant Win at ±6 Stages</strong>
+                  <span class="text-slate-500 dark:text-slate-400 text-xs">Pull the rope across your team's goal line</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="text-xl">✓</span>
+                <div class="flex-1">
+                  <strong class="block text-emerald-600 dark:text-emerald-400">Correct = Pull +1 Stage</strong>
+                  <span class="text-slate-500 dark:text-slate-400 text-xs">Adds pulling force toward your side</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="text-xl">×</span>
+                <div class="flex-1">
+                  <strong class="block text-rose-600 dark:text-rose-400">Wrong = Lose 0.5 Stage</strong>
+                  <span class="text-slate-500 dark:text-slate-400 text-xs">Rope slips toward the opponent</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="text-xl">🏆</span>
+                <div class="flex-1">
+                  <strong class="block text-amber-600 dark:text-amber-400">Best 2 of 3 Rounds</strong>
+                  <span class="text-slate-500 dark:text-slate-400 text-xs">First team to win 2 rounds takes the match</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-center font-medium text-xs text-brand-700 dark:text-brand-300" id="setup-question-count">
+              Preparing question bank...
+            </div>
+            <button class="w-full py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-lg shadow-brand-500/25 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer border-0 disabled:opacity-50 disabled:cursor-not-allowed" id="setup-start" type="button">
+              <span>Start Game Now</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center leading-relaxed m-0">
+              * Supports simultaneous dual-side touch on Smartboards / Interactive Screens
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BATTLE SCREEN -->
+    <section class="screen battle-screen" id="screen-battle" aria-labelledby="battle-title" hidden>
+      <!-- HUD Top Bar -->
+      <div class="grid grid-cols-3 items-center gap-3 py-2 mb-3">
+        <!-- Blue HUD -->
+        <div class="p-3 rounded-2xl bg-sky-500/10 dark:bg-sky-950/40 border border-sky-400/40 dark:border-sky-800/60 flex items-center justify-between">
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="w-3 h-3 rounded-full bg-sky-500 flex-shrink-0"></span>
+            <span class="font-extrabold text-sm sm:text-base text-sky-800 dark:text-sky-200 truncate" id="hud-blue-name">Blue Team</span>
+          </div>
+          <span class="font-mono font-bold text-amber-500 text-sm tracking-wider" id="hud-blue-wins">○ ○</span>
+        </div>
+
+        <!-- Center Timer Box -->
+        <div class="timer-box text-center">
+          <div class="text-[10px] font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">TIME REMAINING</div>
+          <div class="timer-digits font-mono font-extrabold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white" id="battle-timer" role="timer">01:00</div>
+          <span class="text-[11px] font-mono font-bold text-brand-600 dark:text-brand-400 uppercase" id="battle-round">ROUND 1</span>
+        </div>
+
+        <!-- Red HUD -->
+        <div class="p-3 rounded-2xl bg-rose-500/10 dark:bg-rose-950/40 border border-rose-400/40 dark:border-rose-800/60 flex items-center justify-between">
+          <span class="font-mono font-bold text-amber-500 text-sm tracking-wider" id="hud-red-wins">○ ○</span>
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="font-extrabold text-sm sm:text-base text-rose-800 dark:text-rose-200 truncate" id="hud-red-name">Red Team</span>
+            <span class="w-3 h-3 rounded-full bg-rose-500 flex-shrink-0"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sr-only" id="battle-title">STEM Tug of War Battle Arena</h2>
+
+      <!-- Battle Main Layout Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch min-h-[580px]">
+        
+        <!-- Blue Quiz Side -->
+        <article class="lg:col-span-4 quiz-side quiz-blue rounded-3xl border-2 border-sky-400/80 dark:border-sky-600/80 bg-white/90 dark:bg-slate-900/90 shadow-md flex flex-col justify-between overflow-hidden" id="quiz-blue" aria-label="Blue Team Questions">
+          <div>
+            <div class="px-4 py-3 bg-sky-100/80 dark:bg-sky-950/60 border-b border-sky-200/80 dark:border-sky-800/80 flex items-center justify-between">
+              <span class="quiz-team-tag font-bold text-xs text-sky-800 dark:text-sky-300 flex items-center gap-1.5 uppercase">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                <span id="blue-team-label">BLUE TEAM</span>
+              </span>
+              <span class="quiz-stats font-mono font-bold text-xs text-sky-700 dark:text-sky-400" id="blue-stats">✓ 0 · × 0</span>
+            </div>
+
+            <div class="px-4 pt-3 pb-1 flex items-center justify-between text-xs">
+              <span id="blue-category" class="font-bold text-sky-700 dark:text-sky-300 truncate">⚙️ Technological Systems</span>
+              <span id="blue-difficulty" class="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 font-semibold text-[10px]">Easy</span>
+            </div>
+
+            <div class="quiz-prompt px-4 py-4 text-center font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base min-h-[110px] flex items-center justify-center leading-relaxed" id="blue-question">
+              Ready for the question?
+            </div>
+          </div>
+
+          <div class="p-3 space-y-2">
+            <div class="answer-grid grid grid-cols-2 gap-2" id="blue-answers"></div>
+            <div class="quiz-feedback py-2 px-3 rounded-xl text-center text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/70 dark:bg-slate-800/70" id="blue-feedback" aria-live="polite">
+              Select the correct answer
+            </div>
+          </div>
+        </article>
+
+        <!-- Arena & Tug of War Rope Surface -->
+        <div class="lg:col-span-4 arena rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 shadow-md flex flex-col justify-between overflow-hidden relative min-h-[380px]" id="arena">
+          <div class="p-3 text-center">
+            <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 uppercase">TUG OF WAR ARENA</span>
+          </div>
+
+          <!-- Tug SVG Illustration -->
+          <div class="arena-surface flex-1 flex items-center justify-center p-2" id="arena-illustration" aria-label="Two student teams pulling a tug-of-war rope"></div>
+
+          <!-- Status & Tug Meter -->
+          <div class="p-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 space-y-3">
+            <div class="text-center font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200" id="rope-message">
+              Starting from center!
+            </div>
+
+            <div class="power-meter space-y-1.5">
+              <div class="flex justify-between items-center text-[10px] font-mono font-bold text-slate-500">
+                <span class="text-sky-600 dark:text-sky-400">◀ BLUE GOAL (-6)</span>
+                <span>TUG-O-METER</span>
+                <span class="text-rose-600 dark:text-rose-400">(+6) RED GOAL ▶</span>
+              </div>
+
+              <div class="meter-track h-4 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-200 dark:bg-slate-800 relative overflow-visible flex">
+                <div class="w-1/2 h-full bg-gradient-to-r from-sky-500 to-sky-400 rounded-l-full"></div>
+                <div class="w-1/2 h-full bg-gradient-to-r from-rose-400 to-rose-500 rounded-r-full"></div>
+                <div class="meter-center absolute left-1/2 top-0 bottom-0 w-0.5 bg-white shadow-sm pointer-events-none"></div>
+                <div class="meter-marker absolute -top-1.5 w-4 h-7 rounded-md bg-amber-400 border-2 border-white dark:border-slate-900 shadow-md transition-all duration-300" id="meter-marker" style="left: 50%;"></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[10px] font-mono text-slate-400">
+                <span>−6</span>
+                <span>−3</span>
+                <span>0</span>
+                <span>+3</span>
+                <span>+6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Red Quiz Side -->
+        <article class="lg:col-span-4 quiz-side quiz-red rounded-3xl border-2 border-rose-400/80 dark:border-rose-600/80 bg-white/90 dark:bg-slate-900/90 shadow-md flex flex-col justify-between overflow-hidden" id="quiz-red" aria-label="Red Team Questions">
+          <div>
+            <div class="px-4 py-3 bg-rose-100/80 dark:bg-rose-950/60 border-b border-rose-200/80 dark:border-rose-800/80 flex items-center justify-between">
+              <span class="quiz-team-tag font-bold text-xs text-rose-800 dark:text-rose-300 flex items-center gap-1.5 uppercase">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span id="red-team-label">RED TEAM</span>
+              </span>
+              <span class="quiz-stats font-mono font-bold text-xs text-rose-700 dark:text-rose-400" id="red-stats">✓ 0 · × 0</span>
+            </div>
+
+            <div class="px-4 pt-3 pb-1 flex items-center justify-between text-xs">
+              <span id="red-category" class="font-bold text-rose-700 dark:text-rose-300 truncate">⚙️ Technological Systems</span>
+              <span id="red-difficulty" class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-300 font-semibold text-[10px]">Easy</span>
+            </div>
+
+            <div class="quiz-prompt px-4 py-4 text-center font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base min-h-[110px] flex items-center justify-center leading-relaxed" id="red-question">
+              Ready for the question?
+            </div>
+          </div>
+
+          <div class="p-3 space-y-2">
+            <div class="answer-grid grid grid-cols-2 gap-2" id="red-answers"></div>
+            <div class="quiz-feedback py-2 px-3 rounded-xl text-center text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/70 dark:bg-slate-800/70" id="red-feedback" aria-live="polite">
+              Select the correct answer
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Controls Bottom Bar -->
+      <div class="flex items-center justify-between gap-4 mt-4 py-3 px-4 rounded-2xl glass-card border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70">
+        <button class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border-0 cursor-pointer flex items-center gap-1.5" id="battle-pause" type="button">
+          <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+          <span>Pause</span>
+        </button>
+
+        <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline-block" id="battle-status">
+          Correct answers pull the rope toward your team's side!
+        </span>
+
+        <button class="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors border border-rose-200 dark:border-rose-900/50 cursor-pointer flex items-center gap-1.5 bg-transparent" id="battle-exit" type="button">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Exit Game</span>
+        </button>
+      </div>
+
+      <!-- Pause Shade Overlay -->
+      <div class="battle-shade hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" id="battle-shade" hidden>
+        <div class="max-w-sm w-full p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl font-bold">
+            ⏸
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Game Paused</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            The timer is paused. Press the button below when students are ready to continue.
+          </p>
+          <button class="w-full py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-md active:scale-95 transition-all cursor-pointer border-0 flex items-center justify-center gap-2" id="battle-resume" type="button">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            <span>Resume Now</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT & DEBRIEF SCREEN -->
+    <section class="screen result-screen" id="screen-result" aria-labelledby="result-title" hidden>
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">GAME REPORT // LEARNING DEBRIEF</span>
+        <span class="text-xs font-mono font-bold text-slate-500" id="result-round-label">ROUND 1</span>
+      </div>
+
+      <div class="text-center py-6 space-y-2">
+        <div class="text-5xl" id="result-emoji">🏆</div>
+        <div class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest" id="result-caption">ROUND COMPLETE</div>
+        <h2 id="result-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Blue Team Wins!
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto" id="result-subtitle">
+          Great job! Check the scores and review missed questions for deeper learning.
+        </p>
+      </div>
+
+      <!-- Scoreboard Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center max-w-3xl mx-auto my-6">
+        <!-- Blue Stats -->
+        <div class="md:col-span-5 p-6 rounded-3xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-center space-y-1">
+          <div class="font-extrabold text-base text-sky-900 dark:text-sky-200" id="result-blue-name">Blue Team</div>
+          <div class="font-mono font-extrabold text-5xl text-sky-600 dark:text-sky-400" id="result-blue-correct">0</div>
+          <small class="text-xs text-sky-700 dark:text-sky-400 font-semibold">Correct Answers</small>
+          <div class="text-xs text-slate-500 dark:text-slate-400 pt-2" id="result-blue-details"></div>
+        </div>
+
+        <!-- Center Tug Metric -->
+        <div class="md:col-span-1 text-center py-2">
+          <span class="font-mono font-extrabold text-lg text-slate-400">VS</span>
+          <strong class="block font-mono text-xl font-bold text-amber-500 mt-1" id="result-center-tug">0</strong>
+          <small class="text-[10px] text-slate-400">Rope Position</small>
+        </div>
+
+        <!-- Red Stats -->
+        <div class="md:col-span-5 p-6 rounded-3xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-center space-y-1">
+          <div class="font-extrabold text-base text-rose-900 dark:text-rose-200" id="result-red-name">Red Team</div>
+          <div class="font-mono font-extrabold text-5xl text-rose-600 dark:text-rose-400" id="result-red-correct">0</div>
+          <small class="text-xs text-rose-700 dark:text-rose-400 font-semibold">Correct Answers</small>
+          <div class="text-xs text-slate-500 dark:text-slate-400 pt-2" id="result-red-details"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 my-6">
+        <button class="px-6 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-md active:scale-95 transition-all cursor-pointer border-0 flex items-center gap-2" id="result-next" type="button">
+          <span>Play Next Round</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button class="px-5 py-3 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition-all cursor-pointer" id="result-home" type="button">
+          Back to Home
+        </button>
+      </div>
+
+      <!-- Learning Debrief Section -->
+      <div class="p-6 sm:p-8 rounded-3xl glass-card border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 shadow-sm mt-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🧠 Learning Debrief</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Review missed questions to discuss the underlying STEM concepts together in class.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold" id="review-count">
+            0 items
+          </span>
+        </div>
+
+        <div id="review-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TEACHER STUDIO SCREEN -->
+    <section class="screen studio-screen" id="screen-studio" aria-labelledby="studio-title" hidden>
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+        <button class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer bg-transparent border-0" id="studio-back" type="button">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Back to Home</span>
+        </button>
+        <span class="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">TEACHER STUDIO // QUESTION BANK</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 id="studio-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            STEM Question Bank<span class="text-brand-600">.</span>
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Create, edit, import, and export questions for classroom competitions.
+          </p>
+        </div>
+
+        <div class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[10px] font-mono font-bold text-slate-400">TOTAL QUESTIONS</div>
+            <strong class="font-mono text-2xl font-bold text-brand-600 dark:text-brand-400" id="studio-total">100</strong>
+          </div>
+          <i data-lucide="book-open" class="w-6 h-6 text-brand-500"></i>
+        </div>
+      </div>
+
+      <!-- Studio Toolbar -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <button class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-sm active:scale-95 transition-all cursor-pointer border-0 flex items-center gap-1.5" id="studio-add" type="button">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add New Question</span>
+        </button>
+        <button class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5" id="studio-export" type="button">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Export JSON</span>
+        </button>
+        <button class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5" id="studio-import" type="button">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Import JSON</span>
+        </button>
+        <input id="studio-import-file" type="file" accept="application/json,.json" hidden>
+        
+        <button class="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-transparent border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 ml-auto" id="studio-reset" type="button">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Reset Defaults</span>
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+        <div class="sm:col-span-6 relative">
+          <input id="studio-search" placeholder="Search questions or ID..." aria-label="Search questions" class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none"></i>
+        </div>
+        <div class="sm:col-span-3">
+          <select id="studio-category-filter" aria-label="Filter by category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="sm:col-span-3">
+          <select id="studio-difficulty-filter" aria-label="Filter by difficulty" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="all">All Difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Question List Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="studio-list"></div>
+
+      <p class="text-xs text-slate-400 dark:text-slate-500 text-center mt-6">
+        * Edits are saved in this browser's localStorage. Export JSON to back up or transfer to another device.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Question Edit/Create Dialog -->
+  <dialog id="question-dialog" class="question-dialog max-w-xl w-full p-0 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm" aria-labelledby="dialog-title">
+    <form id="question-form" novalidate class="flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="text-[10px] font-mono font-bold text-brand-600 dark:text-brand-400 uppercase">TEACHER STUDIO</div>
+          <h3 id="dialog-title" class="text-lg font-bold text-slate-900 dark:text-white m-0">Add New Question</h3>
+        </div>
+        <button type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border-0 cursor-pointer bg-transparent" id="dialog-close" aria-label="Close dialog">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+            Question Prompt *
+          </label>
+          <textarea id="q-text" required rows="3" minlength="8" placeholder="Enter a clear question prompt..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              Category
+            </label>
+            <select id="q-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              Difficulty
+            </label>
+            <select id="q-difficulty" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+            4 Answer Choices *
+          </label>
+          <input id="q-choice-0" required maxlength="180" placeholder="Choice A" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none mb-1.5">
+          <input id="q-choice-1" required maxlength="180" placeholder="Choice B" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none mb-1.5">
+          <input id="q-choice-2" required maxlength="180" placeholder="Choice C" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none mb-1.5">
+          <input id="q-choice-3" required maxlength="180" placeholder="Choice D" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+            Correct Answer *
+          </label>
+          <select id="q-correct" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+            <option value="0">Choice A</option>
+            <option value="1">Choice B</option>
+            <option value="2">Choice C</option>
+            <option value="3">Choice D</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+            Explanation (for Post-Match Debrief) *
+          </label>
+          <textarea id="q-explanation" rows="2" required placeholder="Briefly explain the reasoning for classroom debriefing..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 p-4 px-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+        <button class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors border-0 cursor-pointer bg-transparent" id="dialog-cancel" type="button">
+          Cancel
+        </button>
+        <button class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-md active:scale-95 transition-all cursor-pointer border-0" type="submit">
+          ✓ Save Question
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container" aria-live="polite"></div>
+
+  <!-- Official Footer Template for apisit-man.github.io -->
+  <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200/60 dark:border-slate-800/60 text-slate-500 dark:text-slate-400 text-center py-8 px-4 transition-colors space-y-2 mt-8">
+    <div class="flex items-center justify-center gap-3 mb-2">
+      <a aria-label="LinkedIn" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" href="https://www.linkedin.com/in/apisit-tongchai-6a5333100/" target="_blank">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 0 0-1.64 1.64c0 .91.73 1.64 1.64 1.64 1 0 1.64-.73 1.64-1.64 0-.91-.64-1.64-1.64-1.64Z"></path></svg>
+      </a>
+      <a aria-label="Facebook" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" href="https://web.facebook.com/apisit.tongchai" target="_blank">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"></path></svg>
+      </a>
+      <a aria-label="YouTube" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" href="https://www.youtube.com/@lifelucky" target="_blank">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="m10 15 5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 22c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73Z"></path></svg>
+      </a>
+      <a aria-label="GitHub" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" href="https://github.com/apisit-man" target="_blank">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path></svg>
+      </a>
+    </div>
+    <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+      Developed and published by Dr. Apisit Tongchai · Independent Educator &amp; Researcher
+    </p>
+    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+      © 2026 Apisit Tongchai. All Rights Reserved · Personal Portfolio Website 
+      <a href="https://apisit-man.github.io" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium">apisit-man.github.io</a>
+    </p>
+    <p class="text-[10px] text-slate-400 dark:text-slate-500 pt-1">
+      Empowering learning through Science, STEM Technology, and AI for Education
+    </p>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script>
+/* STEM Tug of War: reusable, deterministic game rules. No third-party dependencies. */
+(function (global) {
+  'use strict';
+  const LIMIT = 12; // integer half-steps: -12 = blue wins, +12 = red wins
+  const ROUND_SECONDS = 60;
+  const ANSWER_MOVE = { correct: 2, incorrect: 1 };
+  function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+  function moveForAnswer(position, team, correct) {
+    if (team !== 'blue' && team !== 'red') throw new Error('Invalid team');
+    const sign = team === 'red' ? 1 : -1;
+    // Wrong answers tug toward the opponent.
+    const delta = sign * (correct ? ANSWER_MOVE.correct : -ANSWER_MOVE.incorrect);
+    return clamp(position + delta, -LIMIT, LIMIT);
+  }
+  function classifyRound(position) {
+    if (position < 0) return 'blue';
+    if (position > 0) return 'red';
+    return 'tie';
+  }
+  function hasReachedGoal(position) { return Math.abs(position) >= LIMIT; }
+  function isMatchOver(wins) { return wins.blue >= 2 || wins.red >= 2; }
+  function validateQuestion(q) {
+    if (!q || typeof q !== 'object') return 'Question must be an object';
+    if (typeof q.question !== 'string' || q.question.trim().length < 8) return 'Question text is too short';
+    if (!Array.isArray(q.choices) || q.choices.length !== 4 || q.choices.some(c => typeof c !== 'string' || !c.trim())) return 'Must have all 4 answer choices';
+    if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) return 'Correct answer index must be 0–3';
+    if (!['systems', 'design', 'materials', 'mechanics', 'data'].includes(q.category)) return 'Invalid question category';
+    if (!['easy', 'medium', 'hard'].includes(q.difficulty)) return 'Invalid difficulty level';
+    if (typeof q.explanation !== 'string' || !q.explanation.trim()) return 'Answer explanation is required';
+    return null;
+  }
+  function seededShuffle(arr, rng) {
+    const result = arr.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  function createRoundQueues(questions, categories, difficulty, rng) {
+    rng = rng || Math.random;
+    const pool = questions.filter(q => categories.includes(q.category) && (difficulty === 'mixed' || q.difficulty === difficulty));
+    if (pool.length < 2) throw new Error('At least 2 questions are required');
+    // Pair category and difficulty to keep both teams similarly challenged.
+    const groups = new Map();
+    for (const q of pool) {
+      const key = `${q.category}:${q.difficulty}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
+    }
+    const pairBuckets = [];
+    const leftovers = [];
+    for (const group of groups.values()) {
+      const shuffled = seededShuffle(group, rng);
+      for (let i = 0; i + 1 < shuffled.length; i += 2) {
+        pairBuckets.push([shuffled[i], shuffled[i + 1]]);
+      }
+      if (shuffled.length % 2) leftovers.push(shuffled[shuffled.length - 1]);
+    }
+    const allPairs = seededShuffle(pairBuckets, rng);
+    const residual = seededShuffle(leftovers, rng);
+    while (residual.length >= 2) allPairs.push([residual.pop(), residual.pop()]);
+    if (allPairs.length === 0) throw new Error('Insufficient questions in the selected set');
+    const blue = [], red = [];
+    for (const [one, two] of allPairs) {
+      if (rng() < 0.5) { blue.push(one); red.push(two); }
+      else { blue.push(two); red.push(one); }
+    }
+    // Cycling question queues only after exhausting the available selection.
+    return {blue, red};
+  }
+  const API = { LIMIT, ROUND_SECONDS, ANSWER_MOVE, moveForAnswer, classifyRound, hasReachedGoal, isMatchOver, validateQuestion, seededShuffle, createRoundQueues };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  global.TugCore = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* Curated & theoretically verified English STEM question bank. Answer indexes are zero-based. */
+(function (global) {
+'use strict';
+const CATEGORIES = [
+  {
+    "id": "systems",
+    "name": "Technological Systems",
+    "icon": "⚙️",
+    "color": "#5979D4"
+  },
+  {
+    "id": "design",
+    "name": "Design Process",
+    "icon": "💡",
+    "color": "#E49D3C"
+  },
+  {
+    "id": "materials",
+    "name": "Materials & Properties",
+    "icon": "🧱",
+    "color": "#2CA894"
+  },
+  {
+    "id": "mechanics",
+    "name": "Mechanisms & Forces",
+    "icon": "🔧",
+    "color": "#D46B91"
+  },
+  {
+    "id": "data",
+    "name": "Data & Decision-Making",
+    "icon": "📊",
+    "color": "#9C78D6"
+  }
+];
+// Each row: difficulty, prompt, choices[4], correct answer index, explanation.
+const RAW = {
+systems:[
+["easy", "According to technological systems theory, which basic components work together in a system?", ["Input, Process, Output, and Feedback", "Design, Manufacturing, Marketing, and Sales", "Materials, Equipment, Labor, and Budget", "Problem, Hypothesis, Experiment, and Conclusion"], 0, "A technological system consists of Input, Process, Output, and in many systems, Feedback to monitor and control operation."],
+["easy", "When using an electric fan, pressing the speed selector button and supplying electrical energy belong to which part of the system?", ["Process", "Input", "Output", "Feedback"], 1, "Electrical energy and the user's speed selection command are fed into the system, so they are classified as Input."],
+["easy", "How does the motor in an electric fan perform its main Process function by converting energy?", ["Converts mechanical energy into alternating electrical energy", "Converts thermal energy into kinetic energy of air", "Converts electrical energy into mechanical energy to spin the blades", "Converts chemical energy directly into mechanical energy"], 2, "An electric motor converts electrical energy into mechanical energy, rotating the shaft and fan blades to move air."],
+["easy", "Which of the following is the primary Desired Output of a fruit blender system?", ["Electrical energy and unblended fruit pieces", "Rotation of the motor and stainless-steel blades", "Heat and loud noise produced by the motor", "Smoothly blended fruit juice ready to drink"], 3, "The desired output is what the system is designed to produce—smooth fruit juice—whereas noise and heat are undesired byproducts."],
+["easy", "In a toaster system, which set consists entirely of Inputs?", ["Bread slices, electrical energy, and pressing the start lever", "Golden-brown toasted bread and the aroma of toast", "Converting electrical energy into heat in the nichrome wires", "Accumulated heat and bread crumbs in the crumb tray"], 0, "Inputs are the resources, energy, and commands entering the system before processing: bread, electricity, and pressing the lever."],
+["easy", "Which part of an automatic washing machine represents the Process?", ["Dirty clothes, tap water, detergent, and electrical energy", "Controlling water intake, drum rotation, rinsing, and spin-drying", "Clean clothes and wastewater drained from the machine", "Pressing the wash cycle selection button by the user"], 1, "The Process is the internal sequence that transforms inputs into outputs, including filling water, agitating, rinsing, and spinning."],
+["easy", "What is the primary purpose of smart traffic lights that use sensors to count vehicles at intersections?", ["Increase the maximum speed of cars passing through the intersection", "Reduce the electrical power consumed by the traffic signal bulbs", "Adjust green and red light durations to match actual traffic volume", "Record the color and brand of every car passing the intersection"], 2, "Smart traffic systems process real-time vehicle count data to optimize signal timing for smoother and safer traffic flow."],
+["easy", "In an automatic temperature control system, which device detects a physical quantity and converts it into an electrical signal?", ["Actuator", "Power Supply", "Display Unit", "Temperature Sensor"], 3, "A temperature sensor detects ambient temperature and converts it into a signal that the controller can process."],
+["medium", "By what principle does an electric rice cooker automatically switch from Cook mode to Warm mode when the rice is done?", ["Once all water evaporates, the pot bottom temperature rises above 100°C, causing the thermostat to trip", "An internal timer always counts down for exactly 20 minutes", "An optical sensor detects the rice grains turning opaque white", "The weight of the rice increases enough to press a spring switch"], 0, "While water remains, the bottom stays near 100°C. Once water boils away, temperature rises past the magnetic thermostat's Curie point, tripping it into Warm mode."],
+["medium", "In an automatic plant watering system, when the soil moisture sensor reports that the soil is drier than the threshold, what should the system do?", ["Immediately cut off electrical power to the soil moisture sensor", "The microcontroller opens the solenoid valve or water pump to supply water", "The controller continuously raises the standard moisture threshold", "The system stops reading feedback data and shuts down completely"], 1, "In an automatic control system, when measured moisture falls below the setpoint, the controller activates the pump or valve until the target moisture is reached."],
+["medium", "An air conditioner continuously measures room temperature to turn the compressor on/off or adjust its speed. What role does the measured temperature play?", ["Primary Input used as the energy source for cooling", "Final Output released outside the building", "Feedback used to keep the room temperature steady at the setpoint", "An independent variable that has no effect on the cooling system"], 2, "The measured room temperature is fed back and compared against the target temperature, serving as Feedback in a closed-loop system."],
+["medium", "To automatically turn on hallway lights only when someone walks by at night, which pair of sensors is most energy-efficient?", ["Temperature sensor paired with a relative humidity sensor", "Ultrasonic distance sensor paired with a sound microphone", "Air pressure sensor paired with a magnetic door switch", "Motion sensor (PIR) paired with a light sensor (LDR)"], 3, "An LDR checks whether it is dark/nighttime, and a PIR sensor detects infrared motion from people, ensuring lights turn on only when needed."],
+["medium", "From a technological systems perspective, why must water purifier filter cartridges be replaced on schedule?", ["To maintain the efficiency of the filtration Process and the quality of the Output water", "To change the Input from tap water into pure distilled water", "To convert the system from an open-loop into a closed-loop feedback system", "To increase the incoming water pressure before it enters the filter"], 0, "The filter is central to the Process; if clogged, both flow rate and the cleanliness of the Output water degrade."],
+["medium", "A flood warning system uses a water-level sensor to signal a microcontroller to sound a siren and send alert messages. What is the Output?", ["Rising water levels and electrical energy from the battery", "The siren sound and alert messages sent to users", "Comparing the water level against the critical threshold in the microcontroller", "The water-level sensor and electronic control board"], 1, "The Output is the final result produced after system processing—in this case, the audible siren and alert notifications."],
+["medium", "A vending machine accepts banknotes, verifies their value, and rotates a spiral coil to dispense an item. Which part is the Process?", ["Banknotes inserted by the buyer and buttons pressed to select an item", "The dispensed product and change received from the pickup slot", "Verifying banknotes, calculating change, and driving the motor to release the item", "The metal cabinet and transparent glass displaying sample products"], 2, "Validating money, processing the selection, and actuating the dispensing mechanism are the Process steps of the system."],
+["medium", "If thick dust coats the light sensor (LDR) of an automatic streetlamp, how will the system behave?", ["The sensor receives more light, preventing the streetlamp from turning on at night", "System voltage doubles, making the lamps shine twice as bright", "The system automatically switches to using a temperature sensor instead", "The sensor receives less light, causing the system to think it is dark and keep lights on during the day"], 3, "Dust blocks light from reaching the LDR, so the controller interprets the environment as dark and keeps the streetlamp turned on."],
+["hard", "An air conditioner cools normally and cycles off at the true room temperature, but the display screen is stuck showing the wrong temperature. Which subsystem should be checked first?", ["The Display Module and the signal cable connected to the screen", "The compressor and refrigerant inside the copper tubing", "The room temperature thermistor sending feedback to the main control board", "The condenser fan motor on the outdoor unit"], 0, "Because cooling and thermostat cut-off still match the true temperature, the sensor and cooling unit work properly; the fault lies in the display subsystem."],
+["hard", "A closed-loop automatic irrigation system keeps the water pump running non-stop even when the soil is soaked. What is the most likely systems-engineering cause?", ["Incoming tap water pressure is lower than normal, wetting the soil too fast", "The moisture sensor is stuck reading 'dry,' or the pump relay contacts are welded/stuck closed", "The pump's power supply is disconnected, causing the motor to stop", "The moisture setpoint was set lower than the moisture level of dry soil"], 1, "Continuous pumping in a feedback system typically stems from faulty feedback (sensor always reporting dry) or a stuck actuator/relay in the ON state."],
+["hard", "Which statement accurately describes the theoretical difference between an Open-loop and a Closed-loop control system?", ["An open-loop system continuously measures output with sensors but has no processor", "A closed-loop system runs on a preset timer regardless of actual environmental conditions", "A closed-loop system feeds actual output back to compare with the target value to correct errors", "An open-loop system maintains higher stability than a closed-loop system when disturbances occur"], 2, "The defining feature of Closed-loop Control is using Feedback from the actual output to compute error and adjust system action."],
+["hard", "A color-sensor plastic bottle sorter makes many errors whenever factory doors open to sunlight, even though the conveyor and robotic arm work accurately. What is the best fix?", ["Increase conveyor belt speed so bottles pass the color sensor faster", "Replace the conveyor motor with one that has higher power and torque", "Remove the feedback loop and switch to a fixed-timer sorting system", "Install a light-shielding shroud around the sensing zone with constant illumination and recalibrate the sensor"], 3, "External sunlight acts as an external disturbance on the optical color sensor. Shielding ambient light, stabilizing illumination, and recalibrating solves the root cause."]
+],
+design:[
+["easy", "What is the very first step of the Engineering Design Process?", ["Identifying the problem and clearly understanding user needs", "Immediately building a prototype using final materials", "Testing performance and recording experimental results", "Designing a poster to present the product to the public"], 0, "The engineering design process begins with Problem Identification to understand root causes, scope, and user requirements."],
+["easy", "When designing an invention, which of the following is a Design Constraint?", ["Physics principles of levers and friction", "A material budget of no more than 200 THB and a 3-day deadline", "Gathering research papers and patents related to the problem", "Presenting test results using a comparative bar chart"], 1, "Constraints are mandatory boundaries or limits—such as budget, time, or maximum dimensions—that the design must not violate."],
+["easy", "What is the main benefit of creating 2D or 3D sketches before building a physical prototype?", ["It completely replaces performance testing without needing a prototype", "It doubles the strength of every material used in construction", "It communicates ideas, proportions, and structure, revealing flaws before cutting real materials", "It reduces problem identification and research steps to zero"], 2, "Sketches (orthographic or isometric) serve as visual thinking tools to check dimensions and structure before committing materials."],
+["easy", "Once a prototype has been built, what is the next step in the Engineering Design Process?", ["Mass-produce the product for sale without collecting further data", "Rewrite the problem statement to match whatever the prototype can do", "Skip ahead to writing a report claiming the product works perfectly", "Test and evaluate the prototype's performance against the defined criteria"], 3, "After building a prototype, it must undergo Testing and Evaluation against success criteria to identify areas for improvement."],
+["easy", "During user testing, users report that 'the bag handle cuts into their hand when carrying heavy loads.' How should the designer use this feedback?", ["Analyze force per unit area (pressure) and redesign the handle's shape and padding", "Remove user testing from the project evaluation criteria", "Make the bag larger to hold more weight while keeping the same thin handle", "Change the bag's color to a brighter shade to attract more buyers"], 0, "User feedback highlights a mechanics issue (Pressure = Force / Area), guiding prototype iteration by widening contact area or adding soft padding."],
+["easy", "What serves as empirical evidence that a prototype successfully solves the target problem?", ["Agreement among the design team members without running any tests", "Measurable test data showing the prototype meets or exceeds the set criteria", "Using the most expensive materials available in the classroom", "The visual appeal of a 3D computer-rendered drawing"], 1, "Evaluating prototype success must rely on measurable Empirical Evidence compared against predefined Criteria."],
+["easy", "In which stage of the Engineering Design Process is the 5W1H technique (Who, What, Where, When, Why, How) most commonly used?", ["Selecting basic workshop tools to cut and drill materials", "Calculating the mean and standard deviation of test results", "Problem Identification, to analyze stakeholders, causes, context, and scope", "Designing a promotional brochure to sell the product"], 2, "5W1H is a core tool during Problem Identification to thoroughly map out who is affected, what happens, and why it matters."],
+["easy", "What is the definition of a 'Prototype' in the Engineering Design Process?", ["A final mass-produced product certified to industrial standards and sold in stores", "A bill of materials and receipts used to claim project expenses", "Scientific laws and mathematical formulas discovered in a laboratory", "A working model or sample built to test ideas and functionality before final production"], 3, "A Prototype is an experimental model built to validate concepts, test performance, and uncover flaws for further iteration."],
+["medium", "Success criteria require a rubber-band car to travel at least 2.0 m, but it only reaches 0.8 m in testing. What should the team do?", ["Analyze causes such as axle friction or wheel slip, then modify and retest", "Lower the success criterion to 0.5 m so the car passes evaluation", "Record 2.0 m in the logbook to match the original target", "Cancel the project because engineering design only allows one prototype"], 0, "Engineering design is an Iterative Process; when a prototype falls short, teams diagnose physical causes, refine the design, and retest."],
+["medium", "When designing a paper bridge, which option correctly distinguishes between 'Criteria' and 'Constraints'?", ["Criterion: no hot glue allowed; Constraint: bridge aesthetics", "Criterion: supports at least 5 kg; Constraint: uses no more than 10 sheets of A4 paper", "Criterion: 45-minute build time; Constraint: bridge must span 30 cm", "Criteria and constraints mean the exact same thing with no difference"], 1, "Criteria specify desired performance targets (load capacity), whereas Constraints define resource or rule limits (material count, time)."],
+["medium", "To test whether a triangular or square folded paper beam holds more bending weight, what are the Controlled Variables?", ["Cross-sectional shape of the fold and number of fold layers", "Maximum mass supported by the paper beam before collapse", "Paper type and size, distance between supports, and how weights are placed", "Deflection distance of the beam when weight is added at the center"], 2, "The independent variable is cross-section shape, and the dependent variable is load capacity; thus paper specs, span, and loading method must be controlled."],
+["medium", "When redesigning an elderly-friendly cup handle to prevent slipping, which data is most critical for the design?", ["Popular color trends among teenagers and social media advertising costs", "Melting point of metal alloys and electrical resistance of the cup body", "Maximum liquid volume stored in the village water tower", "Hand palm dimensions, grip strength of older adults, and handle surface friction coefficient"], 3, "Ergonomic design requires anthropometric hand measurements, user grip strength data, and surface friction properties."],
+["medium", "With only 2 sheets of cardboard available to build a tool box, how should you plan during design to minimize material waste?", ["Calculate dimensions and draw a net layout, nesting parts closely before cutting", "Cut random pieces by feel and tape them together afterward", "Stack both sheets together and cut the largest possible circle", "Paint and varnish both sheets before deciding on the box dimensions"], 0, "Drawing a Net Layout (development) with fold allowances lets you nest parts efficiently on limited sheet material."],
+["medium", "A prototype coin sorter looks sleek and attractive, but almost always mixes 5-Baht and 10-Baht coins together. How should it be evaluated?", ["Pass with top marks because aesthetics matter more than function", "Fails core functional criteria; the coin-sizing mechanism must be refined for accuracy", "Launch production immediately with a warning label telling users to pre-sort coins", "Change the invention's purpose to a generic piggy bank instead"], 1, "Engineering evaluation prioritizes core Functional Criteria; if the primary sorting function fails, the mechanism must be improved."],
+["medium", "When a team brainstorms 3 different solution concepts, which tool helps select the best option systematically and reduce bias?", ["Drawing lots randomly to pick one concept quickly", "Always choosing the concept with the most expensive materials and complex parts", "A Decision Matrix scoring each option against weighted criteria and constraints", "Picking whichever idea the team leader proposed without considering criteria"], 2, "A Decision Matrix (Pugh Matrix) objectively compares each alternative against weighted criteria and constraints."],
+["medium", "After modifying a prototype to fix flaws found in the first test, what must the designer do next?", ["Change the test method and measuring instruments to get higher numbers", "Skip retesting and write estimated results in the final report", "Relax the controlled variables so the experiment finishes faster", "Retest under the exact same conditions and criteria to verify real improvement"], 3, "Re-testing must maintain identical conditions and metrics to validly compare performance before and after modification."],
+["hard", "A challenge requires building a bridge truss with the highest 'Strength-to-Weight Ratio.' Which approach is best?", ["Use triangular truss geometry to distribute loads, trim material in low-stress zones, and test the ratio", "Make every member as thick as possible without considering total bridge mass", "Minimize bridge mass by removing almost all main load-bearing beams", "Choose the highest-density material available so the bridge is heavy"], 0, "Maximizing strength-to-weight ratio relies on rigid triangular truss geometry that carries high loads with minimal structural mass."],
+["hard", "A PM2.5 sensor prototype works accurately in an air-conditioned lab, but gives erratic readings and suffers moisture damage when placed roadside. What should be done?", ["Restrict the sensor to cleanrooms with controlled temperature only", "Design a weatherproof enclosure protecting against mist and dust buildup, and conduct field tests outdoors", "Remove the PM2.5 sensor and estimate air quality visually outdoors", "Report only the lab data and ignore the field test results"], 1, "Field-deployed devices must account for real environmental factors (humidity, temperature, dust) and be validated in actual operating conditions."],
+["hard", "In designing a walker for seniors, elderly users want it lightweight and foldable, while caregivers want a rigid frame with hand brakes. How should the team resolve this?", ["Satisfy only caregivers by using heavy solid steel that cannot fold", "Use thin plastic to keep it light by removing brakes and load-bearing braces", "Prioritize safety first, then select a high-strength lightweight material like aluminum alloy with folding locks and brakes", "Cancel the design because two user groups' needs cannot be combined"], 2, "When facing a Design Trade-off, anchor on safety as non-negotiable, then use materials science and mechanisms to satisfy both needs."],
+["hard", "An automatic vegetable slicer cuts twice as fast as required and is under budget, but the feed chute lacks a blade guard. What is the right decision?", ["Deploy it immediately because speed and low cost are the most important criteria", "Stick a tiny 'Danger' label underneath without changing the structure", "Increase blade speed further to compensate for the lack of a guard", "Halt deployment and add a safety guard with an interlock cutoff switch, even if cost increases"], 3, "Under engineering ethics and Safety by Design, user safety is paramount and cannot be traded away for speed or cost savings."]
+],
+materials:[
+["easy", "Why are cookware handles (such as frying pan handles and pot ears) commonly made of Bakelite plastic or dry wood?", ["They have low thermal conductivity (act as thermal insulators) and resist heat reasonably well", "They have high thermal conductivity, transferring heat rapidly to the user's hand", "They are denser than metal, helping balance the weight of the pan", "They conduct electricity well and resist rusting when wet"], 0, "Dry wood and thermoset plastics like Bakelite are thermal insulators that prevent heat from the metal pan from burning the user's hand."],
+["easy", "Why is copper used for household electrical wiring instead of silver, even though silver conducts electricity slightly better?", ["Copper is an electrical insulator that prevents electric shock better than silver", "Copper conducts very well, is ductile and easy to bend, and costs far less than silver", "Copper has a lower melting point than plastic insulation, making it easy to mold", "Silver cannot conduct alternating current inside residential buildings"], 1, "Engineering material selection balances physical properties (conductivity, ductility) with economic feasibility."],
+["easy", "When a rubber band stretches under tension and snaps back to its original length when released, which material property is demonstrated?", ["Plasticity", "Hardness", "Elasticity", "Brittleness"], 2, "Elasticity is a material's ability to deform under an applied force and return to its original shape once the force is removed."],
+["easy", "If you need a room partition that lets light pass through clearly so people can see through to the other side, which material property should you choose?", ["Translucent materials such as frosted glass or tracing paper", "Opaque materials such as teak wood planks or steel plates", "Opaque reflective materials such as polished aluminum sheets", "Transparent materials such as clear glass or clear acrylic sheets"], 3, "Transparent materials allow light to pass through cleanly without scattering, enabling clear vision through the partition."],
+["easy", "Why does an ordinary paper bag tear much more easily when wet than when dry?", ["Water molecules infiltrate and weaken the hydrogen bonds between cellulose fibers", "Water reacts chemically to turn paper fibers into brittle ceramic", "The mass of the paper drops rapidly upon contact with liquid", "Water shrinks the paper fibers until internal tension exceeds that of steel"], 0, "Paper strength relies on hydrogen bonding between cellulose fibers; water disrupts these bonds, allowing fibers to slip apart easily."],
+["easy", "Athletic shoe soles and car tire treads are made from natural or synthetic rubber primarily for which combination of properties?", ["Higher hardness than ceramics with zero wear over their entire lifespan", "High elasticity, shock absorption, and a high coefficient of friction against surfaces", "Smooth, slippery surfaces that reduce friction to zero so motion requires no force", "Excellent thermal and electrical conductivity to discharge static electricity"], 1, "Elastomers (rubbers) provide flexibility, impact damping, and high friction on road surfaces to prevent slipping."],
+["easy", "What are the main mechanical strengths and limitations of ceramic materials like tiles and earthenware?", ["Very high ductility, easily hammered into thin sheets or drawn into wires", "High elasticity like natural rubber, but easily dissolved in water at room temperature", "High hardness and heat resistance, but brittle and prone to shattering under impact", "Excellent electrical conductivity with a lower melting point than common plastics"], 2, "Ceramics have strong ionic/covalent bonds giving high hardness and heat resistance, but low toughness makes them brittle under sudden impact."],
+["easy", "When building a quick study mock-up to evaluate external form, which material is best due to its light weight and ease of cutting?", ["High-carbon steel or gray cast iron", "Reinforced concrete or natural granite", "Tempered safety glass or porcelain tile", "High-density polystyrene foam (PU/EPS) or corrugated cardboard"], 3, "Modeling foam and corrugated cardboard are lightweight and easily shaped with basic hand tools, ideal for rapid study mock-ups."],
+["medium", "What properties should synthetic polymer fabric have for rain umbrellas and outdoor tents?", ["Waterproof coating, non-absorbent, high tensile strength against wind, and lightweight", "Large pores so rainwater drains rapidly straight through the fabric", "High density like lead sheets so the umbrella never blows in the wind", "High stiffness and brittleness so the fabric cannot fold during storage"], 0, "Umbrellas and tents typically use nylon or polyester coated with polyurethane (PU) to repel water while remaining strong and light."],
+["medium", "An electrical cable has a copper wire core wrapped in a PVC plastic jacket. How does this design use material properties?", ["Copper acts as a thermal insulator, while PVC conducts high-voltage electricity", "Copper serves as the electrical conductor, while PVC acts as an insulator preventing shorts and shocks", "Both copper and PVC conduct electricity in parallel to boost power", "PVC adds weight to the cable while copper blocks ultrasonic waves"], 1, "Copper's high electrical conductivity carries current efficiently, while PVC's high electrical resistance insulates for safety."],
+["medium", "When manufacturing microwave-safe food containers, which plastic property is essential?", ["Mixed with metal powder to reflect microwaves and create sparks", "Thin film with a softening point below 50°C so it melts into the food", "Food-grade plastic such as polypropylene (PP) that resists high heat without melting or leaching toxins", "General polystyrene (PS) foam that breaks down under high heat"], 2, "Polypropylene (PP, recycling code #5) is a food-grade thermoplastic withstanding 100–120°C, making it safe for microwave reheating."],
+["medium", "Why is 'Reinforced Concrete' widely used for load-bearing beams and columns in buildings?", ["Concrete is elastic like rubber, while steel rebar is brittle like glass", "Steel rebar lowers concrete's weight so it floats and prevents lightning strikes", "Concrete conducts electricity too well, so steel rebar is added to cut current", "Concrete excels in compression but is weak in tension, so steel rebar is added to carry tensile loads"], 3, "Reinforced concrete is a composite combining concrete's high compressive strength with steel rebar's high tensile strength."],
+["medium", "Lining a recording studio or music room with wavy, porous acoustic foam works by which principle?", ["Open pores and uneven surfaces absorb sound wave energy and reduce echo (reverberation)", "The foam surface reflects all sound waves back to the microphone at double volume", "The foam converts low-frequency sound into electromagnetic waves", "Pores in the foam generate high-frequency sound to mask background noise"], 0, "Open-cell acoustic absorbers convert entering sound wave energy into tiny amounts of heat, reducing room reverberation."],
+["medium", "Which material is best suited for power-transmission gears in machinery that endure high torque and sliding wear?", ["Soft natural rubber that stretches several times its length under tension", "Case-hardened alloy steel or engineering plastics like POM (Acetal) and nylon", "Uncoated soda-lime glass or unglazed earthenware with high brittleness", "Polystyrene foam or painted pressed paperboard"], 1, "Gears experience repeated shear and contact stress on teeth, requiring high strength, toughness, and wear resistance."],
+["medium", "An aluminum plate and a wooden board sit in the same 25°C room. Why does the aluminum feel colder to the touch than the wood?", ["Aluminum's actual temperature is always lower than wood's even after hours in the same room", "Wood generates its own thermal energy through internal chemical reactions", "Aluminum conducts heat much faster than wood, drawing heat away from your 37°C hand rapidly", "Aluminum reflects coldness from the air into your hand via a magnetic field"], 2, "Both are at thermal equilibrium (25°C), but aluminum's high thermal conductivity draws heat from your warmer hand much faster."],
+["medium", "Why does corrugated cardboard used for shipping boxes have a wavy fluted layer sandwiched between two flat linerboards?", ["So the box dissolves immediately upon contact with atmospheric moisture", "To increase paper density until it matches thick metal plates", "To let sunlight pass through the box walls to illuminate items inside", "The fluted structure increases bending stiffness and absorbs impact while keeping weight low"], 3, "The fluted core acts like tiny trusses and an I-beam web, boosting area moment of inertia for high stiffness at low weight."],
+["hard", "For a hammer handle that must withstand repeated impact without snapping and reduce hand shock, which mechanical properties are needed?", ["High toughness and vibration damping, such as hardwood or rubber-coated fiberglass composite", "Maximum hardness with high brittleness, such as dense ceramic or hard glass", "High plasticity so the handle permanently bends with every swing", "Very low elastic modulus like a sponge so the handle compresses in half during use"], 0, "Toughness is a material's ability to absorb impact energy without fracturing; hardwood and fiberglass composites excel here."],
+["hard", "Steel has a density of about 7.8 g/cm³, much higher than water (1.0 g/cm³). Why do steel ocean ships float?", ["Rolling steel into thin plates drops the density of the steel itself below 0.5 g/cm³", "The hull is shaped as a hollow shell, lowering the ship's average density below water and displacing enough water for buoyancy", "Exterior hull paint reacts with seawater to create a magnetic repulsion force", "Ship engines continuously pump water away from beneath the hull to cancel gravity"], 1, "By Archimedes' principle, buoyancy equals the weight of displaced water. A hollow hull displaces a large volume, keeping average density below 1.0 g/cm³."],
+["hard", "Which statement accurately explains the difference between 'Thermoplastics' and 'Thermosetting Plastics'?", ["Thermosets can be melted and remolded infinitely, while thermoplastics melt only once", "Thermoplastics conduct electricity like metals, while thermosets are room-temperature superconductors", "Thermoplastics soften and can be remelted repeatedly; thermosets have cross-linked bonds and do not remelt", "Both plastic types have identical molecular chains and identical responses to heat"], 2, "Thermoplastics (PE, PP, PET) have linear/branched chains allowing remelting; thermosets (epoxy, Bakelite) have 3D cross-links that hold shape under heat."],
+["hard", "A flat sheet of A4 paper sags immediately when bridged between two stacks of books, yet folding it into an accordion pleat lets it hold many coins. Why?", ["Folding the paper multiplies its mass by 10 based on the number of creases", "Creases chemically alter cellulose into a synthetic polymer", "Accordion folds reduce Earth's gravitational pull on the coins", "Pleating increases the beam's cross-sectional depth (Area Moment of Inertia), greatly increasing bending resistance"], 3, "Flexural rigidity depends strongly on cross-sectional geometry; pleating increases section height, dramatically raising the area moment of inertia."]
+],
+mechanics:[
+["easy", "Using a crowbar to pry a heavy rock with a brick placed as a fulcrum between the rock and your pushing hand is which type of simple machine?", ["First-class lever (fulcrum between effort and load)", "Second-class lever (load between fulcrum and effort)", "Third-class lever (effort between fulcrum and load)", "Wheel and axle rotating around a fixed central axis"], 0, "With the fulcrum placed between the applied effort and the rock (load), the crowbar acts as a first-class lever."],
+["easy", "How do a wheel and axle on a handcart make moving heavy objects easier?", ["They reduce the mass of the object on the cart to zero kilograms", "They replace high sliding friction with much lower rolling resistance", "They eliminate the normal force exerted by the ground on the cart", "They maximize the coefficient of friction between the ground and the cart base"], 1, "Rolling resistance is far smaller than kinetic sliding friction, making heavy loads much easier to move on wheels."],
+["easy", "In what direction does the friction force between an object and a surface always act?", ["Perpendicular to the contact surface, pointing toward Earth's center", "In the same direction as the object's velocity to accelerate it faster", "Parallel to the contact surface, opposing relative motion or impending motion", "At a 45-degree angle to the horizontal regardless of surface slope"], 2, "Friction acts parallel to the contact surface and always opposes the relative sliding or tendency to slide between surfaces."],
+["easy", "Which of the following devices uses a 'Gear Train' to transmit power and alter rotational speed?", ["A wheelchair ramp leading up into a building", "A steel crowbar used to pull nails out of wood", "A splitting wedge and axe for chopping firewood", "A bicycle's drivetrain gears and a mechanical analog watch"], 3, "Gear trains and chain-sprocket drives transmit rotary power, adjust speed ratios, and multiply torque."],
+["easy", "When kicked with the same initial speed, why does a soccer ball stop sooner on grass than on polished concrete?", ["Grass blades and yielding soil create higher rolling resistance and friction than hard, smooth concrete", "Grass has twice the gravitational acceleration of concrete", "The soccer ball loses part of its mass when touching grass tips", "Polished concrete generates kinetic energy on its own to push the ball"], 0, "Deformable grass and soil create greater rolling resistance, dissipating the ball's kinetic energy faster than smooth concrete."],
+["easy", "Paper scissors combine which two simple machines?", ["Movable single pulley and inclined plane", "Lever (at the handles and pivot screw) and Wedge (at the sharp cutting blades)", "Wheel and axle and wood screw", "Block-and-tackle pulley and cam"], 1, "The handles pivoting at the screw form a first-class lever, while the beveled blade edges act as wedges to shear paper."],
+["easy", "In an ideal (frictionless) setup, how does a 'Fixed Single Pulley' used to hoist a bucket of cement work?", ["Reduces the required pulling force to half the object's weight", "Reduces the total work needed to lift the object to a given height by half", "Provides no force advantage (effort equals weight), but changes pull direction downward for convenience", "Doubles both the pulling force and the rope distance pulled"], 2, "A fixed pulley has an ideal mechanical advantage (IMA) of 1; it doesn't reduce force, but lets you pull downward using body weight."],
+["easy", "Using tweezers for electronics or chopsticks for food represents which class of lever and why?", ["First-class lever with the fulcrum in the middle, multiplying force over 10×", "Second-class lever with the load in the middle for lifting heavy objects", "Not a lever at all, but a wheel-and-axle mechanism", "Third-class lever with effort between fulcrum and load; trades force for precision and reach"], 3, "Tweezers and chopsticks have the pivot at one end, the object at the other, and finger pressure in the middle—a third-class lever built for precision."],
+["medium", "When a single pair of spur gears—a driver gear and a driven gear—mesh directly together, how does the driven gear rotate?", ["Always in the opposite direction to the driver gear", "Always in the same direction as the driver gear", "Alternating back and forth every half turn", "Direction depends on what material the gears are made of"], 0, "At the meshing contact point, both gears move in the same linear direction, forcing their shafts to rotate in opposite directions (CW vs. CCW)."],
+["medium", "When prying a heavy boulder with a lever, how should you adjust the fulcrum position to use less effort with the same bar?", ["Move the fulcrum closer to your hands so the load arm becomes longer", "Move the fulcrum closer to the boulder so the effort arm becomes longer", "Move your hands as close to the fulcrum as possible", "Remove the fulcrum and lift the end of the bar straight up"], 1, "By torque balance (F_effort × L_effort = F_load × L_load), moving the fulcrum closer to the load lengthens L_effort and reduces required effort."],
+["medium", "In a tug of war, the Blue Team pulls left with 450 N while the Red Team pulls right with 380 N. What is the net force on the rope?", ["830 N to the left (Blue side)", "70 N to the right (Red side)", "70 N to the left (Blue side)", "0 N; the rope is in static equilibrium"], 2, "Forces are vectors. Opposing collinear forces subtract: 450 − 380 = 70 N in the direction of the larger force (left)."],
+["medium", "A 12-tooth driver gear meshes with a 24-tooth driven gear. Assuming no energy loss, what happens to the driven gear's speed and torque?", ["Rotates 2× faster with 2× higher torque", "Rotates at the same speed with half the torque", "Rotates 2× faster with half the torque", "Rotates at half the speed (0.5×) with 2× higher torque"], 3, "Gear Ratio = N_driven / N_driver = 24 / 12 = 2. Stepping up to a larger gear halves rotational speed while doubling output torque."],
+["medium", "How does pushing a heavy crate up an inclined plank onto a truck bed help compared to lifting it straight up?", ["Reduces the required pushing force, though you must push over a longer distance along the ramp", "Reduces both the required force and the total mechanical work done", "Makes the travel distance shorter than the vertical height of the truck bed", "Increases the required force while finishing the job in less time with no effort"], 0, "In an ideal machine (W = F × L = mgh), since ramp length L > height h, the force F is less than weight mg, traded for a longer distance L."],
+["medium", "An ideal single movable pulley supports a 200 N load with 2 vertical rope segments. How much pulling force is needed on the rope?", ["200 N", "100 N", "400 N", "50 N"], 1, "Two vertical rope segments share the load equally (2T = W), so tension T = 200 / 2 = 100 N (mechanical advantage = 2)."],
+["medium", "Why does riding a bicycle with under-inflated (flat) tires on a smooth road require much more pedaling effort?", ["Low tire pressure doubles the combined mass of the bike and rider", "The chain-sprocket gear ratio automatically changes when tire pressure drops", "The tire deforms heavily as it rolls, increasing rolling resistance and heat energy loss", "Earth's gravity on the wheels increases inversely with tire air pressure"], 2, "Under-inflated tires undergo continuous hysteresis deformation and larger contact patch flexing, sharply raising rolling resistance."],
+["medium", "To build a mechanical toy that converts 'continuous shaft rotation' into 'up-and-down bobbing motion' of a figure on top, which mechanism should you use?", ["A fixed single pulley and counterweight string", "A stationary wedge and wood screw", "A second-class lever bolted rigidly to the base", "A Cam and Follower mechanism"], 3, "An eccentric or shaped Cam rotates continuously, pushing a Follower up and down in a repeating cycle matching the cam profile."],
+["hard", "A uniform 1.0 m light beam has its fulcrum at the center (0.5 m from each end). A 4 kg mass hangs at the far left end. How far from the fulcrum must an 8 kg mass hang on the right to balance?", ["0.25 m from the fulcrum", "0.50 m from the fulcrum", "0.125 m from the fulcrum", "0.40 m from the fulcrum"], 0, "Equating torques: (4 × g) × 0.5 = (8 × g) × x, giving x = 2.0 / 8 = 0.25 m from the fulcrum."],
+["hard", "An ideal pulley system with a mechanical advantage of 4 (MA = 4) lifts a load 1.5 m off the ground. How much rope must be pulled?", ["1.5 m", "6.0 m", "3.0 m", "0.375 m"], 1, "By conservation of work (F_in × s_in = W × h), reducing force to 1/4 requires pulling 4× the distance: 4 × 1.5 = 6.0 m."],
+["hard", "Gear A (12 teeth) meshes with Gear B (36 teeth). If Gear A rotates 6 revolutions counterclockwise, how does Gear B move?", ["2 revolutions counterclockwise", "18 revolutions clockwise", "2 revolutions clockwise", "6 revolutions counterclockwise"], 2, "Teeth meshed must match: N_A × rev_A = N_B × rev_B → rev_B = (12 × 6) / 36 = 2 revolutions. Direct meshing reverses direction to clockwise."],
+["hard", "Two wooden boxes of identical wood slide across the same level floor. Box A has twice the mass of Box B. Which statement about kinetic friction is true?", ["Both boxes experience identical kinetic friction because the surfaces are the same", "Box B experiences more kinetic friction because it has less mass", "Neither box experiences kinetic friction while sliding on a rough floor", "Box A experiences 2× the kinetic friction of Box B because its normal force (N) is 2× greater"], 3, "Kinetic friction is f_k = μ_k × N. With the same μ_k and N = mg, doubling mass doubles N and doubles kinetic friction."]
+],
+data:[
+["easy", "When selecting materials for a project with a strict budget of 150 THB, which dataset is needed first to check this constraint?", ["A table of unit prices and required quantities for each material", "The history of who invented each material in the past century", "Color names and standard packaging color codes for the materials", "A list of group members and their assigned roles"], 0, "Checking a budget constraint requires unit prices multiplied by quantities to compute total material cost."],
+["easy", "In a water-heating experiment, a temperature sensor reads 28.5°C initially and 42.0°C after 3 minutes. By how much did the water temperature rise?", ["14.5°C", "13.5°C", "70.5°C", "13.0°C"], 1, "Temperature change (ΔT) = T_final − T_initial = 42.0 − 28.5 = 13.5°C."],
+["easy", "Which set consists entirely of 'Quantitative Data' recorded during a model bridge test?", ["The bridge is clean white, looks modern, and seems impressively strong", "Glue type is latex, paper is cardstock, and team name is Team A", "Span length 40 cm, bridge mass 85 g, and maximum load 3.2 kg", "Testers felt the bridge folded easily and smelled of fresh paper"], 2, "Quantitative data consists of numerical measurements or counts that can be directly compared and calculated."],
+["easy", "What is the proper method to systematically collect user satisfaction data for a product prototype?", ["Have the design team members give their own work full marks on every item", "Guess user preferences solely by looking at photos of the prototype", "Ask a single person who has never seen or used the prototype and generalize immediately", "Have target users test the prototype in practice, then collect rating scales and interview feedback"], 3, "Valid user research requires hands-on testing by target users, combining quantitative ratings with qualitative feedback."],
+["easy", "Which chart type is best for comparing the 'maximum load supported by 4 different bridge prototype shapes'?", ["Bar Chart", "Pie Chart", "Scatter Plot", "Geographic Information System (GIS) Map"], 0, "A Bar Chart is ideal for comparing quantitative values across distinct categories or independent designs."],
+["easy", "Which option lists the correct International System (SI) base units for Mass, Length, and Time in order?", ["Gram (g), Centimeter (cm), and Minute (min)", "Kilogram (kg), Meter (m), and Second (s)", "Newton (N), Kilometer (km), and Hour (h)", "Pound (lb), Inch (in), and Second (s)"], 1, "In SI Base Units, mass is measured in kilograms (kg), length in meters (m), and time in seconds (s)."],
+["easy", "Which of the following is 'Primary Data' in a design and technology project?", ["Academic journal articles retrieved from a university website", "A 10-year rainfall statistics table from the Meteorological Department's annual report", "Travel distances directly measured and logged by students testing their prototype car in the lab", "Plastic property tables copied from a science textbook"], 2, "Primary Data is original data collected or measured directly by the researchers or designers themselves."],
+["easy", "To show the trend of 'incubator temperature recorded every 10 minutes over 2 hours,' which graph should be used?", ["Pie Chart", "Pictogram", "Venn Diagram", "Line Graph"], 3, "A Line Graph is best for displaying continuous trends over time (time-series data)."],
+["medium", "In a prototype car test, Car A averages 5.4 m while Car B averages 7.2 m. Which conclusion is accurate?", ["Car B traveled 1.8 m farther than Car A (33.3% farther relative to Car A)", "Car A traveled 1.8 m farther than Car B", "Car B traveled 2.2 m farther than Car A", "Both cars have identical travel performance"], 0, "Difference = 7.2 − 5.4 = 1.8 m. Percentage gain relative to Car A = (1.8 / 5.4) × 100 ≈ 33.3%."],
+["medium", "A model parachute is dropped from the same height 4 times, with hang times of 4.5, 5.0, 5.5, and 5.0 s. What is the arithmetic mean?", ["4.5 s", "5.0 s", "5.5 s", "20.0 s"], 1, "Arithmetic Mean = Sum of values / Count = (4.5 + 5.0 + 5.5 + 5.0) / 4 = 20.0 / 4 = 5.0 s."],
+["medium", "Prototype A holds 2.4 kg using 120 g of material, while Prototype B holds 3.0 kg using 200 g. Which has a higher load-to-material-mass efficiency?", ["Prototype B because its peak load of 3.0 kg is higher than A's", "Both prototypes have the exact same load-to-mass efficiency", "Prototype A because it holds 20 g per 1 g of material (vs. 15 g per 1 g for B)", "They cannot be compared because the prototype masses differ"], 2, "Load-to-mass ratio: A = 2,400 g / 120 g = 20×; B = 3,000 g / 200 g = 15×. Thus A is structurally more efficient."],
+["medium", "Robot battery criteria require 'at least 4 hours runtime and mass no more than 300 g.' Which model meets the criteria?", ["Model X (3.5 hr runtime, 220 g mass)", "Model Y (5.0 hr runtime, 350 g mass)", "Model W (4.0 hr runtime, 320 g mass)", "Model Z (4.5 hr runtime, 280 g mass)"], 3, "Both conditions (runtime ≥ 4.0 hr AND mass ≤ 300 g) must be met; only Model Z (4.5 hr, 280 g) qualifies."],
+["medium", "A ping-pong launcher aimed at a 3.00 m target is fired 3 times, landing at 2.10, 2.11, and 2.09 m. How would you describe these results?", ["High Precision (tightly clustered) but low Accuracy (far from the 3.00 m target)", "Very high Accuracy but very low Precision", "Maximum Accuracy and Precision; no launcher adjustments needed", "Severe random error causing widely scattered landings"], 0, "Repeated shots cluster tightly (2.09–2.11 m), showing high Precision, yet miss the 3.00 m target, indicating low Accuracy."],
+["medium", "Why should engineering and science performance tests be repeated at least 3–5 times under identical conditions?", ["So you can cherry-pick only the single highest number to report", "To check consistency and reduce the impact of random error by averaging", "To change the independent variable on every single trial", "Solely to add more pages to the project report"], 1, "Replication lets you assess data variability and use the mean to minimize Random Error."],
+["medium", "Bulb A costs 60 THB, lasts 2 years, and uses 120 THB/year in electricity. Bulb B costs 150 THB, lasts 5 years, and uses 70 THB/year. Which has a lower average annual total cost?", ["Bulb A, because its purchase price is 90 THB cheaper than Bulb B", "Both bulbs have the exact same annual cost of 120 THB/year", "Bulb B at 100 THB/year, which is lower than Bulb A's 150 THB/year", "Bulb A at 90 THB/year, which is lower than Bulb B's 110 THB/year"], 2, "Annualized life-cycle cost: Bulb A = (60/2) + 120 = 150 THB/yr; Bulb B = (150/5) + 70 = 30 + 70 = 100 THB/yr. Bulb B is cheaper."],
+["medium", "To investigate the relationship between 'pendulum string length' and 'oscillation period' for two continuous variables, which graph is best?", ["Pie Chart showing percentage shares", "Pictogram showing number of pendulums", "An alphabetical table of experimenters' names", "Scatter Plot or X-Y Relationship Graph"], 3, "A Scatter Plot / X-Y Graph visualizes how a continuous dependent variable (Y: period) varies with an independent variable (X: length)."],
+["hard", "In a Weighted Decision Matrix (60% strength, 40% aesthetics), Design A scores 9/10 strength and 5/10 aesthetics; Design B scores 6/10 strength and 9/10 aesthetics. Which should be chosen?", ["Design A, because its weighted score of 7.4 beats Design B's 7.2", "Design B, because its unweighted raw sum of 15 beats Design A's 14", "Either one, because both have an equal weighted score of 7.5", "Design B, because its aesthetics score reaches 9/10"], 0, "Weighted totals: A = (9 × 0.6) + (5 × 0.4) = 5.4 + 2.0 = 7.4; B = (6 × 0.6) + (9 × 0.4) = 3.6 + 3.6 = 7.2. Design A wins."],
+["hard", "Five robot travel times are recorded: 12.1, 12.3, 12.0, 28.5, and 12.2 s. Trial 4 is an extreme outlier. What is proper scientific practice?", ["Delete Trial 4 without logging any note or checking what happened", "Check lab notes for the cause (e.g., obstacle snag), retest, or report the median alongside analysis", "Discard Trials 1, 2, 3, and 5 and use 28.5 s as the sole conclusion", "Arbitrarily edit 28.5 to 12.1 in the logbook so the data looks neat"], 1, "Never falsify or silently delete data. Investigate the outlier's cause, retest if needed, and consider reporting the robust Median (12.2 s)."],
+["hard", "Model Car A travels 18 m straight in 6 s, while Model Car B travels 24 m in 8 s. Which comparison of average speed is correct?", ["Car B has a higher average speed because it traveled 6 m farther", "Car A has a higher average speed because it took 2 s less", "Both cars have the exact same average speed of 3.0 m/s", "Car B's average speed is 4.0 m/s while Car A's is 3.0 m/s"], 2, "Average speed v_avg = total distance / total time: Car A = 18/6 = 3.0 m/s; Car B = 24/8 = 3.0 m/s. Both are equal."],
+["hard", "Before weighing a part, an empty digital scale reads +5.0 g. If you weigh the part immediately without pressing Tare (zero), what type of error occurs?", ["Random Error that can be eliminated by averaging multiple weighings", "No error, because digital scales automatically subtract initial values afterward", "Readings will always be half the true mass regardless of object weight", "Systematic Error (Zero Offset Error), making every reading 5.0 g higher than true mass"], 3, "A non-zero starting offset is a Systematic Error that shifts every measurement by +5.0 g consistently; averaging cannot fix it—you must tare or subtract the offset."]
+]
+};
+const QUESTIONS = Object.entries(RAW).flatMap(([category, rows]) => rows.map((r, idx) => ({
+ id:`${category.toUpperCase()}-${String(idx+1).padStart(3,'0')}`,
+ category, difficulty:r[0], question:r[1], choices:r[2], correctIndex:r[3], explanation:r[4]
+})));
+global.STEM_CATEGORIES = CATEGORIES;
+global.STEM_BUILTIN_QUESTIONS = QUESTIONS;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* STEM Tug of War — Browser UI for apisit-man.github.io.
+   Designed for Dr. Apisit Tongchai's Personal Learning & Research Website.
+   Supports Tailwind CSS, Dark/Light Themes, Lucide Icons, and Web Audio.
+*/
+(function () {
+'use strict';
+const Core = window.TugCore;
+const CATEGORIES = window.STEM_CATEGORIES;
+const BUILTINS = window.STEM_BUILTIN_QUESTIONS;
+const byId = id => document.getElementById(id);
+const TEAM_NAMES = {blue:'Blue Team', red:'Red Team'};
+const DIFFICULTY = {easy:'Easy', medium:'Medium', hard:'Hard'};
+const STORAGE = 'stem-tug-of-war-questions-en-v2';
+const AUDIO_STORAGE = 'stem-tug-of-war-audio-v1';
+const ANSWER_LOCK_MS = 560;
+
+let questions = loadQuestions();
+let muted = safeStorageGet(AUDIO_STORAGE) === 'off';
+let activeScreen = 'home';
+let audioContext = null;
+let dialogEditingId = null;
+let countdown = null;
+let resultDelay = null;
+let game = null;
+
+function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+function safeStorageSet(k,v) { try { localStorage.setItem(k,v); return true; } catch (_) { return false; } }
+
+function loadQuestions() {
+  try {
+    const raw = JSON.parse(safeStorageGet(STORAGE) || 'null');
+    if (Array.isArray(raw) && raw.length && raw.every(q => !Core.validateQuestion(q))) return raw;
+  } catch (_) {}
+  return BUILTINS.map(q => ({...q, choices: q.choices.slice()}));
+}
+
+function saveQuestions() {
+  if (!safeStorageSet(STORAGE, JSON.stringify(questions))) {
+    toast('Unable to save data in browser. Please export JSON as a backup.', true);
+  }
+}
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function $all(sel, scope = document) {
+  return Array.from(scope.querySelectorAll(sel));
+}
+
+function categoryInfo(id) {
+  return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+}
+
+function toast(msg, error = false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (error ? ' error' : '');
+  el.textContent = msg;
+  byId('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+function refreshIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function updateThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const lightIcon = byId('theme-toggle-light-icon');
+  const darkIcon = byId('theme-toggle-dark-icon');
+  if (lightIcon && darkIcon) {
+    lightIcon.classList.toggle('hidden', !isDark);
+    darkIcon.classList.toggle('hidden', isDark);
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  safeStorageSet('theme', isDark ? 'dark' : 'light');
+  updateThemeIcons();
+  toast(isDark ? 'Dark Mode enabled' : 'Light Mode enabled');
+}
+
+function showScreen(name) {
+  for (const s of $all('.screen')) {
+    const active = s.id === 'screen-' + name;
+    s.classList.toggle('is-active', active);
+    s.classList.toggle('hidden', !active);
+    s.hidden = !active;
+  }
+  activeScreen = name;
+  window.scrollTo(0, 0);
+  if (name === 'studio') renderStudio();
+  if (name === 'setup') updateSetupQuestionCount();
+  refreshIcons();
+}
+
+function initControls() {
+  byId('hero-illustration').innerHTML = drawScene('home');
+  byId('arena-illustration').innerHTML = drawScene('arena');
+  
+  byId('home-play').addEventListener('click', () => showScreen('setup'));
+  byId('home-studio').addEventListener('click', () => showScreen('studio'));
+  byId('go-home').addEventListener('click', () => {
+    if (activeScreen === 'battle' && game?.phase === 'playing' && !confirm('Exit the current match? Progress in this round will not be saved.')) return;
+    stopCountdown();
+    showScreen('home');
+  });
+  byId('setup-back').addEventListener('click', () => showScreen('home'));
+  byId('studio-back').addEventListener('click', () => showScreen('home'));
+  
+  byId('header-sound').addEventListener('click', toggleSound);
+  byId('header-fullscreen').addEventListener('click', toggleFullscreen);
+  
+  const themeToggle = byId('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+  }
+
+  byId('setup-categories').innerHTML = CATEGORIES.map(c => `
+    <label class="category-option p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center gap-3 cursor-pointer select-none transition-all hover:border-brand-500">
+      <input type="checkbox" value="${c.id}" checked class="accent-brand-600 w-4 h-4 rounded">
+      <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+        <span>${c.icon}</span> <span>${esc(c.name)}</span>
+      </span>
+    </label>
+  `).join('');
+
+  $all('#setup-categories input').forEach(el => el.addEventListener('change', updateSetupQuestionCount));
+  byId('setup-difficulty').addEventListener('change', updateSetupQuestionCount);
+  byId('setup-start').addEventListener('click', startMatch);
+  
+  byId('battle-pause').addEventListener('click', () => {
+    if (game?.phase === 'paused') resumeGame(); else pauseGame();
+  });
+  byId('battle-resume').addEventListener('click', resumeGame);
+  byId('battle-exit').addEventListener('click', () => {
+    if (!confirm('Exit the game and return to Home? Current match results will be lost.')) return;
+    stopCountdown();
+    game = null;
+    showScreen('home');
+  });
+
+  byId('result-next').addEventListener('click', () => {
+    if (!game) return;
+    if (Core.isMatchOver(game.wins)) {
+      startMatchWithConfig(game.config);
+    } else {
+      startRound();
+    }
+  });
+  byId('result-home').addEventListener('click', () => {
+    game = null;
+    showScreen('home');
+  });
+
+  for (const team of ['blue', 'red']) {
+    byId(team + '-answers').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-choice]');
+      if (btn) submitAnswer(team, Number(btn.dataset.choice));
+    });
+  }
+
+  initStudioControls();
+  updateSoundIcon();
+  updateThemeIcons();
+  updateSetupQuestionCount();
+  refreshIcons();
+}
+
+function toggleSound() {
+  muted = !muted;
+  safeStorageSet(AUDIO_STORAGE, muted ? 'off' : 'on');
+  updateSoundIcon();
+  toast(muted ? 'Game sound muted' : 'Game sound unmuted');
+}
+
+function updateSoundIcon() {
+  const btn = byId('header-sound');
+  if (!btn) return;
+  btn.innerHTML = muted 
+    ? '<i data-lucide="volume-x" class="w-4 h-4 sm:w-5 sm:h-5"></i>' 
+    : '<i data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>';
+  btn.title = muted ? 'Unmute Sound' : 'Mute Sound';
+  refreshIcons();
+}
+
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch (_) {
+    toast('Fullscreen mode is not supported by this browser', true);
+  }
+}
+
+function beep(type) {
+  if (muted) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioContext) audioContext = new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    
+    const now = audioContext.currentTime;
+    const notes = type === 'correct' ? [540, 760] :
+                  type === 'wrong' ? [270, 215] :
+                  type === 'win' ? [420, 560, 700, 940] :
+                  type === 'tick' ? [600] : [420, 520];
+                  
+    notes.forEach((freq, i) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = now + i * (type === 'win' ? 0.11 : 0.07);
+      osc.type = type === 'wrong' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.06, start + 0.016);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.13);
+      osc.connect(gain).connect(audioContext.destination);
+      osc.start(start);
+      osc.stop(start + 0.14);
+    });
+  } catch (_) {}
+}
+
+function chosenCategories() {
+  return $all('#setup-categories input:checked').map(el => el.value);
+}
+
+function updateSetupQuestionCount() {
+  const cats = chosenCategories();
+  const diff = byId('setup-difficulty').value;
+  const count = questions.filter(q => cats.includes(q.category) && (diff === 'mixed' || q.difficulty === diff)).length;
+  byId('setup-question-count').textContent = `📚 ${count} questions selected · ${cats.length} categories`;
+  byId('setup-start').disabled = count < 2;
+}
+
+function startMatch() {
+  const cats = chosenCategories();
+  if (!cats.length) {
+    toast('Please select at least one category', true);
+    return;
+  }
+  const difficulty = byId('setup-difficulty').value;
+  const available = questions.filter(q => cats.includes(q.category) && (difficulty === 'mixed' || q.difficulty === difficulty));
+  if (available.length < 2) {
+    toast('At least 2 questions are required in the selected categories', true);
+    return;
+  }
+  const config = {
+    categories: cats,
+    difficulty,
+    names: {
+      blue: byId('team-blue-name').value.trim() || TEAM_NAMES.blue,
+      red: byId('team-red-name').value.trim() || TEAM_NAMES.red
+    }
+  };
+  startMatchWithConfig(config);
+}
+
+function startMatchWithConfig(config) {
+  stopCountdown();
+  game = {
+    config,
+    wins: { blue: 0, red: 0 },
+    round: 0,
+    position: 0,
+    phase: 'idle',
+    side: {},
+    roundResult: null
+  };
+  startRound();
+}
+
+function createSide(qs) {
+  return { queue: qs, index: 0, question: null, locked: false, correct: 0, incorrect: 0, history: [] };
+}
+
+function nextQuestion(team) {
+  if (!game || game.phase !== 'playing') return;
+  const side = game.side[team];
+  if (side.index >= side.queue.length) {
+    const additional = Core.createRoundQueues(questions, game.config.categories, game.config.difficulty, Math.random);
+    side.queue.push(...additional[team]);
+  }
+  side.question = side.queue[side.index++];
+  side.locked = false;
+  renderQuestion(team);
+}
+
+function startRound() {
+  stopCountdown();
+  if (!game) return;
+  let decks;
+  try {
+    decks = Core.createRoundQueues(questions, game.config.categories, game.config.difficulty, Math.random);
+  } catch (e) {
+    toast(e.message, true);
+    showScreen('setup');
+    return;
+  }
+  game.round++;
+  game.position = 0;
+  game.phase = 'playing';
+  game.timeLeftMs = 60000;
+  game.deadline = performance.now() + 60000;
+  game.side = {
+    blue: createSide(decks.blue),
+    red: createSide(decks.red)
+  };
+  
+  byId('hud-blue-name').textContent = game.config.names.blue;
+  byId('hud-red-name').textContent = game.config.names.red;
+  byId('blue-team-label').textContent = game.config.names.blue;
+  byId('red-team-label').textContent = game.config.names.red;
+  byId('battle-round').textContent = `ROUND ${game.round}`;
+  
+  updateWinSymbols();
+  updatePosition(0);
+  updateTimer();
+  
+  const shade = byId('battle-shade');
+  shade.hidden = true;
+  shade.classList.add('hidden');
+  byId('battle-pause').innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Pause</span>';
+  
+  showScreen('battle');
+  nextQuestion('blue');
+  nextQuestion('red');
+  countdown = setInterval(tick, 80);
+  beep('start');
+  refreshIcons();
+}
+
+function tick() {
+  if (!game || game.phase !== 'playing') return;
+  game.timeLeftMs = Math.max(0, game.deadline - performance.now());
+  updateTimer();
+  if (game.timeLeftMs <= 0) finishRound('time');
+}
+
+function updateTimer() {
+  const whole = Math.ceil(Math.max(0, game?.timeLeftMs ?? 60000) / 1000);
+  byId('battle-timer').textContent = `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
+  const warning = whole <= 10 && game?.phase === 'playing';
+  byId('battle-timer').closest('.timer-box').classList.toggle('danger', warning);
+}
+
+function stopCountdown() {
+  if (countdown) { clearInterval(countdown); countdown = null; }
+  if (resultDelay) { clearTimeout(resultDelay); resultDelay = null; }
+}
+
+function updateWinSymbols() {
+  for (const team of ['blue', 'red']) {
+    byId(`hud-${team}-wins`).textContent = Array.from({length: 2}, (_, i) => i < game.wins[team] ? '★' : '☆').join(' ');
+  }
+}
+
+function updatePosition(position) {
+  if (!game) return;
+  game.position = position;
+  byId('meter-marker').style.left = `${(position + Core.LIMIT) / (2 * Core.LIMIT) * 100}%`;
+  const moving = byId('arena-moving');
+  if (moving) moving.style.transform = `translateX(${position / Core.LIMIT * 78}px)`;
+  
+  const arena = byId('arena');
+  arena.classList.toggle('rope-blue', position < 0);
+  arena.classList.toggle('rope-red', position > 0);
+  
+  const msg = position === 0 
+    ? 'Tied! The rope is dead center' 
+    : `${game.config.names[position < 0 ? 'blue' : 'red']} leads by ${(Math.abs(position) / 2).toFixed(1).replace('.0', '')} stage(s)`;
+  byId('rope-message').textContent = msg;
+}
+
+function renderQuestion(team) {
+  const side = game.side[team], q = side.question;
+  const cat = categoryInfo(q.category);
+  byId(team + '-category').textContent = `${cat.icon} ${cat.name}`;
+  byId(team + '-difficulty').textContent = DIFFICULTY[q.difficulty];
+  byId(team + '-question').textContent = q.question;
+  
+  const order = Core.seededShuffle([0, 1, 2, 3], Math.random);
+  byId(team + '-answers').innerHTML = order.map((i, k) => `
+    <button type="button" class="answer-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-center active:scale-95 transition-all cursor-pointer shadow-sm min-h-[75px]" data-choice="${i}" aria-label="Choice ${'ABCD'[k]}: ${esc(q.choices[i])}">
+      <span class="font-mono text-xs opacity-60 font-bold">${'ABCD'[k]}.</span>
+      <span>${esc(q.choices[i])}</span>
+    </button>
+  `).join('');
+  
+  byId(team + '-feedback').className = 'quiz-feedback py-2 px-3 rounded-xl text-center text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/70 dark:bg-slate-800/70';
+  byId(team + '-feedback').textContent = 'Tap an answer to pull the rope!';
+  byId('quiz-' + team).classList.remove('is-locked');
+  updateTeamStats(team);
+}
+
+function updateTeamStats(team) {
+  const s = game.side[team];
+  byId(team + '-stats').textContent = `✓ ${s.correct} · × ${s.incorrect}`;
+}
+
+function submitAnswer(team, index) {
+  if (!game || game.phase !== 'playing') return;
+  if (performance.now() >= game.deadline) {
+    game.timeLeftMs = 0;
+    finishRound('time');
+    return;
+  }
+  const s = game.side[team];
+  if (!s || s.locked || !s.question) return;
+  s.locked = true;
+  
+  const q = s.question, correct = index === q.correctIndex;
+  if (correct) s.correct++; else s.incorrect++;
+  
+  s.history.push({
+    id: q.id,
+    question: q.question,
+    chosenIndex: index,
+    correctIndex: q.correctIndex,
+    choices: q.choices.slice(),
+    explanation: q.explanation,
+    category: q.category,
+    correct
+  });
+  
+  const old = game.position;
+  const newPos = Core.moveForAnswer(old, team, correct);
+  updatePosition(newPos);
+  updateTeamStats(team);
+  
+  byId('quiz-' + team).classList.add('is-locked');
+  const chosen = byId(team + '-answers').querySelector(`[data-choice="${index}"]`);
+  if (chosen) chosen.classList.add(correct ? 'right' : 'wrong');
+  
+  const info = byId(team + '-feedback');
+  info.className = 'quiz-feedback py-2 px-3 rounded-xl text-center text-xs font-bold ' + (correct ? 'good' : 'bad');
+  info.textContent = correct ? '✓ Correct! Pull +1 stage' : '× Incorrect! Lose 0.5 stage';
+  beep(correct ? 'correct' : 'wrong');
+  
+  if (Core.hasReachedGoal(newPos)) {
+    finishRound('goal');
+    return;
+  }
+  setTimeout(() => {
+    if (game && game.phase === 'playing' && game.side[team] === s) nextQuestion(team);
+  }, ANSWER_LOCK_MS);
+}
+
+function finishRound(reason) {
+  if (!game || game.phase !== 'playing') return;
+  stopCountdown();
+  game.phase = 'result';
+  game.timeLeftMs = Math.max(0, game.timeLeftMs);
+  const winner = Core.classifyRound(game.position);
+  if (winner !== 'tie') game.wins[winner]++;
+  
+  game.roundResult = {
+    winner,
+    reason,
+    position: game.position,
+    round: game.round,
+    sides: {
+      blue: { ...game.side.blue, history: game.side.blue.history.slice() },
+      red: { ...game.side.red, history: game.side.red.history.slice() }
+    }
+  };
+  
+  renderResults();
+  showScreen('result');
+  beep(winner !== 'tie' ? 'win' : 'start');
+}
+
+function pauseGame() {
+  if (!game || game.phase !== 'playing') return;
+  game.timeLeftMs = Math.max(0, game.deadline - performance.now());
+  game.phase = 'paused';
+  stopCountdown();
+  const shade = byId('battle-shade');
+  shade.hidden = false;
+  shade.classList.remove('hidden');
+  byId('battle-pause').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Resume</span>';
+  updateTimer();
+  refreshIcons();
+}
+
+function resumeGame() {
+  const shadeEl = byId('battle-shade');
+  shadeEl.hidden = true;
+  shadeEl.classList.add('hidden');
+  if (!game || game.phase !== 'paused') return;
+  game.phase = 'playing';
+  game.deadline = performance.now() + game.timeLeftMs;
+  const shade = byId('battle-shade');
+  shade.hidden = true;
+  shade.classList.add('hidden');
+  byId('battle-pause').innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Pause</span>';
+  countdown = setInterval(tick, 80);
+  refreshIcons();
+}
+
+function renderResults() {
+  const result = game.roundResult, over = Core.isMatchOver(game.wins), winner = result.winner;
+  byId('result-round-label').textContent = `ROUND ${result.round} / ${over ? 'MATCH COMPLETE' : 'MATCH CONTINUES'}`;
+  byId('result-emoji').textContent = winner === 'tie' ? '🤝' : '🏆';
+  byId('result-caption').textContent = over ? 'MATCH WINNER' : winner === 'tie' ? 'ROUND DRAW' : 'ROUND WINNER';
+  byId('result-title').textContent = winner === 'tie' 
+    ? 'It\'s a Tie! No winner this round' 
+    : `${game.config.names[winner]}${over ? ' Wins the Match!' : ' Wins the Round!'}`;
+  byId('result-subtitle').textContent = over 
+    ? '2 rounds won! Great job — let\'s review the key questions together.' 
+    : 'Review the round scores and missed questions to prepare for the next round.';
+    
+  for (const team of ['blue', 'red']) {
+    const s = result.sides[team];
+    byId('result-' + team + '-name').textContent = game.config.names[team];
+    byId('result-' + team + '-correct').textContent = s.correct;
+    const n = s.correct + s.incorrect;
+    byId('result-' + team + '-details').textContent = `Wrong ${s.incorrect} · Accuracy ${n ? Math.round(s.correct / n * 100) : 0}% · Wins ${game.wins[team]}/2`;
+  }
+  
+  byId('result-center-tug').textContent = (result.position / 2 > 0 ? '+' : '') + (result.position / 2).toFixed(1);
+  byId('result-next').innerHTML = over 
+    ? '<span>↻ Play New Match</span>' 
+    : '<span>Start Next Round</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+    
+  const wrongs = ['blue', 'red'].flatMap(team => result.sides[team].history.filter(x => !x.correct).map(x => ({ ...x, team }))).slice(0, 40);
+  byId('review-count').textContent = `${wrongs.length} item${wrongs.length === 1 ? '' : 's'}`;
+  
+  byId('review-list').innerHTML = wrongs.length ? wrongs.map(x => `
+    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 space-y-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-bold ${x.team === 'blue' ? 'text-sky-600 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'}">
+          ${esc(game.config.names[x.team])}
+        </span>
+        <span class="text-slate-400 font-medium">${esc(categoryInfo(x.category).name)}</span>
+      </div>
+      <p class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 m-0">${esc(x.question)}</p>
+      <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">✓ Answer: ${esc(x.choices[x.correctIndex])}</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1 border-t border-slate-100 dark:border-slate-800 m-0">${esc(x.explanation)}</p>
+    </div>
+  `).join('') : '<div class="col-span-2 text-center text-sm text-slate-500 dark:text-slate-400 py-6">✨ Outstanding! Neither team missed any questions this round.</div>';
+  
+  refreshIcons();
+}
+
+// ------- Teacher Studio -------
+function initStudioControls() {
+  for (const c of CATEGORIES) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = `${c.icon} ${c.name}`;
+    byId('studio-category-filter').append(opt);
+    const opt2 = opt.cloneNode(true);
+    byId('q-category').append(opt2);
+  }
+  
+  byId('studio-search').addEventListener('input', renderStudio);
+  byId('studio-category-filter').addEventListener('change', renderStudio);
+  byId('studio-difficulty-filter').addEventListener('change', renderStudio);
+  byId('studio-add').addEventListener('click', () => openQuestionDialog());
+  byId('studio-export').addEventListener('click', exportQuestions);
+  byId('studio-import').addEventListener('click', () => byId('studio-import-file').click());
+  byId('studio-import-file').addEventListener('change', importQuestions);
+  
+  byId('studio-reset').addEventListener('click', () => {
+    if (!confirm('Reset to all 100 default questions? Any edited or added questions will be removed from this browser.')) return;
+    questions = BUILTINS.map(q => ({ ...q, choices: q.choices.slice() }));
+    saveQuestions();
+    renderStudio();
+    toast('Default question bank restored');
+  });
+  
+  byId('studio-list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-action]');
+    if (!b) return;
+    const id = b.dataset.id;
+    const action = b.dataset.action;
+    if (action === 'edit') openQuestionDialog(id);
+    if (action === 'delete') {
+      if (!confirm('Delete this question from the browser bank?')) return;
+      questions = questions.filter(q => q.id !== id);
+      saveQuestions();
+      renderStudio();
+      toast('Question deleted');
+    }
+  });
+
+  byId('dialog-close').addEventListener('click', () => byId('question-dialog').close());
+  byId('dialog-cancel').addEventListener('click', () => byId('question-dialog').close());
+  byId('question-form').addEventListener('submit', saveQuestionForm);
+}
+
+function renderStudio() {
+  byId('studio-total').textContent = questions.length;
+  const search = byId('studio-search').value.toLocaleLowerCase('en').trim();
+  const cat = byId('studio-category-filter').value;
+  const diff = byId('studio-difficulty-filter').value;
+  
+  const found = questions.filter(q => 
+    (cat === 'all' || q.category === cat) && 
+    (diff === 'all' || q.difficulty === diff) && 
+    (!search || `${q.id} ${q.question} ${q.choices.join(' ')}`.toLocaleLowerCase('en').includes(search))
+  );
+  
+  byId('studio-list').innerHTML = found.length ? found.map(q => `
+    <article class="question-tile p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 shadow-sm flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="font-mono font-bold text-brand-600 dark:text-brand-400">${esc(q.id)}</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-[10px]">
+            ${categoryInfo(q.category).icon} ${esc(categoryInfo(q.category).name)} · ${DIFFICULTY[q.difficulty]}
+          </span>
+        </div>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white m-0 min-h-[40px] leading-snug">${esc(q.question)}</h4>
+        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-2 mb-0">✓ ${esc(q.choices[q.correctIndex])}</p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" data-action="edit" data-id="${esc(q.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border-0 cursor-pointer">
+          ✎ Edit
+        </button>
+        <button type="button" data-action="delete" data-id="${esc(q.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors border border-rose-200 dark:border-rose-900/50 cursor-pointer bg-transparent">
+          × Delete
+        </button>
+      </div>
+    </article>
+  `).join('') : '<div class="col-span-2 text-center py-12 text-sm text-slate-400 border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl">No questions match your search criteria</div>';
+  
+  refreshIcons();
+}
+
+function openQuestionDialog(id) {
+  dialogEditingId = id || null;
+  const q = id ? questions.find(x => x.id === id) : null;
+  if (id && !q) {
+    toast('Question not found', true);
+    return;
+  }
+  byId('dialog-title').textContent = q ? 'Edit Question' : 'Add New Question';
+  byId('q-text').value = q?.question || '';
+  byId('q-category').value = q?.category || 'systems';
+  byId('q-difficulty').value = q?.difficulty || 'easy';
+  for (let i = 0; i < 4; i++) byId('q-choice-' + i).value = q?.choices[i] || '';
+  byId('q-correct').value = String(q?.correctIndex ?? 0);
+  byId('q-explanation').value = q?.explanation || '';
+  byId('question-dialog').showModal();
+  refreshIcons();
+}
+
+function saveQuestionForm(e) {
+  e.preventDefault();
+  const existing = questions.find(q => q.id === dialogEditingId);
+  const q = {
+    id: existing?.id || `CUSTOM-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    category: byId('q-category').value,
+    difficulty: byId('q-difficulty').value,
+    question: byId('q-text').value.trim(),
+    choices: [0, 1, 2, 3].map(i => byId('q-choice-' + i).value.trim()),
+    correctIndex: Number(byId('q-correct').value),
+    explanation: byId('q-explanation').value.trim()
+  };
+  const err = Core.validateQuestion(q);
+  if (err) {
+    toast(err, true);
+    return;
+  }
+  if (existing) {
+    questions = questions.map(item => item.id === existing.id ? q : item);
+  } else {
+    questions.push(q);
+  }
+  saveQuestions();
+  byId('question-dialog').close();
+  renderStudio();
+  toast(existing ? 'Changes saved' : 'New question added');
+}
+
+function exportQuestions() {
+  const blob = new Blob([JSON.stringify({ format: 'STEM-TUG-QUESTION-BANK', version: 1, questions }, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'stem-tug-questions-en.json';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`Exported ${questions.length} questions`);
+}
+
+async function importQuestions(e) {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 3 * 1024 * 1024) throw new Error('JSON file exceeds 3 MB limit');
+    const data = JSON.parse(await file.text());
+    const batch = Array.isArray(data) ? data : data?.questions;
+    if (!Array.isArray(batch) || !batch.length) throw new Error('No questions found in file');
+    const seen = new Set();
+    const cleaned = batch.map((q, i) => {
+      const out = {
+        id: String(q.id || `IMPORT-${Date.now()}-${i}`),
+        question: q.question,
+        category: q.category,
+        difficulty: q.difficulty,
+        choices: q.choices,
+        correctIndex: Number(q.correctIndex ?? q.correctAnswer),
+        explanation: q.explanation
+      };
+      const err = Core.validateQuestion(out);
+      if (err) throw new Error(`Question #${i + 1}: ${err}`);
+      if (seen.has(out.id)) throw new Error(`Duplicate question ID in file: ${out.id}`);
+      seen.add(out.id);
+      return out;
+    });
+    const incoming = new Set(cleaned.map(q => q.id));
+    questions = [...questions.filter(q => !incoming.has(q.id)), ...cleaned];
+    saveQuestions();
+    renderStudio();
+    toast(`Imported ${cleaned.length} questions (duplicate IDs updated)`);
+  } catch (err) {
+    toast(`Import failed: ${err.message}`, true);
+  }
+}
+
+// ------- SVG Tug Characters Visuals -------
+function person(x, y, color, direction, scale = 1, variant = 0) {
+  const skin = variant % 2 ? '#DB9B66' : '#F2BD88';
+  const hair = variant % 3 === 0 ? '#172B40' : '#49302D';
+  const armX = direction * 29;
+  return `
+    <g class="tug-person" transform="translate(${x} ${y}) scale(${scale})">
+      <ellipse cx="0" cy="72" rx="31" ry="7" fill="#071d30" opacity=".24"/>
+      <path d="M-7 40 L-21 66 M8 40 L21 65" fill="none" stroke="#203d60" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-21 66 L-30 67 M21 65 L29 68" fill="none" stroke="#faf4e9" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-17 3 Q0 -5 18 5 L17 42 Q0 48 -15 40 Z" fill="${color}" stroke="#163c59" stroke-width="2.3"/>
+      <path d="M-10 8 L11 33" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".23"/>
+      <path d="M${direction === 1 ? 12 : -12} 13 Q${armX} 11 ${armX} 28" stroke="${skin}" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="${armX}" cy="28" r="6.1" fill="${skin}"/>
+      <path d="M${direction === 1 ? -14 : 14} 14 L${direction === 1 ? -22 : 22} 33" stroke="${skin}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="0" cy="-18" r="22" fill="${skin}" stroke="#854e38" stroke-width="1.3"/>
+      <path d="M-22 -23 Q-20 -47 3 -42 Q26 -40 23 -19 L17 -29 Q7 -23 0 -33 Q-9 -20 -22 -23Z" fill="${hair}"/>
+      <path d="M-17 -23 Q0 -30 17 -23" stroke="${color}" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="${direction * 7}" cy="-17" r="2.4" fill="#26303b"/>
+      <path d="M${direction * 5} -7 q${direction * 7} 6 ${direction * 14} 0" stroke="#91543d" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+    </g>
+  `;
+}
+
+function drawScene(id) {
+  const isHome = id === 'home';
+  const pscale = isHome ? 1.0 : 1.03;
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" role="img" aria-label="Two student teams competing in tug of war">
+      <defs>
+        <linearGradient id="sky-${id}" x1="0" x2="1">
+          <stop stop-color="#369ace"/>
+          <stop offset="1" stop-color="#3b657c"/>
+        </linearGradient>
+        <linearGradient id="floor-${id}" x1="0" x2="1">
+          <stop stop-color="#6db3ca"/>
+          <stop offset="1" stop-color="#e6ae84"/>
+        </linearGradient>
+      </defs>
+      <circle cx="320" cy="158" r="139" fill="#7c3aed" opacity=".08"/>
+      <circle cx="320" cy="158" r="98" fill="none" stroke="#7c3aed" stroke-width="2" opacity=".18" stroke-dasharray="5 8"/>
+      <path d="M28 284Q319 258 612 284" fill="none" stroke="#a1ccce" opacity=".3" stroke-width="2"/>
+      <ellipse cx="322" cy="300" rx="281" ry="36" fill="url(#floor-${id})" opacity=".20"/>
+      <path d="M320 48V315" stroke="#7c3aed" stroke-width="2" opacity=".3" stroke-dasharray="7 8"/>
+      <path d="M314 53 L326 53 L320 68 Z" fill="#efc06d"/>
+      <g id="${id}-moving" style="transition:transform .34s cubic-bezier(.18,.77,.2,1.15)">
+        <path d="M104 207 Q210 202 320 209 T541 206" fill="none" stroke="#4b3833" stroke-width="12" stroke-linecap="round" opacity=".24"/>
+        <path d="M104 200 Q210 195 320 202 T541 199" fill="none" stroke="#e0b17c" stroke-width="7" stroke-linecap="round"/>
+        <path d="M105 198Q210 193 320 200 T541 197" fill="none" stroke="#f9d5a1" stroke-width="2" stroke-dasharray="5 8" opacity=".8"/>
+        ${person(167, 199, '#0284c7', 1, pscale, 0)}
+        ${person(231, 201, '#38bdf8', 1, pscale * 0.91, 1)}
+        ${person(410, 201, '#fb7185', -1, pscale * 0.93, 2)}
+        ${person(475, 198, '#e11d48', -1, pscale, 3)}
+        <path d="M319 199L320 243L344 232L321 221Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="320" cy="200" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5"/>
+      </g>
+      <g font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="18" text-anchor="middle" opacity=".85">
+        <text x="112" y="335" fill="#0284c7">BLUE TEAM</text>
+        <text x="526" y="335" fill="#e11d48">RED TEAM</text>
+      </g>
+    </svg>
+  `;
+}
+
+initControls();
+showScreen('home');
+})();
+
+</script>
+
+  <!-- Lucide Icon Rendering -->
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

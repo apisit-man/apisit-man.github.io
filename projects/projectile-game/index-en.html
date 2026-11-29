@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-YOUR_MEASUREMENT_ID');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projectile Simulator - STEM Labs</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Style stylesheet -->
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- MathJax for rendering LaTeX equations -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Device Reminder Bar -->
+        <div id="mobileNoticeBar" class="mobile-notice-bar" style="display: none;">
+            ⚠️ <span>This game is designed for desktop computers only (recommended on PC / Mac / Laptop)</span>
+        </div>
+
+        <!-- Header Section -->
+        <header>
+            <div class="logo">
+                <span class="icon">☄️</span>
+                <h1>PROJECTILE <span>LABS</span></h1>
+            </div>
+            <div class="header-controls">
+                <a href="../../index-en.html" class="btn btn-secondary" title="Back to Home">
+                    🏠 Home
+                </a>
+                <button type="button" class="btn btn-secondary" id="soundToggleBtn" title="Toggle Sound">
+                    🔊 Sound
+                </button>
+                <button type="button" class="btn btn-secondary" id="fullscreenBtn" title="Full Screen">
+                    🖥️ Full Screen
+                </button>
+                <div class="gravity-select-container">
+                    <label for="gravityPreset">🪐 Gravity:</label>
+                    <select id="gravityPreset" class="custom-select">
+                        <option value="earth" selected>Earth (9.8 m/s²)</option>
+                        <option value="moon">Moon (1.6 m/s²)</option>
+                        <option value="mars">Mars (3.7 m/s²)</option>
+                        <option value="jupiter">Jupiter (24.8 m/s²)</option>
+                    </select>
+                </div>
+                <div class="header-status">
+                    <div class="score-indicator">Score: <span id="scoreBadge">0</span></div>
+                    <div class="level-indicator" id="levelBadge">Level 1</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace (Grid layout containing Sidebar + Canvas) -->
+        <main class="game-layout">
+            <!-- Left Panel: Main Simulator Canvas & Controls -->
+            <div class="main-board">
+                <div class="canvas-container">
+                    <!-- Stats HUD Overlay -->
+                    <div class="stats-hud">
+                        <div class="hud-item">
+                            <span class="hud-label">Initial Vel. (v₀)</span>
+                            <span class="hud-value" id="hudVelocity">65 m/s</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Launch Angle (θ)</span>
+                            <span class="hud-value" id="hudAngle">45°</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Wind Effect</span>
+                            <span class="hud-value" id="hudWind">💨 0.0 m/s</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Range (R)</span>
+                            <span class="hud-value" id="hudDistance">0.0 m</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Max Height (H)</span>
+                            <span class="hud-value" id="hudMaxHeight">0.0 m</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Ammo Left</span>
+                            <div class="ammo-dots" id="hudAmmo">
+                                <span class="ammo-dot active"></span>
+                                <span class="ammo-dot active"></span>
+                                <span class="ammo-dot active"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div style="position: relative; width: 100%; max-width: 100%;">
+                        <canvas id="gameCanvas" width="960" height="540" style="max-width: 100%; height: auto; display: block;"></canvas>
+                        
+                        <!-- Shot Feedback Toast -->
+                        <div id="shotFeedbackToast" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(15, 23, 42, 0.95); border: 1px solid var(--accent-cyan); padding: 20px; border-radius: 12px; box-shadow: var(--glow-shadow); text-align: center; display: none; z-index: 10;">
+                            <h3 id="feedbackTitle" style="color: var(--accent-rose); margin-bottom: 10px;">Missed!</h3>
+                            <p id="feedbackReason" style="margin-bottom: 15px; font-size: 1.1em; color: var(--text-primary);">Trajectory was too low to clear the wall</p>
+                            
+                            <div style="display: flex; gap: 15px; justify-content: center; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px;">
+                                <div><small>Max Height</small><br><strong id="fbMaxHeight" style="color: var(--accent-cyan);">0 m</strong></div>
+                                <div><small>Distance</small><br><strong id="fbDistance" style="color: var(--accent-gold);">0 m</strong></div>
+                                <div><small>Flight Time</small><br><strong id="fbTime">0 s</strong></div>
+                                <div><small>Impact Speed</small><br><strong id="fbImpact">0 m/s</strong></div>
+                            </div>
+                            <button class="btn btn-primary" style="margin-top: 15px; padding: 5px 15px;" onclick="document.getElementById('shotFeedbackToast').style.display='none'">Got it</button>
+                        </div>
+                    </div>
+
+                    <!-- Game Intro Overlay -->
+                    <div class="overlay active" id="gameIntroOverlay">
+                        <div class="modal-card" style="max-width: 650px; text-align: left;">
+                            <h2 style="text-align: center; margin-top: 0; color: var(--text-main);">☄️ Welcome to Projectile Simulator</h2>
+                            <div class="game-instructions" style="background: rgba(30, 41, 59, 0.5); padding: 15px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); margin-top: 20px;">
+                                <p style="margin-top: 0; margin-bottom: 10px; color: var(--accent-cyan); font-size: 1.1em;">💡 <strong>How to Play:</strong></p>
+                                <ul style="margin: 0; padding-left: 20px; line-height: 1.6; color: rgba(248, 250, 252, 0.85); font-size: 0.95em;">
+                                    <li><strong>Learn Through Physics:</strong> Each level focuses on a distinct concept (curved trajectory, elevation, wind effects).</li>
+                                    <li><strong>Configure Your Shot:</strong> Aim by adjusting launch angle and initial velocity (you can also drag on the canvas) to find the optimal trajectory.</li>
+                                    <li><strong>Analyze Results:</strong> If you miss, the simulator diagnoses why so you can refine your next shot.</li>
+                                    <li><strong>Physics Calculator:</strong> Use the right-hand sidebar to compute theoretical range (R) and max height (H) before firing.</li>
+                                </ul>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-large" id="startGameBtn" style="margin-top: 25px; width: 100%;" onclick="const el = document.getElementById('gameIntroOverlay'); if(el) { el.classList.remove('active'); setTimeout(() => el.remove(), 300); }">
+                                Start Learning Physics <span>➔</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Modal Overlay for Level Cleared -->
+                    <div class="overlay" id="levelClearedOverlay">
+                        <div class="modal-card">
+                            <div class="success-icon" id="medalIcon">🏆</div>
+                            <h2 id="winMessage">Level 1 Cleared!</h2>
+                            <p class="modal-desc" id="levelClearedDesc">You hit the target with pinpoint accuracy!</p>
+                            
+                            <div style="background: rgba(6, 182, 212, 0.1); border-left: 4px solid var(--accent-cyan); padding: 10px; margin-bottom: 15px; text-align: left;">
+                                <strong style="color: var(--accent-cyan); font-size: 0.9em;">📝 Reflection Question:</strong>
+                                <p id="reflectionQuestion" style="font-size: 0.95em; margin: 5px 0 0 0;">Why does increasing the launch angle help clear the wall?</p>
+                            </div>
+
+                            <div class="shot-stats">
+                                <div class="stat-box">
+                                    <span class="stat-val" id="statShots">1</span>
+                                    <span class="stat-lbl">Shots Fired</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-val" id="statAccuracy">100%</span>
+                                    <span class="stat-lbl">Accuracy</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Medal Badge showcase -->
+                            <div class="medal-badge" id="medalBadge">
+                                <span class="medal-stars">⭐️⭐️⭐️</span>
+                                <span class="medal-title" id="medalTitle">Gold Medal (Calculated!)</span>
+                            </div>
+
+                            <button class="btn btn-primary btn-large" id="nextLevelBtn">
+                                Next Level <span>➔</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Modal Overlay for Level Failed -->
+                    <div class="overlay" id="levelFailedOverlay">
+                        <div class="modal-card failed-card">
+                            <div class="failed-icon">💥</div>
+                            <h2>Out of Ammo (3 Misses)!</h2>
+                            <p class="modal-desc">Your velocity and angle calculation missed the mark. Take a moment to recalculate and try again!</p>
+                            
+                            <button class="btn btn-primary btn-large btn-danger" id="retryLevelBtn" style="margin-top: 15px;">
+                                Recalculate &amp; Retry <span>↺</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Complete Overlay -->
+                    <div class="overlay" id="gameCompleteOverlay">
+                        <div class="modal-card">
+                            <div class="success-icon animate-bounce">👑</div>
+                            <h2>Awesome! You Completed All Physics Levels</h2>
+                            
+                            <div class="final-score-container">
+                                <span class="final-score-lbl">Total Score</span>
+                                <span class="final-score-val" id="finalScore">0</span>
+                                <span class="final-score-unit">pts</span>
+                            </div>
+
+                            <p class="modal-desc">You have mastered the core principles of projectile motion!</p>
+                            <button class="btn btn-primary btn-large" id="restartGameBtn">
+                                Practice Again <span>↺</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Deck -->
+                <div class="control-deck">
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="angleSlider">Launch Angle</label>
+                            <div class="fine-tune-container">
+                                <button type="button" class="btn-tune" id="decAngle" title="Decrease angle by 1°">−</button>
+                                <span class="control-value" id="angleVal">45°</span>
+                                <button type="button" class="btn-tune" id="incAngle" title="Increase angle by 1°">+</button>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <span class="slider-limit">0°</span>
+                            <input type="range" id="angleSlider" min="0" max="90" value="45" class="custom-slider">
+                            <span class="slider-limit">90°</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="velocitySlider">Initial Velocity</label>
+                            <div class="fine-tune-container">
+                                <button type="button" class="btn-tune" id="decVelocity" title="Decrease velocity by 1 m/s">−</button>
+                                <span class="control-value" id="velocityVal">65 m/s</span>
+                                <button type="button" class="btn-tune" id="incVelocity" title="Increase velocity by 1 m/s">+</button>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <span class="slider-limit">30 m/s</span>
+                            <input type="range" id="velocitySlider" min="30" max="100" value="65" class="custom-slider">
+                            <span class="slider-limit">100 m/s</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label for="windSlider">Horizontal Wind</label>
+                            <div class="fine-tune-container">
+                                <button type="button" class="btn-tune" id="decWind" title="Decrease wind by 1 m/s">−</button>
+                                <span class="control-value" id="windVal">0 m/s</span>
+                                <button type="button" class="btn-tune" id="incWind" title="Increase wind by 1 m/s">+</button>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <span class="slider-limit">-20 m/s</span>
+                            <input type="range" id="windSlider" min="-20" max="20" value="0" class="custom-slider">
+                            <span class="slider-limit">20 m/s</span>
+                        </div>
+                    </div>
+
+                    <!-- Projectile selector -->
+                    <div class="control-group projectile-control">
+                        <label>Projectile Type</label>
+                        <div class="projectile-selector">
+                            <button class="btn btn-proj active" data-type="standard" title="Standard mass: normal wind effect">Standard</button>
+                            <button class="btn btn-proj" data-type="pingpong" title="Light mass: 2x wind effect">Ping-Pong</button>
+                            <button class="btn btn-proj" data-type="steel" title="Heavy mass: ignores wind (-20% launch speed)">Steel Ball</button>
+                            <button class="btn btn-proj" data-type="bouncy" title="Bounces off ground/walls up to 2 times">Bouncy</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="clearPathsBtn" title="Clear trajectory trails">
+                            Clear Trails
+                        </button>
+                        <button class="btn btn-primary btn-shoot" id="shootBtn">
+                            <span class="shoot-icon">🚀</span> Fire
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Kinematics Formula Calculator Sidebar -->
+            <aside class="calculator-sidebar">
+                <div class="sidebar-header">
+                    <span class="header-icon">🔬</span>
+                    <h3>Physics Calculator</h3>
+                </div>
+                <div class="sidebar-body">
+                    <!-- Kinematic Formulas Info Card -->
+                    <div class="formula-card">
+                        <h4>Projectile Equations</h4>
+                        <div class="math-eq">
+                            <span class="eq-label">Horizontal Range (flat):</span>
+                            <span class="eq-val">\(R = \frac{v_0^2 \sin(2\theta)}{g}\)</span>
+                        </div>
+                        <div class="math-eq">
+                            <span class="eq-label">Maximum Height:</span>
+                            <span class="eq-val">\(H_{max} = \frac{v_0^2 \sin^2\theta}{2g}\)</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Calculator widget -->
+                    <div class="calc-widget">
+                        <h4>Trajectory Calculator</h4>
+                        <div class="calc-group">
+                            <label for="calcV0">Initial Velocity (\(v_0\) m/s):</label>
+                            <input type="number" id="calcV0" class="calc-input" min="30" max="100" value="65">
+                        </div>
+                        <div class="calc-group">
+                            <label for="calcTheta">Launch Angle (\(\theta\) deg):</label>
+                            <input type="number" id="calcTheta" class="calc-input" min="0" max="90" value="45">
+                        </div>
+                        
+                        <div class="calc-actions">
+                            <button class="btn btn-primary btn-full" id="calcApplyBtn">
+                                Apply to Cannon
+                            </button>
+                        </div>
+
+                        <div class="calc-results">
+                            <div class="res-row">
+                                <span class="res-lbl">Theoretical Range (R)</span>
+                                <span class="res-val" id="calcResR">0.0 m</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-lbl">Theoretical Height (H)</span>
+                                <span class="res-val" id="calcResH">0.0 m</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-lbl">Horizontal Vel. (v₀ₓ)</span>
+                                <span class="res-val" id="calcResVx">0.0 m/s</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-lbl">Vertical Vel. (v₀ᵧ)</span>
+                                <span class="res-val" id="calcResVy">0.0 m/s</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-lbl">Time of Flight (T)</span>
+                                <span class="res-val" id="calcResT">0.00 s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-footnote">
+                        <p>💡 <strong>Note:</strong> Theoretical values assume zero air resistance (no wind) and level launch/landing elevation.</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        
+        <!-- Footer / Instructions -->
+  <!-- Author Credit Footer -->
+  <footer class="site-footer" style="text-align: center; padding: 28px 16px 36px; margin-top: auto; font-family: 'Outfit', 'Prompt', 'Plus Jakarta Sans', system-ui, sans-serif;">
+    <div class="footer-container" style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <p class="copyright" style="margin: 0; font-size: 0.88rem; font-weight: 500; opacity: 0.85; line-height: 1.6;">© 2026 <a href="../../index-en.html" class="footer-author-link" style="color: inherit; text-decoration: underline; font-weight: 600;" title="Back to Dr. Apisit Tongchai's Portfolio">Dr. Apisit Tongchai</a> • Interactive EdTech Learning Media</p>
+      <p class="links" style="margin: 6px auto 0; font-size: 0.75rem; opacity: 0.8;"><a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a></p>
+      <p class="sub-text" style="margin: 4px auto 0; font-size: 0.72rem; opacity: 0.65; letter-spacing: 0.02em;">Developed to promote inquiry-based learning and conceptual understanding in science and technology</p>
+    </div>
+  </footer>
+    </div>
+
+    <!-- Mobile Warning Modal Dialog -->
+    <div id="mobileWarningOverlay" class="mobile-warning-overlay" style="display: none;" role="dialog" aria-labelledby="mobileModalTitle" aria-modal="true">
+        <div class="mobile-warning-backdrop"></div>
+        <div class="mobile-warning-card">
+            <div class="mobile-warning-badge">⚠️ Device Notice</div>
+            <div class="mobile-warning-icon">💻</div>
+            <h2 id="mobileModalTitle" class="mobile-warning-title">Desktop Computer Recommended</h2>
+            <p class="mobile-warning-desc">
+                This projectile motion physics simulator is designed for large screens with mouse or keyboard controls for accurate parameter tuning and full experimentation.<br><br>
+                <span style="color: #fbbf24; font-weight: 600;">Not optimized for mobile phones.</span> Please open on a desktop or laptop computer (PC / Mac / Laptop).
+            </p>
+            <div class="mobile-warning-actions">
+                <a href="../../index-en.html" class="btn btn-primary btn-modal-main">
+                    🏠 Back to Home
+                </a>
+                <button type="button" class="btn btn-secondary btn-modal-sub" id="dismissMobileModalBtn">
+                    Got it (Preview Anyway)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script source -->
+    <script src="script-en.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mars Hexapod 3D Player Guide: AI Ethics &amp; Literacy Survival</title>
+  <meta name="description" content="Concise player guide for Mars Hexapod 3D: Pilot the ARES-6 six-legged rover across 10 AI Ethics and AI Literacy stations while evading rogue drones and exploring robotics engineering.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <meta name="theme-color" content="#07090e">
+  <link rel="canonical" href="https://apisit-man.github.io/applications/mars-hexapod/guide-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/applications/mars-hexapod/guide.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/applications/mars-hexapod/guide-en.html">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #07090e;
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --border-card: rgba(255, 255, 255, 0.1);
+      --accent-orange: #f97316;
+      --accent-cyan: #38bdf8;
+      --accent-green: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-amber: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 45%);
+    }
+
+    /* Sticky Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 14, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      font-size: 1.4rem;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 5px 9px;
+      border-radius: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border-color: var(--border-card);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 16px 10px 32px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      flex-shrink: 0;
+    }
+
+    .section-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      background: rgba(10, 15, 28, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .info-box h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .info-box p, .info-box ul {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .info-box ul {
+      padding-left: 16px;
+    }
+
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Key Badges */
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    /* Controls List */
+    .control-list {
+      list-style: none;
+      padding: 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.84rem;
+    }
+
+    .control-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Station Tags */
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .station-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10, 15, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+    }
+
+    .station-code {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Bottom CTA */
+    .cta-card {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-top: 28px;
+    }
+
+    .cta-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .cta-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border-card);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-2, .station-grid {
+        grid-template-columns: 1fr;
+      }
+      .site-nav {
+        padding: 10px 14px;
+      }
+      .brand-title {
+        font-size: 0.92rem;
+      }
+      .section-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="site-nav">
+    <a href="index-en.html" class="brand">
+      <span class="brand-icon">🤖</span>
+      <span class="brand-title">Mars Hexapod 3D <span class="badge">Quick Guide</span></span>
+    </a>
+    <div class="nav-actions">
+      <a href="index-en.html" class="btn btn-primary">
+        <span>🚀</span> <span>Launch Game</span>
+      </a>
+      <a href="../../index-en.html" class="btn btn-outline">
+        <span>🏠</span> <span>Home</span>
+      </a>
+      <a href="guide.html" class="btn btn-outline" title="ภาษาไทย">
+        <span>🌐</span> <span>TH</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">
+        <span>🪐</span> <span>ARES-6 AI ETHICS &amp; LITERACY SURVIVAL GUIDE</span>
+      </div>
+      <h2>Mars Hexapod 3D Quick-Start Player Guide</h2>
+      <p>
+        Learn how to pilot the 6-legged <strong>ARES-6</strong> rover across 10 AI Ethics &amp; AI Literacy stations, evade rogue virus drones, and explore real-time robotics engineering.
+      </p>
+    </section>
+
+    <!-- 1. 3 Core Steps -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <h3>3 Steps to Complete the Mission (How to Win)</h3>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-box" style="border-color: rgba(56, 189, 248, 0.3);">
+          <span class="step-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">STEP 1 · LOCATE STATIONS</span>
+          <h4>📡 Navigate to 10 AI Stations</h4>
+          <p>
+            Drive the rover to the holographic beacons <strong>AI-01 through AI-10</strong> on the map (click any station chip on the top bar to immediately point the camera toward it).
+          </p>
+        </div>
+
+        <div class="info-box" style="border-color: rgba(244, 63, 94, 0.3);">
+          <span class="step-badge" style="background: rgba(244, 63, 94, 0.15); color: #fda4af;">STEP 2 · SURVIVE</span>
+          <h4>🛡️ Evade Drones &amp; Protect Hull HP</h4>
+          <p>
+            Watch the red blips on the top-right radar. Dodge <strong>rogue virus drones, plasma mines, and dust devils</strong> so your Hull HP never drops to 0%.
+          </p>
+        </div>
+
+        <div class="info-box" style="border-color: rgba(16, 185, 129, 0.3);">
+          <span class="step-badge" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7;">STEP 3 · ANSWER AI QUIZ</span>
+          <h4>🧠 Complete All 10 Questions to Win</h4>
+          <p>
+            Approaching a beacon opens the quiz modal (drones pause chasing temporarily). Answering correctly on the first try awards <strong>+10 Points</strong> and repairs <strong>+8% HP</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Controls -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🕹️</div>
+        <h3>Controls &amp; Keyboard Shortcuts</h3>
+      </div>
+
+      <div class="grid-2">
+        <!-- PC / Keyboard -->
+        <div class="info-box">
+          <h4 style="color: #38bdf8; margin-bottom: 10px;">💻 Desktop (Keyboard &amp; Mouse)</h4>
+          <ul class="control-list">
+            <li>
+              <span>Move Forward / Backward</span>
+              <span><span class="kbd">W</span> <span class="kbd">S</span> or <span class="kbd">↑</span> <span class="kbd">↓</span></span>
+            </li>
+            <li>
+              <span>Turn Left / Right (Camera-Relative)</span>
+              <span><span class="kbd">A</span> <span class="kbd">D</span> or <span class="kbd">←</span> <span class="kbd">→</span></span>
+            </li>
+            <li>
+              <span>Rotate Camera 360° &amp; Zoom</span>
+              <span><span class="kbd">Drag Mouse</span> / <span class="kbd">Scroll</span></span>
+            </li>
+            <li>
+              <span>Toggle Fast Tripod / Climbing Wave Gait</span>
+              <span><span class="kbd">G</span></span>
+            </li>
+            <li>
+              <span>Toggle Steering Mode (Camera / Rover)</span>
+              <span><span class="kbd">R</span></span>
+            </li>
+            <li>
+              <span>Toggle Active Chassis Leveler</span>
+              <span><span class="kbd">L</span></span>
+            </li>
+            <li>
+              <span>Cycle 4 Camera Views / Fullscreen</span>
+              <span><span class="kbd">C</span> / <span class="kbd">F</span></span>
+            </li>
+            <li>
+              <span>Emergency Brake (Instant Stop)</span>
+              <span><span class="kbd">Spacebar</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile / Touch -->
+        <div class="info-box">
+          <h4 style="color: #fdba74; margin-bottom: 10px;">📱 Smartphone &amp; Tablet (Touch)</h4>
+          <ul class="control-list">
+            <li>
+              <span>360° Directional Steering</span>
+              <span><strong>Drag Orange Joystick</strong> or <strong>▲ ▼ ◀ ▶</strong> D-Pad</span>
+            </li>
+            <li>
+              <span>Orbit Camera Around Rover</span>
+              <span><strong>Drag Finger on 3D Background</strong></span>
+            </li>
+            <li>
+              <span>Zoom In / Out</span>
+              <span><strong>Pinch 2 Fingers</strong> or <strong>🔍+ / 🔍-</strong></span>
+            </li>
+            <li>
+              <span>Mobile Control Center &amp; Fullscreen</span>
+              <span>Tap <strong>📱 Mobile Mode</strong> at the top</span>
+            </li>
+            <li>
+              <span>View Radar &amp; Rover Telemetry</span>
+              <span>Tap <strong>📊 HUD / Radar</strong> at the top</span>
+            </li>
+            <li>
+              <span>Instant New Round (Reset 0/10)</span>
+              <span>Tap <strong>🔄 Restart</strong></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Hazards & Hull HP -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-icon">⚠️</div>
+        <h3>Planetary Hazards &amp; Hull HP Management</h3>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box" style="border-left: 3px solid #f43f5e;">
+          <h4>🤖 Rogue AI Patrol Drones</h4>
+          <p>
+            Patrol the terrain and <strong>turn red to pursue</strong> when the rover gets close (collision deals <strong>-20% HP</strong>). <em>Counterplay:</em> Switch to fast <strong>Tripod Gait</strong>, weave behind boulders, or reach a quiz station to pause drones.
+          </p>
+        </div>
+
+        <div class="info-box" style="border-left: 3px solid #d946ef;">
+          <h4>⚡ Plasma Mines &amp; 🌪️ Electric Dust Devils</h4>
+          <p>
+            • <strong>Plasma Mines (-16% HP):</strong> Glowing magenta energy mines placed along paths.<br>
+            • <strong>Electric Dust Devils (-14% HP):</strong> Moving vortex storms sweeping across the map.<br>
+            • <strong>High-Speed Boulder Impact (-5% HP):</strong> Auto-deflection bumpers help reduce collision damage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 10 AI Stations -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <h3>10 AI Literacy &amp; AI Ethics Stations in the Mission</h3>
+      </div>
+      <p style="font-size: 0.86rem; color: #cbd5e1; margin-bottom: 12px;">
+        The 10 station quizzes cover core competencies in AI Literacy and AI Ethics:
+      </p>
+
+      <div class="station-grid">
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(56,189,248,0.18); color: #38bdf8;">AI-01</span>
+          <span><strong>Machine Learning:</strong> Learning from data vs. fixed rules</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(34,211,238,0.18); color: #22d3ee;">AI-02</span>
+          <span><strong>Reinforcement Learning:</strong> Trial-and-error &amp; reward signals</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(168,85,247,0.18); color: #c084fc;">AI-03</span>
+          <span><strong>Computer Vision &amp; Overfitting:</strong> Training data diversity</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(59,130,246,0.18); color: #60a5fa;">AI-04</span>
+          <span><strong>Generative AI &amp; Hallucination:</strong> Fact-checking LLM outputs</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(245,158,11,0.18); color: #fbbf24;">AI-05</span>
+          <span><strong>AI Bias &amp; Fairness:</strong> Preventing algorithmic discrimination</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(236,72,153,0.18); color: #f472b6;">AI-06</span>
+          <span><strong>Data Privacy:</strong> Personal data protection &amp; anonymization</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(16,185,129,0.18); color: #34d399;">AI-07</span>
+          <span><strong>Explainable AI (XAI):</strong> Transparency &amp; interpretable decisions</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(249,115,22,0.18); color: #fb923c;">AI-08</span>
+          <span><strong>Human-in-the-Loop:</strong> Accountability &amp; human oversight</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(234,179,8,0.18); color: #fde047;">AI-09</span>
+          <span><strong>Deepfake &amp; Copyright:</strong> Synthetic media literacy &amp; IP</span>
+        </div>
+        <div class="station-pill">
+          <span class="station-code" style="background: rgba(20,184,166,0.18); color: #2dd4bf;">AI-10</span>
+          <span><strong>AI Safety &amp; Alignment:</strong> Safe autonomous AI systems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STEM Robotics Highlights -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🔬</div>
+        <h3>Six-Legged Robotics Engineering (STEM Robotics Highlights)</h3>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-box">
+          <h4 style="color: #38bdf8;">🚀 Tripod vs 🛡️ Wave Gait</h4>
+          <p>
+            • <strong>Tripod Gait:</strong> 3 legs support while 3 legs swing, reaching up to <strong>6.2 m/s</strong>—ideal for flat ground and escaping drones.<br>
+            • <strong>Wave Gait:</strong> 5 legs remain planted at all times, expanding the Support Polygon to prevent slipping on steep slopes.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4 style="color: #34d399;">⚖️ Active Chassis Leveler</h4>
+          <p>
+            Computes the surface normal vector from 3 foot contact points to adjust leg lengths and compensate for Pitch and Roll automatically. Press <span class="kbd">E</span> or click <strong>LAB</strong> to run an A/B comparison test.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4 style="color: #fde047;">☀️ Solar Power &amp; GIS</h4>
+          <p>
+            • Solar panels charge based on sunlight incidence angle P = P<sub>max</sub> cos(&theta;)(1 &minus; &tau;).<br>
+            • Press <span class="kbd">O</span> or click <strong>Orbital GIS</strong> to inspect the Digital Elevation Model (DEM) and crater cross-section profile.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <div class="cta-card">
+      <h3>Ready to Launch Your Mars Mission?</h3>
+      <p>Pilot the ARES-6 rover, evade rogue drones, and conquer all 10 AI stations now.</p>
+      <a href="index-en.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem;">
+        <span>🚀</span> <span>Launch Mars Hexapod 3D Now</span>
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    Developed by <strong>Dr. Apisit Tongchai</strong> · Interactive STEM Education, Robotics &amp; AI Ethics Simulation
+  </footer>
+
+</body>
+</html>

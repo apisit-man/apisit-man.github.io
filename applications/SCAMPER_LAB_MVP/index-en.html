@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="SCAMPER LAB — Spin Ideas, Shift Perspectives. An interactive web application for creative thinking and innovation using the 7 SCAMPER techniques by Dr. Apisit Tongchai.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <title>SCAMPER LAB · Spin Ideas, Shift Perspectives - Dr. Apisit Tongchai</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= 1. STICKY TOP NAVIGATION ================= -->
+  <header class="top">
+    <div class="top-brand-group">
+      <!-- Back to Portfolio Home -->
+      <a href="../../index-en.html" class="nav-back-btn" title="Back to Portfolio Home">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        <span class="nav-back-label">Home</span>
+      </a>
+      <span class="nav-divider"></span>
+      <a href="#" class="brand" id="brand">
+        <span class="brand-sparkle">✦</span> SCAMPER<span class="brand-accent">LAB</span>
+      </a>
+      <span class="brand-sub">Spin Ideas, Shift Perspectives</span>
+    </div>
+
+    <div class="top-actions">
+      <span id="storageLabel" class="micro">
+        <span class="storage-dot"></span> Saved on this device
+      </span>
+      <button id="fullBtn" class="iconbtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      <button id="settingsBtn" class="iconbtn" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- ================= 2. MAIN APPLICATION WORKSPACE ================= -->
+  <main class="wrap">
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <span class="eyebrow">CREATIVE THINKING & INNOVATION WORKSHOP</span>
+        <h1>Spin Ideas, <em>Shift Perspectives!</em></h1>
+        <p>Start with everyday objects • Apply 7 SCAMPER techniques • Turn ideas into innovations</p>
+        <div class="letters" aria-label="SCAMPER">
+          <b title="Substitute">S</b>
+          <b title="Combine">C</b>
+          <b title="Adapt">A</b>
+          <b title="Modify">M</b>
+          <b title="Put to other uses">P</b>
+          <b title="Eliminate">E</b>
+          <b title="Reverse / Rearrange">R</b>
+        </div>
+      </div>
+
+      <h2>Choose a Play Mode</h2>
+      <div class="quick-play-banner">
+        <div class="quick-play-content">
+          <span class="quick-play-tag">🎲 Instant Play · No Setup Required</span>
+          <h3>Draw a random challenge &amp; scenario and start innovating right away</h3>
+          <p>60 real-world challenges and scenarios are ready to go. Spin the SCAMPER wheel and challenge your creativity!</p>
+        </div>
+        <button id="quickRandomPlay" class="btn primary btn-bounce">
+          <span class="btn-icon">⚡</span> Randomize &amp; Play Now!
+        </button>
+      </div>
+
+      <div class="modes">
+        <button class="mode" data-mode="quick">
+          <span class="modeicon">⚡</span>
+          <strong>Quick Spin</strong>
+          <small>Spin &amp; Ideate</small>
+          <p>Draw 1 technique and brainstorm a quick 3–5 minute idea to practice questioning and rapid thinking.</p>
+          <span class="action">Start Playing →</span>
+        </button>
+
+        <button class="mode featured" data-mode="lab">
+          <span class="ribbon">Recommended</span>
+          <span class="modeicon">🧪</span>
+          <strong>Innovation Lab</strong>
+          <small>Idea Workshop</small>
+          <p>Transform an everyday object systematically through 1–7 techniques and track your idea evolution.</p>
+          <span class="action">Start Playing →</span>
+        </button>
+
+        <button class="mode" data-mode="team">
+          <span class="modeicon">🏆</span>
+          <strong>Team Challenge</strong>
+          <small>Group Play</small>
+          <p>Pass-and-play on one device—teams take turns creating and pitching ideas in group activities.</p>
+          <span class="action">Start Playing →</span>
+        </button>
+      </div>
+
+      <div class="homebottom">
+        <button id="galleryHome" class="btn secondary">▦ View Idea Gallery</button>
+        <button id="helpBtn" class="btn ghost">ⓘ How to Play &amp; SCAMPER</button>
+      </div>
+    </section>
+
+    <!-- PAGE: CHALLENGE (STEP 01) -->
+    <section id="challenge" class="page">
+      <div class="step">01 / Select Challenge &amp; Scenario</div>
+      <h1>What are we innovating today?</h1>
+      <p class="sub">Pick a challenge from the library, or randomize one with a real-world scenario to start right away.</p>
+      <div class="challenge-grid">
+        <div class="itemcard">
+          <div id="objectEmoji" class="bigemoji">🎒</div>
+          <div id="objectCat" class="pill">School</div>
+          <h2 id="objectName">School Backpack</h2>
+          <div class="problem-box">
+            <span class="box-label">⚠️ Core Problem:</span>
+            <p id="objectProblem"></p>
+          </div>
+          <div class="scenario-box">
+            <span class="box-label">📍 Real-World Scenario:</span>
+            <p id="objectScenario" class="scenario-text"></p>
+            <div class="target-user-tag">
+              <span class="tag-icon">👤</span> Target Users: <span id="objectTargetUser"></span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <label for="objectSelect">Choose a Challenge (60 ready-to-play items)</label>
+          <select id="objectSelect"></select>
+          <label for="categorySelect">Filter Category for Randomizer</label>
+          <select id="categorySelect"></select>
+          <div class="button-row">
+            <button id="randomObj" class="btn secondary">⤨ Randomize Challenge</button>
+            <button id="quickStartFromChallenge" class="btn primary highlight-btn">⚡ Randomize &amp; Go</button>
+          </div>
+          <div class="tip">💡 Great innovation begins with empathy—understanding the user’s real situation and solving the right problem.</div>
+          <button id="challengeNext" class="btn primary wide">Go to SCAMPER Wheel →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: WHEEL (STEP 02) -->
+    <section id="wheelPage" class="page">
+      <div class="step">02 / Perspective-Shifting Prompts</div>
+      <h1>Spin the SCAMPER Wheel</h1>
+      <p class="sub" id="wheelObject"></p>
+      <div class="wheel-layout">
+        <div class="wheel-shell">
+          <div class="pointer">▼</div>
+          <canvas id="wheel" width="600" height="600" aria-label="SCAMPER Wheel"></canvas>
+          <button id="spinBtn" class="btn primary wide">⟳ Spin Wheel</button>
+          <button id="chooseTechBtn" class="btn ghost wide">Choose Technique Manually</button>
+          <div id="techOptions" class="tech-options hidden"></div>
+        </div>
+        <div class="panel technique">
+          <span class="eyebrow">TECHNIQUE CARD</span>
+          <div id="techLetter" class="tech-letter">?</div>
+          <h2 id="techName">Ready to Spin</h2>
+          <p id="techThai">Select a technique to get a prompt</p>
+          <div class="question" id="techQuestion">How can we improve this object to better serve its users?</div>
+          <button id="newQuestion" class="btn ghost">↻ Change Prompt</button>
+          <button id="toLab" class="btn primary wide" disabled>Start Ideating →</button>
+          <p id="wheelNote" class="muted sm"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: LAB (STEP 03) -->
+    <section id="labPage" class="page">
+      <div class="step">03 / Innovation Lab</div>
+      <div class="heading-row">
+        <div>
+          <h1>Innovation Lab</h1>
+          <p id="labRoundText" class="sub"></p>
+        </div>
+        <div class="timer">
+          <span id="timerText">01:30</span>
+          <div class="timeractions">
+            <button id="timerStart" title="Start or pause timer" aria-label="Start or pause timer">▶</button>
+            <button id="timerReset" title="Reset timer" aria-label="Reset timer">↻</button>
+          </div>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="panel">
+          <span class="eyebrow">YOUR CHALLENGE</span>
+          <h2 id="labObj"></h2>
+          <div class="lab-problem-callout">
+            <p><strong>Problem:</strong> <span id="labProblem"></span></p>
+            <p id="labScenarioWrap" class="lab-scenario-text"><strong>Scenario:</strong> <span id="labScenario"></span></p>
+          </div>
+          <div class="mini-tech">
+            <span id="labTechLetter"></span>
+            <div>
+              <strong id="labTechName"></strong>
+              <p id="labPrompt"></p>
+            </div>
+          </div>
+          <button id="hintBtn" class="btn ghost">💡 Get a Thinking Hint</button>
+          <div id="hintBox" class="tip hidden"></div>
+        </div>
+        <div class="panel lab-form">
+          <label for="ideaTitle">Idea / Invention Name</label>
+          <input id="ideaTitle" placeholder="e.g., Smart Modular Backpack" maxlength="110">
+          <label for="ideaText">Your Idea <span class="req">*</span></label>
+          <textarea id="ideaText" rows="5" placeholder="What will you change, how does it work, and what is the result?"></textarea>
+          <label for="benefitText">Who does it help and how?</label>
+          <textarea id="benefitText" rows="2" placeholder="Problem solved or expected benefit"></textarea>
+          <div class="button-row">
+            <button id="saveRound" class="btn primary">✓ Save This Round</button>
+            <button id="skipRound" class="btn secondary">Skip Technique</button>
+          </div>
+          <p class="muted sm" id="labValidation" role="status"></p>
+        </div>
+      </div>
+      <div class="panel timeline">
+        <h3>Idea Evolution <span id="progressText"></span></h3>
+        <div id="timelineItems" class="timeline-items"></div>
+        <div class="button-row">
+          <button id="goPitch" class="btn secondary">Summarize &amp; Pitch →</button>
+          <button id="nextRound" class="btn primary hidden">Spin Next Technique →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: PITCH (STEP 04) -->
+    <section id="pitchPage" class="page">
+      <div class="step">04 / Innovation Pitch</div>
+      <h1>Innovation Pitch</h1>
+      <p class="sub">Share your idea story in 60 seconds and gather feedback for improvement.</p>
+      <div id="pitchCard" class="pitch-card"></div>
+      <div class="panel">
+        <h3>Pitch Guide</h3>
+        <ol>
+          <li>What is the problem and who is affected?</li>
+          <li>How was the original object transformed?</li>
+          <li>Which SCAMPER techniques were used?</li>
+          <li>How would you test or develop it further?</li>
+        </ol>
+        <label for="reflection">Feedback / Next Experiments</label>
+        <textarea id="reflection" rows="3" placeholder="Record key takeaways or feedback from peers"></textarea>
+        <div class="button-row">
+          <button id="saveProject" class="btn primary">Save to Gallery</button>
+          <button id="pitchBack" class="btn secondary">← Back to Edit Idea</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: GALLERY -->
+    <section id="galleryPage" class="page">
+      <div class="heading-row">
+        <div>
+          <h1>Idea Gallery</h1>
+          <p class="sub">Projects are saved locally in this device’s browser.</p>
+        </div>
+        <button id="homeFromGallery" class="btn secondary">⌂ Home</button>
+      </div>
+      <div class="button-row">
+        <button id="exportJSON" class="btn secondary">⇩ Backup Projects JSON</button>
+        <button id="importJSON" class="btn secondary">⇧ Import Projects JSON</button>
+        <input type="file" id="importJSONFile" accept="application/json,.json" hidden>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <!-- PAGE: SETTINGS -->
+    <section id="settingsPage" class="page">
+      <div class="heading-row">
+        <div>
+          <h1>⚙ Teacher Settings</h1>
+          <p class="sub">Customize gameplay and manage the challenge library without editing code.</p>
+        </div>
+        <button class="btn secondary homeLink">← Back to Home</button>
+      </div>
+      <div class="settings-grid">
+        <div class="panel">
+          <h3>Activity Settings</h3>
+          <label for="settingTime">Thinking Time per Round</label>
+          <select id="settingTime">
+            <option value="30">30 seconds</option>
+            <option value="60">60 seconds</option>
+            <option value="90">90 seconds</option>
+            <option value="120">2 minutes</option>
+            <option value="180">3 minutes</option>
+            <option value="300">5 minutes</option>
+            <option value="600">10 minutes</option>
+          </select>
+          <label for="settingRounds">Techniques per Mission</label>
+          <select id="settingRounds">
+            <option value="1">1 technique</option>
+            <option value="2">2 techniques</option>
+            <option value="3">3 techniques</option>
+            <option value="4">4 techniques</option>
+            <option value="5">5 techniques</option>
+            <option value="6">6 techniques</option>
+            <option value="7">7 techniques</option>
+          </select>
+          <label class="check"><input type="checkbox" id="settingRepeat"> Allow repeated techniques</label>
+          <label class="check"><input type="checkbox" id="settingSkip" checked> Allow skipping techniques</label>
+          <label class="check"><input type="checkbox" id="settingExamples"> Show reflection tip after saving</label>
+          <label class="check"><input type="checkbox" id="settingSound"> Play sound when timer ends</label>
+          <label for="settingTeams">Number of Teams (Team Mode)</label>
+          <select id="settingTeams">
+            <option value="2">2 teams</option>
+            <option value="3">3 teams</option>
+            <option value="4">4 teams</option>
+            <option value="5">5 teams</option>
+            <option value="6">6 teams</option>
+          </select>
+          <button id="saveSettings" class="btn primary wide">Save Settings</button>
+        </div>
+        <div class="panel">
+          <h3>Challenge Library <span id="challengeCount" class="pill"></span></h3>
+          <label for="editSelect">Select Challenge to Edit</label>
+          <select id="editSelect"></select>
+          <label for="editName">Object Name</label>
+          <input id="editName" maxlength="75">
+          <label for="editEmoji">Emoji</label>
+          <input id="editEmoji" maxlength="8">
+          <label for="editCategory">Category</label>
+          <input id="editCategory" maxlength="55">
+          <label for="editProblem">Problem</label>
+          <textarea id="editProblem" rows="2"></textarea>
+          <label for="editScenario">Scenario</label>
+          <textarea id="editScenario" rows="2" placeholder="e.g., While commuting in heavy rain..."></textarea>
+          <label for="editTargetUser">Target Users</label>
+          <input id="editTargetUser" maxlength="50" placeholder="e.g., Students, Seniors">
+          <div class="button-row">
+            <button id="newObject" class="btn secondary">＋ Add Challenge</button>
+            <button id="saveObject" class="btn primary">Save Challenge</button>
+            <button id="deleteObject" class="btn danger">Delete</button>
+          </div>
+          <hr>
+          <div class="button-row">
+            <button id="exportChallenges" class="btn secondary">Export Challenges JSON</button>
+            <button id="importChallenges" class="btn secondary">Import Challenges JSON</button>
+            <input id="challengeFile" type="file" accept="application/json,.json" hidden>
+          </div>
+          <button id="restoreChallenges" class="btn ghost">Restore All Default Challenges</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: HELP -->
+    <section id="helpPage" class="page">
+      <h1>About SCAMPER</h1>
+      <p class="sub">7 ways to question an existing object and discover useful new possibilities.</p>
+      <div id="helpTech" class="help-grid"></div>
+      <div class="panel">
+        <h3>How to Play</h3>
+        <p><b>Quick Spin:</b> Pick a challenge, spin a technique, write 1 round of ideas, and pitch.</p>
+        <p><b>Innovation Lab:</b> Ideate across multiple rounds and record each step before pitching.</p>
+        <p><b>Team Challenge:</b> Set the number of teams in Settings, then let each team complete their mission one by one on the same device. After pitching, it advances to the next team.</p>
+        <p class="muted sm">This is not a single-answer test. Speed or scores alone should never be used to judge creativity.</p>
+      </div>
+      <button class="btn primary homeLink">Back to Home</button>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= 3. FOOTER (DR. APISIT TONGCHAI BRANDING) ================= -->
+  <footer class="site-footer">
+    <div class="footer-social-links">
+      <a aria-label="LinkedIn Profile" class="social-btn" href="https://www.linkedin.com/in/apisit-tongchai-6a5333100/" rel="noopener noreferrer" target="_blank" title="LinkedIn Profile">
+        <svg class="social-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 0 0-1.64 1.64c0 .91.73 1.64 1.64 1.64 1 0 1.64-.73 1.64-1.64 0-.91-.64-1.64-1.64-1.64Z"></path></svg>
+      </a>
+      <a aria-label="Facebook Profile" class="social-btn" href="https://web.facebook.com/apisit.tongchai" rel="noopener noreferrer" target="_blank" title="Facebook Profile">
+        <svg class="social-icon" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"></path></svg>
+      </a>
+      <a aria-label="YouTube Channel" class="social-btn" href="https://www.youtube.com/@lifelucky" rel="noopener noreferrer" target="_blank" title="YouTube Channel">
+        <svg class="social-icon" viewBox="0 0 24 24"><path d="m10 15 5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 22c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73Z"></path></svg>
+      </a>
+      <a aria-label="GitHub Profile" class="social-btn" href="https://github.com/apisit-man" rel="noopener noreferrer" target="_blank" title="GitHub Profile">
+        <svg class="social-icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path></svg>
+      </a>
+    </div>
+
+    <p class="footer-author">
+      Developed and published by <strong>Dr. Apisit Tongchai</strong> · Independent Educator &amp; Researcher
+    </p>
+    <p class="footer-copy">
+      © 2026 Apisit Tongchai. All Rights Reserved · Personal Portfolio Website
+      <a href="https://apisit-man.github.io" target="_blank" rel="noopener">apisit-man.github.io</a>
+    </p>
+    <p class="footer-tagline">
+      Creative Thinking &amp; Innovation Tool for STEM &amp; AI Education
+    </p>
+  </footer>
+
+  <script src="data-en.js"></script>
+  <script src="app-en.js"></script>
+</body>
+</html>

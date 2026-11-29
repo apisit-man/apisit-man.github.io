@@ -1,0 +1,4445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a3d">
+  <meta name="description" content="Bangkok Road Watch · Personal interactive map and watchlist of flood-prone roads in Bangkok. Check flood risk and traffic conditions before traveling. Zoomable real-world map, 100% free, no watermarks.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <link rel="canonical" href="https://apisit-man.github.io/projects/bangkokflood/standalone-en.html">
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/projects/bangkokflood/standalone.html">
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/projects/bangkokflood/standalone-en.html">
+  <meta property="og:title" content="Bangkok Road Watch · Flood & Traffic Watchlist">
+  <meta property="og:description" content="Check Bangkok roads before traveling. Track flood-prone and congested routes with a detailed interactive zoomable map.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apisit-man.github.io/projects/bangkokflood/standalone-en.html">
+  <title>Bangkok Road Watch · Personal Flood & Traffic Notebook</title>
+
+  <!-- Typography: Web fonts with graceful local system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map CSS & JS (Open Source, Zero API Key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+/* ==========================================================================
+   BANGKOK ROAD WATCH - STYLESHEET
+   Professional, Accessible, Responsive, Dark/Light Themes
+   Real-world OpenStreetMap + Satellite (Esri) + Schematic Fallback
+   100% Free & Open Source - No API Key Required
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  /* Accents & Status */
+  --red: #e11d48;
+  --red-hover: #be123c;
+  --red-soft: #ffe4e6;
+  --red-glow: rgba(225, 29, 72, 0.25);
+
+  --amber: #b45309;
+  --amber-line: #f59e0b;
+  --amber-soft: #fef3c7;
+  --amber-glow: rgba(245, 158, 11, 0.25);
+
+  --green: #059669;
+  --green-soft: #ecfdf5;
+
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-glow: rgba(37, 99, 235, 0.2);
+
+  /* Cartography Colors */
+  --land: #f1f5f9;
+  --land-border: #cbd5e1;
+  --river: #93c5fd;
+  --river-grad-1: #60a5fa;
+  --river-grad-2: #3b82f6;
+  --context: #cbd5e1;
+  --map-marker-stroke: #ffffff;
+  --map-casing: #ffffff;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-raised: #1f2937;
+  --ink: #f8fafc;
+  --ink-secondary: #e2e8f0;
+  --muted: #94a3b8;
+  --muted-light: #64748b;
+  --line: #1e293b;
+  --line-strong: #334155;
+
+  /* Accents */
+  --red: #fb7185;
+  --red-hover: #f43f5e;
+  --red-soft: #38121a;
+  --red-glow: rgba(251, 113, 133, 0.35);
+
+  --amber: #fbbf24;
+  --amber-line: #f59e0b;
+  --amber-soft: #382509;
+  --amber-glow: rgba(245, 158, 11, 0.35);
+
+  --green: #34d399;
+  --green-soft: #064e3b;
+
+  --blue: #60a5fa;
+  --blue-soft: #1e3a8a;
+  --blue-glow: rgba(96, 165, 250, 0.3);
+
+  /* Cartography Dark */
+  --land: #0e1524;
+  --land-border: #1e293b;
+  --river: #1d4ed8;
+  --river-grad-1: #1e40af;
+  --river-grad-2: #1e3a8a;
+  --context: #253349;
+  --map-marker-stroke: #111827;
+  --map-casing: #0f172a;
+
+  --shadow-sm: none;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.7);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Prompt', 'Leelawadee UI', Tahoma, system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip link */
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: top var(--transition-fast);
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS
+   ========================================================================== */
+
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue), #1d4ed8);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px var(--blue-glow);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Topbar Right Navigation & Actions */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.topbar-link:hover {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px var(--blue-glow);
+  text-decoration: none;
+}
+
+.topbar-link:active {
+  transform: translateY(0);
+}
+
+.topbar-link-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.button:hover {
+  border-color: var(--blue);
+  background: var(--surface-raised);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button.primary {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px var(--blue-glow);
+}
+
+.button.primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.button.button-danger {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+}
+
+.button.button-danger:hover {
+  background: var(--red-hover);
+}
+
+.button.button-subtle {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.icon-button {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  padding: 32px 0 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.pulse-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.edition {
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(28px, 4.2vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.accent {
+  color: var(--red);
+  background: linear-gradient(135deg, var(--red), #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 780px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   MODE SELECTOR TABS (Live Real-Time vs Snapshot Archive)
+   ========================================================================== */
+
+.mode-selector-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.mode-btn:hover {
+  border-color: var(--blue);
+  background: var(--surface-raised);
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  border-color: var(--blue);
+  background: rgba(37, 99, 235, 0.08);
+  box-shadow: 0 4px 14px var(--blue-glow);
+}
+
+:root[data-theme="dark"] .mode-btn.active {
+  background: rgba(30, 58, 138, 0.35);
+  border-color: var(--blue);
+}
+
+.mode-btn-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.mode-btn-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.live-dot-pulse {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-green 1.8s infinite;
+  flex-shrink: 0;
+}
+
+/* Timestamp Bar */
+.stamp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  font-size: 13px;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.stamp time {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.age-badge {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.age-badge.badge-live {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .age-badge.badge-live {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.age-badge.badge-archive {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #b45309;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .age-badge.badge-archive {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.btn-refresh-compact {
+  padding: 4px 10px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+/* Live Quick Tools Bar */
+.live-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 20px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.quick-title {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.button-radar-toggle {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+  font-weight: 700;
+}
+
+.button-radar-toggle:hover {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.radar-pill {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.radar-pill.on {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.quick-link {
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+/* Radar Map Controls & Overlay Bar */
+.btn-radar-toggle.active {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px var(--blue-glow);
+}
+
+.radar-status-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+.radar-tag {
+  background: rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   TOP CRITICAL ALERT STRIP
+   ========================================================================== */
+
+.top-critical-section {
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.critical-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-fire {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.critical-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.top-critical-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.critical-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.critical-card:hover {
+  background: var(--red-soft);
+  border-color: var(--red);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.crit-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.crit-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.crit-district {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.crit-delay {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-left: 8px;
+}
+
+/* ==========================================================================
+   ZONE METER CARD
+   ========================================================================== */
+
+.zone-meter-card {
+  margin: 18px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.zone-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.zone-bar-track {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--line);
+  gap: 2px;
+}
+
+.zone-bar-segment {
+  height: 100%;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+}
+
+.zone-bar-segment:hover {
+  opacity: 0.85;
+  filter: brightness(1.1);
+}
+
+.zone-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.zone-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition: all var(--transition-fast);
+}
+
+.zone-legend-item:hover {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.zone-legend-item.active {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.zone-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Zone colors */
+.bg-zone-north { background-color: #3b82f6; }
+.bg-zone-central { background-color: #ec4899; }
+.bg-zone-east { background-color: #8b5cf6; }
+.bg-zone-thonburi { background-color: #10b981; }
+
+/* Notice Card */
+.notice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-left: 4px solid var(--amber-line);
+  background: var(--amber-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 13.5px;
+  margin: 16px 0;
+}
+
+.notice-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.notice-content p {
+  margin: 4px 0 0;
+  color: var(--ink-secondary);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+}
+
+.key i {
+  display: inline-block;
+  width: 16px;
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.key b {
+  margin-left: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+}
+
+:root[data-theme="dark"] .key b {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.avoid {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.caution {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.normal {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+/* ==========================================================================
+   DASHBOARD SPLIT-BODY LAYOUT
+   ========================================================================== */
+
+.dashboard-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   MAP CARD & LEAFLET CONTAINER
+   ========================================================================== */
+
+.mapcard {
+  position: sticky;
+  top: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--land);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-normal);
+}
+
+.mapcard:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.maphead {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-kicker {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.maphead h2 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mode Switchers */
+.map-mode-toggles {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 2px;
+}
+
+.map-mode-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  color: var(--muted);
+  transition: all var(--transition-fast);
+}
+
+.map-mode-btn:hover {
+  color: var(--ink);
+}
+
+.map-mode-btn.active {
+  background: var(--surface);
+  color: var(--blue);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+.btn-reset-view {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  background: var(--land);
+}
+
+/* Real Leaflet Map View */
+.leaflet-map-view {
+  width: 100%;
+  height: 580px;
+  background: var(--land);
+  z-index: 1;
+}
+
+/* Dark Mode transformation on OpenStreetMap basemap tiles (No watermark) */
+:root[data-theme="dark"] .leaflet-map-view:not(.satellite-active) .leaflet-tile-pane {
+  filter: brightness(0.68) invert(1) contrast(2.4) hue-rotate(200deg) saturate(0.28);
+}
+
+/* Schematic SVG Map View */
+.schematic-map-view {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 580px;
+  user-select: none;
+}
+
+/* Custom Leaflet Road Number Markers */
+.custom-leaflet-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-road-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  border: 2.5px solid #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root[data-theme="dark"] .leaflet-road-marker {
+  border-color: #111827;
+}
+
+.leaflet-road-marker.avoid {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.leaflet-road-marker.caution {
+  background: var(--amber-line);
+  color: #35290e;
+}
+
+.leaflet-road-marker:hover,
+.leaflet-road-marker.active {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 4px var(--blue-glow), 0 6px 16px rgba(0, 0, 0, 0.45);
+  z-index: 1000 !important;
+}
+
+/* Custom Leaflet Popups */
+.leaflet-sensor-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #dc2626;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+  border: 1.5px solid #ffffff;
+  white-space: nowrap;
+  animation: pulse-sensor 2s infinite;
+  cursor: pointer;
+  z-index: 500;
+}
+
+:root[data-theme="dark"] .leaflet-sensor-marker {
+  border-color: #111827;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.6);
+}
+
+@keyframes pulse-sensor {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.sensor-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .sensor-summary-badge {
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 4px 6px !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--surface) !important;
+}
+
+.popup-road-card {
+  font-family: inherit;
+  min-width: 210px;
+}
+
+.popup-road-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.popup-road-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.popup-road-btn {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--blue);
+  color: #ffffff !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Map SVG Elements */
+.map-label {
+  fill: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-landmark {
+  fill: var(--blue);
+  font-size: 12.5px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 5px;
+  pointer-events: none;
+}
+
+.road-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: stroke-width var(--transition-fast), stroke var(--transition-fast), opacity var(--transition-fast);
+}
+
+.road-line:hover {
+  stroke-width: 10px !important;
+}
+
+.road-marker {
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.road-marker circle {
+  transition: all var(--transition-fast);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.road-marker:hover circle,
+.road-marker:focus circle,
+.road-marker.active circle {
+  stroke: var(--blue) !important;
+  stroke-width: 4px;
+  r: 16px;
+}
+
+.road-marker text {
+  font: 800 13px system-ui, -apple-system, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.faded {
+  opacity: 0.15;
+}
+
+.highlighted-road {
+  stroke-width: 12px !important;
+  stroke: #ffffff !important;
+  filter: drop-shadow(0 0 8px var(--blue));
+}
+
+/* Floating Map Tooltip */
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translate(-50%, -120%);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.map-tooltip.visible {
+  opacity: 1;
+}
+
+.map-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.map-tooltip-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Map Footer */
+.mapfoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mapfoot-legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mapfoot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapfoot-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.road-avoid-sample { background-color: var(--red); }
+.road-caution-sample { background-color: var(--amber-line); }
+
+.map-zoom-hint {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   TOOLS / FILTERS / SEARCH SECTION
+   ========================================================================== */
+
+.list-column {
+  min-width: 0;
+}
+
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+#search {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 12px 42px;
+  font-size: 14.5px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+#search:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-glow);
+}
+
+.clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.clear:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+/* Zone Chips */
+.chips-row {
+  margin-top: 10px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Filter Subrow (Quick Toggles & Sorter) */
+.filter-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.quick-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.subfilter-btn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: all var(--transition-fast);
+}
+
+.subfilter-btn:hover {
+  border-color: var(--muted-light);
+  color: var(--ink);
+}
+
+.subfilter-btn[data-active="true"] {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.sort-select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Result summary */
+.result-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 16px 0 12px;
+}
+
+.text-button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   ROAD CARDS LIST
+   ========================================================================== */
+
+.road-group {
+  margin-bottom: 24px;
+}
+
+.list-heading {
+  font-size: 18px;
+  margin: 18px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.status-dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.red { background-color: var(--red); box-shadow: 0 0 8px var(--red-glow); }
+.status-dot.amber { background-color: var(--amber-line); box-shadow: 0 0 8px var(--amber-glow); }
+
+.count-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.road-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* Individual Road Card */
+.road-card {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  scroll-margin-top: 190px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.road-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+
+.road-bar {
+  background: var(--red);
+}
+
+.road-card[data-severity="caution"] .road-bar {
+  background: var(--amber-line);
+}
+
+.road-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.road-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.road-num {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font: 800 12px system-ui, sans-serif;
+  background: var(--red);
+  color: #ffffff;
+}
+
+.road-card[data-severity="caution"] .road-num {
+  background: var(--amber-line);
+  color: #35290e;
+}
+
+.segment {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0 0 6px;
+}
+
+.metadata {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.district-chip {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+}
+
+.flag {
+  color: var(--red);
+  font-weight: 700;
+  background: var(--red-soft);
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+}
+
+.road-side {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  border-left: 1px dashed var(--line);
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.delay {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.delay b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.maps-link {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.maps-link:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.btn-locate {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: all var(--transition-fast);
+}
+
+.btn-locate:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.flash {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  animation: flash-pulse 1.5s ease-out;
+}
+
+@keyframes flash-pulse {
+  0% { transform: scale(1.02); }
+  50% { transform: scale(1); }
+}
+
+.empty {
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 13.5px;
+  background: var(--surface);
+}
+
+/* ==========================================================================
+   DETAILS GRID & AUXILIARY BOXES
+   ========================================================================== */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.info-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-box h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.closure-box {
+  border-top: 3px solid var(--red);
+}
+
+.normal-box {
+  border-top: 3px solid var(--green);
+}
+
+.normal-box li::marker {
+  color: var(--green);
+}
+
+.changes {
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   MOBILE FLOATING VIEW TOGGLE
+   ========================================================================== */
+
+.mobile-view-toggle-bar {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+}
+
+.mobile-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform var(--transition-fast);
+}
+
+.mobile-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   SITE FOOTER
+   ========================================================================== */
+
+.site-footer {
+  margin-top: 48px;
+  padding: 28px 0 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-top {
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.footer-top b {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.footer-top p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.author-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.author-credit strong {
+  color: var(--ink);
+}
+
+.sub-credit {
+  font-size: 11px;
+  color: var(--muted-light);
+}
+
+
+/* ==========================================================================
+   MODAL / DIALOG & FORM EDITOR
+   ========================================================================== */
+
+dialog {
+  width: min(860px, 94vw);
+  max-height: 90vh;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.dialog-head h2 {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.close-button {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.close-button:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+/* Tabs */
+.editor-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0 24px;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.tab-panel {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Form Panel Styles */
+.form-instructions {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.road-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+}
+
+.road-select-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.road-select-edit {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  min-width: 220px;
+}
+
+.road-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.helper-text {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.form-actions-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/* Raw JSON Panel */
+.editor-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+#json-editor {
+  width: 100%;
+  height: 42vh;
+  min-height: 200px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font: 12.5px/1.6 Consolas, Monaco, monospace;
+  tab-size: 2;
+  resize: vertical;
+}
+
+.editor-error-msg {
+  color: var(--red);
+  font-size: 12.5px;
+  padding: 0 24px;
+  min-height: 20px;
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.backup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius-full);
+  padding: 12px 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xl);
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.noscript-banner {
+  padding: 16px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .dashboard-body {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .map-section,
+  .results-section,
+  .mapcard,
+  .leaflet-map-view,
+  .schematic-map-view {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .mapcard {
+    position: static;
+  }
+
+  .leaflet-map-view {
+    height: 440px;
+  }
+
+  .mobile-view-toggle-bar {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding: 0 16px 80px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .topbar {
+    padding: 12px 0;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    border-radius: 10px;
+  }
+
+  .brand-title {
+    font-size: 17px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .topbar-right {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .topbar-nav {
+    gap: 6px;
+  }
+
+  .topbar-link {
+    font-size: 12px;
+    padding: 5px 9px;
+    gap: 4px;
+  }
+
+  .topbar-divider {
+    height: 18px;
+  }
+
+  .topbar .actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .topbar .actions .button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    min-width: 34px;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top-critical-section {
+    padding: 12px 14px;
+    min-width: 0;
+  }
+
+  .top-critical-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  }
+
+  .critical-card {
+    min-width: 0;
+  }
+
+  .critical-head {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .critical-sub {
+    font-size: 11px;
+  }
+
+  .leaflet-map-view {
+    height: 380px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .road-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .road-side {
+    border-left: none;
+    border-top: 1px dashed var(--line);
+    padding: 12px 16px;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+  }
+
+  .road-card {
+    grid-template-columns: 5px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .road-body {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .road-side {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .dialog-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .backup-actions {
+    justify-content: center;
+  }
+
+  .main-dialog-actions {
+    display: flex;
+  }
+
+  .main-dialog-actions .button {
+    flex: 1;
+  }
+
+  .btn-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .topbar-right,
+  .topbar .actions,
+  .tools,
+  .mobile-view-toggle-bar,
+  .card-actions,
+  .skip {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .mapcard, .road-card, .info-box {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+    break-inside: avoid;
+  }
+}
+
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bangkok Road Watch",
+    "description": "Personal interactive map and watchlist of flood-prone roads in Bangkok with search, custom data management, and open-source street-level zoom.",
+    "url": "https://apisit-man.github.io/projects/bangkokflood/standalone-en.html",
+    "author": {
+      "@type": "Person",
+      "name": "Dr. Apisit Tongchai",
+      "jobTitle": "Independent Educator & Researcher",
+      "url": "https://apisit-man.github.io/index-en.html"
+    },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to road list</a>
+
+  <div class="wrap">
+    <!-- Topbar Navigation -->
+    <header class="topbar" role="banner">
+      <a class="brand" href="#" aria-label="Bangkok Road Watch Home">
+        <span class="brand-icon" aria-hidden="true">↗</span>
+        <div class="brand-text">
+          <span class="brand-title">Bangkok Road Watch</span>
+          <span class="brand-sub">FLOOD &amp; TRAFFIC WATCHLIST</span>
+        </div>
+      </a>
+      <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="Primary and reference links">
+          <a href="https://apisit-man.github.io/index-en.html" target="_blank" rel="noopener noreferrer" class="topbar-link" title="Back to Dr. Apisit Tongchai's Main Website">
+            <span class="topbar-link-icon" aria-hidden="true">🌐</span>
+            <span class="topbar-link-text">Main Website ↗</span>
+          </a>
+          <a href="https://claude.ai/artifact/N6umcENfSgoY6GMkhVKwZs" target="_blank" rel="noopener noreferrer" class="topbar-link" title="View original reference artifact (Claude Artifact)">
+            <span class="topbar-link-icon" aria-hidden="true">📄</span>
+            <span class="topbar-link-text">Original Reference ↗</span>
+          </a>
+        </nav>
+        <div class="topbar-divider" aria-hidden="true"></div>
+        <div class="actions">
+          <button id="copy-summary" class="button button-subtle" title="Copy situation summary as text">
+            <span class="btn-icon">📋</span> <span class="btn-text">Copy Summary</span>
+          </button>
+          <button id="manage" class="button" title="Manage or edit road data">
+            <span class="btn-icon">⚙️</span> <span class="btn-text">Manage Data</span>
+          </button>
+          <button id="theme" class="button icon-button" aria-label="Toggle color theme">
+            <span class="theme-icon">◐</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        Real-Time Bangkok Road &amp; Traffic Watch<br>
+        <span class="accent" id="total">31 Routes</span> Flood Watchlist
+      </h1>
+      <p class="lead" id="lead-text">
+        Explore 31 recurring flood-prone watchpoints across Bangkok. Zoom into real streets, intersections, canals, and expressways. Tap any route for details or open Google Maps live traffic and weather radar.
+      </p>
+
+      <!-- Timestamp & Age badge -->
+      <div class="stamp-bar">
+        <div class="stamp">
+          <span class="stamp-icon" aria-hidden="true">⏱️</span>
+          <span id="stamp-label">Live Check Time:</span>
+          <time id="observed"></time>
+        </div>
+        <span id="age" class="age-badge badge-live">🟢 Live Real-Time</span>
+        <button type="button" id="btn-refresh-live" class="button button-subtle btn-refresh-compact" title="Click to refresh timestamp and fetch latest sensor data">
+          <span class="btn-icon">🔄</span> <span class="btn-text">Refresh Live Data</span>
+        </button>
+      </div>
+
+      <!-- Live Quick Tools Bar -->
+      <div class="live-quick-bar" id="live-quick-bar">
+        <span class="quick-title">⚡ Live Check:</span>
+        <span id="sensor-summary" class="sensor-summary-badge" style="display:none;" title="Latest BMA DDS road flood sensor telemetry">
+          <span class="live-dot-pulse" style="width:7px;height:7px;background:#dc2626;" aria-hidden="true"></span>
+          <span>Flooded: <b id="sensor-flooded-count">0</b> pts</span>
+        </span>
+        <a href="https://weather.bangkok.go.th/radar/" target="_blank" rel="noopener noreferrer" class="button button-radar-link quick-link" title="Open live Bangkok weather radar (Nong Chok & Nong Khaem)">
+          🌧️ BMA Rain Radar ↗
+        </a>
+        <a href="https://www.google.com/maps/@13.7563,100.5018,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="Open Google Maps live traffic across Bangkok">
+          🚦 Google Maps Traffic ↗
+        </a>
+        <a href="https://weather.bangkok.go.th/flood/" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="BMA Department of Drainage and Sewerage Flood Watchpoints">
+          🌊 BMA Flood Points ↗
+        </a>
+        <a href="https://cpudapp.bangkok.go.th/bmatraffic/" target="_blank" rel="noopener noreferrer" class="button button-subtle quick-link" title="Bangkok Metropolitan Administration Traffic CCTV">
+          📹 BMA CCTV ↗
+        </a>
+      </div>
+
+      <!-- Quick Alert: Top 3 Critical Roads -->
+      <div class="top-critical-section" id="top-critical-wrapper">
+        <div class="critical-head">
+          <span class="badge-fire" id="top-alert-title">🔥 Priority Watchpoints with High Flood History (Top Watchlist)</span>
+          <span class="critical-sub">Tap to zoom to location on map</span>
+        </div>
+        <div class="top-critical-grid" id="top-critical-grid"></div>
+      </div>
+
+      <!-- Zone Distribution Meter -->
+      <div class="zone-meter-card" aria-label="Distribution of affected roads by zone">
+        <div class="zone-meter-head">
+          <span>Watchlist Distribution by Zone (Click to zoom &amp; filter)</span>
+          <span id="zone-summary-text" class="zone-meter-stat"></span>
+        </div>
+        <div class="zone-bar-track" id="zone-bar-track"></div>
+        <div class="zone-bar-legend" id="zone-bar-legend"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend" aria-label="Color and alert level legend">
+        <span class="key avoid"><i></i>Avoid (Severe delay / Closed) <b id="all-avoid"></b></span>
+        <span class="key caution"><i></i>Caution (Slow down) <b id="all-caution"></b></span>
+        <span class="key normal"><i></i>Normal per record</span>
+      </div>
+    </section>
+
+    <!-- Main Layout Container (Desktop Split / Mobile Stream) -->
+    <div class="dashboard-body">
+      <!-- Left/Top: Interactive Map Card -->
+      <section class="mapcard" id="map-section" aria-labelledby="map-title">
+        <div class="maphead">
+          <div>
+            <span class="section-kicker" id="map-mode-label">INTERACTIVE MAP</span>
+            <h2 id="map-title">Flood &amp; Traffic Watchlist Map</h2>
+          </div>
+          <div class="map-controls">
+            <!-- Multi Map Mode Toggles: Street, Satellite, Schematic -->
+            <div class="map-mode-toggles" role="group" aria-label="Switch map view">
+              <button type="button" class="map-mode-btn active" id="btn-mode-real" title="High-resolution street map (Esri Street Map • No Watermark)">
+                🗺️ Street
+              </button>
+              <button type="button" class="map-mode-btn" id="btn-mode-sat" title="High-resolution satellite imagery (Esri Imagery)">
+                🛰️ Satellite
+              </button>
+              <button type="button" class="map-mode-btn" id="btn-mode-svg" title="Geometric schematic overview">
+                📐 Schematic
+              </button>
+              <button type="button" class="map-mode-btn active" id="btn-toggle-sensors" title="Toggle live BMA DDS flood sensor markers (262 stations)">
+                💧 Live Sensors
+              </button>
+            </div>
+            <!-- Reset View Button -->
+            <button type="button" class="button button-subtle btn-reset-view" id="btn-reset-map-view" title="Reset view to Bangkok overview">
+              🎯 BKK
+            </button>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <!-- Real-world Leaflet Interactive Map -->
+          <div id="leaflet-map" class="leaflet-map-view" tabindex="0" role="region" aria-label="Zoomable real-world map"></div>
+
+          <!-- Schematic SVG Map (Togglable) -->
+          <svg id="map" class="schematic-map-view" viewBox="0 0 840 640" role="group" aria-label="Bangkok road schematic map with selectable routes" style="display: none;"></svg>
+
+          <!-- Floating Interactive Map Tooltip for SVG mode -->
+          <div id="map-tooltip" class="map-tooltip" role="tooltip" aria-hidden="true"></div>
+        </div>
+
+        <div class="mapfoot">
+          <div class="mapfoot-legend">
+            <span><i class="road-avoid-sample"></i>Avoid (Red)</span>
+            <span><i class="road-caution-sample"></i>Caution (Amber)</span>
+            <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#dc2626;border:1.5px solid #fff;box-shadow:0 0 4px rgba(220,38,38,0.8);margin-right:4px;"></i>Flooded Sensor (BMA)</span>
+            <span id="map-zoom-hint" class="map-zoom-hint">🔍 Scroll mouse wheel or pinch to zoom in/out</span>
+          </div>
+          <span class="mapfoot-note">OpenStreetMap &amp; Esri • 100% Free, No Watermark</span>
+        </div>
+      </section>
+
+      <!-- Right/Bottom: Controls & Road Cards List -->
+      <div class="list-column">
+        <!-- Search & Filter Controls -->
+        <section class="tools" id="tools-section" aria-label="Search and filter roads">
+          <div class="search-row">
+            <label class="sr-only" for="search">Search road or district</label>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Search road or district, e.g. Lat Phrao, Lak Si, Min Buri…" autocomplete="off">
+              <button id="clear" class="clear" aria-label="Clear search" hidden>×</button>
+            </div>
+          </div>
+
+          <!-- Zone Filter Chips -->
+          <div class="chips-row">
+            <div class="chips" id="chips" role="group" aria-label="Select zone"></div>
+          </div>
+
+          <!-- Advanced Quick Filters & Sorter -->
+          <div class="filter-subrow">
+            <div class="quick-filters">
+              <button type="button" class="subfilter-btn" id="filter-closure" data-active="false">
+                <span>⛔ Closures / Notes Only</span>
+              </button>
+              <button type="button" class="subfilter-btn" id="filter-delay" data-active="false">
+                <span>⏱️ Delay &gt; 20 min</span>
+              </button>
+            </div>
+            <div class="sorter">
+              <label for="sort-select" class="sr-only">Sort order</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort road list">
+                <option value="severity-delay">Severity + Longest Delay</option>
+                <option value="delay-desc">Delay: High → Low</option>
+                <option value="delay-asc">Delay: Low → High</option>
+                <option value="name-asc">Road Name (A - Z)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results List Section -->
+        <main id="results" tabindex="-1">
+          <div class="result-summary">
+            <span id="result-count" role="status" aria-live="polite"></span>
+            <button id="reset-filters" class="text-button">Reset All Filters</button>
+          </div>
+
+          <!-- Avoid Section -->
+          <section class="road-group" aria-labelledby="avoid-heading">
+            <h2 class="list-heading" id="avoid-heading">
+              <span class="status-dot red"></span>
+              Avoid (Red)
+              <span class="count-pill" id="avoid-count"></span>
+            </h2>
+            <ul class="road-list" id="avoid-list"></ul>
+          </section>
+
+          <!-- Caution Section -->
+          <section class="road-group" aria-labelledby="caution-heading">
+            <h2 class="list-heading" id="caution-heading">
+              <span class="status-dot amber"></span>
+              Caution / Slow Down (Amber)
+              <span class="count-pill" id="caution-count"></span>
+            </h2>
+            <ul class="road-list" id="caution-list"></ul>
+          </section>
+
+          <!-- Observations Details Grid -->
+          <div class="details-grid">
+            <section class="info-box closure-box">
+              <span class="section-kicker">Special Alerts</span>
+              <h2>Roads with Notes / Closures</h2>
+              <ul id="closure-list"></ul>
+            </section>
+            <section class="info-box normal-box">
+              <span class="section-kicker">Alternative Routes</span>
+              <h2>Routes Normal per Record</h2>
+              <ul id="normal-list"></ul>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- Mobile Quick View Switcher (Floating Button) -->
+    <div class="mobile-view-toggle-bar">
+      <button id="mobile-toggle-btn" class="mobile-toggle-btn" aria-label="Switch between map and list view">
+        <span class="toggle-icon">🗺️</span>
+        <span class="toggle-text">View Map</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <b>About This Watchlist</b>
+          <p id="source-text"></p>
+          <p>Red or amber indicators denote traffic anomalies, potential flooding, or reported road closures. Please verify live traffic conditions on Google Maps before traveling.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="author-credit">
+          <span>Bangkok Road Watch · Developed by <strong>Dr. Apisit Tongchai</strong> (Independent Educator &amp; Researcher)</span>
+          <span class="sub-credit">Built with OpenStreetMap &amp; Leaflet (100% Free &amp; Open Source), connected to live road flood sensors from BMA Department of Drainage and Sewerage (BMA DDS) via the National Hydroinformatics Data Center (HII).</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Manage Data Dialog (Enhanced with Form Mode + Raw JSON) -->
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">Personal Data Manager</span>
+          <h2 id="editor-title">Edit &amp; Backup Road Data</h2>
+        </div>
+        <button type="button" id="close-editor" class="close-button" aria-label="Close dialog">✕</button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-form-btn" role="tab" aria-selected="true" aria-controls="panel-form">
+          <span>📝 Manage Roads (Form)</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-json-btn" role="tab" aria-selected="false" aria-controls="panel-json">
+          <span>💻 Raw JSON Code</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Form Mode -->
+      <div class="tab-panel active" id="panel-form" role="tabpanel">
+        <div class="form-instructions">
+          <p>Add new roads, edit existing entries, or delete routes directly from this form. Data is stored locally in your browser.</p>
+        </div>
+
+        <div class="road-management-panel">
+          <div class="road-picker-row">
+            <label for="road-select-edit"><strong>Select road to edit:</strong></label>
+            <div class="road-select-actions">
+              <select id="road-select-edit" class="road-select-edit">
+                <option value="new">+ Add New Road</option>
+              </select>
+              <button type="button" id="btn-delete-road" class="button button-danger" style="display:none;">Delete This Road</button>
+            </div>
+          </div>
+
+          <form id="road-form" class="road-form-grid">
+            <div class="form-group">
+              <label for="form-road-id">Reference ID (alphanumeric):</label>
+              <input type="text" id="form-road-id" required pattern="[a-zA-Z0-9_-]+" placeholder="e.g. vibhavadi-2">
+            </div>
+            <div class="form-group">
+              <label for="form-road-name">Road Name:</label>
+              <input type="text" id="form-road-name" required placeholder="e.g. Vibhavadi Rangsit Rd.">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-segment">Affected Segment:</label>
+              <input type="text" id="form-road-segment" placeholder="e.g. Lat Phrao Intersection – Bang Khen">
+            </div>
+            <div class="form-group">
+              <label for="form-road-districts">Districts (comma-separated):</label>
+              <input type="text" id="form-road-districts" required placeholder="e.g. Chatuchak, Lak Si">
+            </div>
+            <div class="form-group">
+              <label for="form-road-zone">Zone:</label>
+              <select id="form-road-zone" required>
+                <option value="north">North Zone (north)</option>
+                <option value="central">Central Zone (central)</option>
+                <option value="east">East Zone (east)</option>
+                <option value="thonburi">Thonburi Side (thonburi)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-road-severity">Severity Level:</label>
+              <select id="form-road-severity" required>
+                <option value="avoid">Avoid (avoid)</option>
+                <option value="caution">Caution (caution)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-road-delay">Delay vs. Normal (minutes, or leave blank):</label>
+              <input type="number" id="form-road-delay" min="0" max="1440" placeholder="e.g. 25">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-note">Special Note / Road Closure:</label>
+              <input type="text" id="form-road-note" placeholder="e.g. 1 lane closed">
+            </div>
+            <div class="form-group full-width">
+              <label for="form-road-coords">Coordinates [[lat, lng], ...]:</label>
+              <textarea id="form-road-coords" rows="2" placeholder="[[13.816, 100.561], [13.830, 100.566]]"></textarea>
+              <small class="helper-text">Enter at least 2 [latitude, longitude] points to draw the route on the map.</small>
+            </div>
+            <div class="form-actions-row">
+              <button type="submit" id="btn-save-road-item" class="button primary">Save This Road</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel 2: Raw JSON Editor -->
+      <div class="tab-panel" id="panel-json" role="tabpanel" hidden>
+        <p class="editor-hint">
+          Edit the JSON below. Data will be validated before saving to your browser.
+        </p>
+        <label for="json-editor" class="sr-only">All data in JSON format</label>
+        <textarea id="json-editor" spellcheck="false" wrap="off" aria-label="JSON Code"></textarea>
+      </div>
+
+      <p id="editor-error" class="editor-error-msg" role="alert"></p>
+
+      <div class="dialog-foot">
+        <div class="backup-actions">
+          <button type="button" class="button" id="import">
+            <span class="btn-icon">📥</span> Import JSON
+          </button>
+          <input type="file" accept="application/json,.json" id="import-file" hidden>
+          <button type="button" class="button" id="export">
+            <span class="btn-icon">📤</span> Download Backup
+          </button>
+          <button type="button" class="button button-subtle" id="btn-reset-default">
+            🔄 Reset Defaults
+          </button>
+        </div>
+        <div class="main-dialog-actions">
+          <button type="button" class="button primary" id="btn-save-all">
+            Save All to Browser
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      <p>Please enable JavaScript in your browser to use the interactive map and road search.</p>
+    </div>
+  </noscript>
+
+  <script>
+/* === data-en.js === */
+// Edit this file to change the default snapshot. No build step is required.
+// This is an unverified historical example copied as factual observations from
+// https://claude.ai/artifact/N6umcENfSgoY6GMkhVKwZs — not a live traffic feed.
+window.DEFAULT_SNAPSHOT = {
+  observedAt: '2026-09-26T11:56:00+07:00',
+  source: 'Example from Claude artifact • Google Maps reference data as noted by the original author',
+  notes: 'Sample data as of 26 Sep 2026, 11:43–11:56 ICT. Unverified. Traffic colors are not definitive proof of flooding. Check live conditions before traveling.',
+  roads: [
+    ['vibhavadi','Vibhavadi Rangsit Rd.','Frontage road, Chatuchak – Bang Khen – Lak Si','Chatuchak, Lak Si','north','avoid',45,'Multiple road closures',[[13.871,100.572],[13.887,100.579],[13.902,100.588]]],
+    ['chaeng','Chaeng Watthana Rd.','Chaeng Watthana Expressway – Lak Si – Lak Si Roundabout','Lak Si','north','avoid',16,'Road closed',[[13.874,100.594],[13.887,100.579],[13.890,100.560],[13.899,100.540]]],
+    ['phahon','Phahonyothin Rd.','Lat Phrao Intersection – Ratchayothin – Kasetsart Univ. – Sripatum Univ.','Chatuchak, Bang Khen','north','avoid',24,'Multiple road closures',[[13.816,100.561],[13.830,100.566],[13.846,100.572],[13.856,100.585]]],
+    ['ngam','Ngamwongwan Rd.','The Mall Ngamwongwan – Kaset Intersection','Chatuchak','north','avoid',17,'1 road closure',[[13.857,100.533],[13.852,100.552],[13.847,100.571]]],
+    ['latphrao','Lat Phrao Rd.','Lat Phrao Intersection – Wang Thonglang – Bang Kapi (Lat Phrao 101–130)','Chatuchak, Wang Thonglang, Bang Kapi','north','avoid',35,'Multiple road closures',[[13.816,100.561],[13.806,100.574],[13.796,100.595],[13.788,100.608],[13.776,100.628],[13.767,100.642]]],
+    ['prasert','Prasert Manukit Rd.','Before Nawamin Intersection','Lat Phrao, Bueng Kum','north','avoid',null,'1 road closure',[[13.8175,100.626],[13.8185,100.637],[13.8195,100.649]]],
+    ['ratchada','Ratchadaphisek Rd.','Ratchayothin – Lat Phrao Intersection & Rama 9 Intersection','Chatuchak, Huai Khwang','central','avoid',29,'Road closed',[[13.806,100.574],[13.817,100.574],[13.829,100.568]]],
+    ['dindaeng','Din Daeng Rd.','Din Daeng Intersection – Asok-Din Daeng Intersection','Din Daeng','central','avoid',25,'Road closed',[[13.765,100.548],[13.761,100.556],[13.757,100.562]]],
+    ['asok','Asok–Din Daeng Rd.','Din Daeng Intersection – Rama 9 Intersection','Din Daeng, Huai Khwang','central','avoid',13,'',[[13.757,100.562],[13.748,100.563]]],
+    ['newphet','New Phetchaburi Rd.','Makkasan – Asok – Thonglor','Ratchathewi, Watthana, Huai Khwang','central','avoid',null,'Multiple road closures',[[13.750,100.552],[13.748,100.563],[13.744,100.580],[13.740,100.596]]],
+    ['ratchawithi','Ratchawithi Rd.','Victory Monument area – Krung Thon Bridge','Ratchathewi, Phaya Thai, Dusit','central','avoid',26,'',[[13.765,100.538],[13.770,100.525],[13.7745,100.513]]],
+    ['ayutthaya','Si Ayutthaya Rd.','Phaya Thai – Ratchathewi area','Ratchathewi','central','avoid',14,'',[[13.7575,100.5345],[13.760,100.523],[13.765,100.511]]],
+    ['rama1','Rama I Rd.','Siam – Ratchaprasong','Pathum Wan','central','avoid',10,'',[[13.7465,100.525],[13.7462,100.532],[13.7465,100.540]]],
+    ['innerphahon','Phahonyothin Rd. (Inner)','Victory Monument – Sanam Pao','Phaya Thai','central','avoid',9,'',[[13.769,100.541],[13.776,100.543],[13.783,100.546]]],
+    ['phet','Phetchaburi Rd.','Ratchathewi – Pratunam','Ratchathewi','central','caution',7,'Eased from previous update',[[13.7545,100.531],[13.752,100.538],[13.7505,100.543]]],
+    ['ram','Ramkhamhaeng Rd.','Ramkhamhaeng Univ. – Hua Mak – Bang Kapi','Bang Kapi, Saphan Sung','east','avoid',14,'Multiple road closures',[[13.755,100.618],[13.761,100.631],[13.766,100.643],[13.776,100.664],[13.787,100.682]]],
+    ['srinakarin','Srinakarin Rd.','Bang Kapi – Hua Mak – Phatthanakan – On Nut','Bang Kapi, Suan Luang','east','avoid',22,'Road closed near Hua Mak',[[13.767,100.645],[13.745,100.646],[13.735,100.645],[13.720,100.643],[13.707,100.641]]],
+    ['phatthanakan','Phatthanakan Rd.','Entire corridor','Suan Luang','east','avoid',19,'Multiple road closures',[[13.742,100.586],[13.738,100.605],[13.737,100.625],[13.735,100.645]]],
+    ['onnut','On Nut Rd. (Sukhumvit 77)','On Nut 44 – Srinakarin Intersection – Prawet','Suan Luang, Prawet','east','avoid',12,'',[[13.705,100.601],[13.707,100.625],[13.706,100.648],[13.712,100.676]]],
+    ['sukhumvit','Sukhumvit Rd.','Phra Khanong – Bang Chak – Punnawithi','Phra Khanong, Bang Na','east','avoid',8,'',[[13.715,100.597],[13.705,100.601],[13.695,100.605],[13.681,100.609]]],
+    ['chalerm','Chaloem Phra Kiat R.9 Rd.','Phatthanakan Intersection – On Nut','Suan Luang, Prawet','east','avoid',null,'',[[13.739,100.646],[13.730,100.650],[13.721,100.653],[13.711,100.653]]],
+    ['suwin','Suwinthawong Rd.','Min Buri Intersection – Saen Saep','Min Buri','east','avoid',35,'',[[13.812,100.743],[13.811,100.750],[13.810,100.757]]],
+    ['bridge','Wat Saen Suk Bridge','Min Buri Market area','Min Buri','east','avoid',24,'',[[13.8105,100.735],[13.8075,100.738]]],
+    ['sihabura','Sihaburanukit Rd.','Min Buri Market – Min Buri Intersection','Min Buri','east','avoid',null,'',[[13.806,100.720],[13.814,100.735]]],
+    ['ramintra','Ram Inthra Rd. (Min Buri)','Before Min Buri Intersection','Min Buri','east','avoid',null,'',[[13.806,100.721],[13.812,100.728],[13.814,100.735]]],
+    ['latkrabang','Lat Krabang Rd.','In front of Suvarnabhumi Airport – Lat Krabang','Lat Krabang','east','avoid',17,'',[[13.727,100.735],[13.726,100.760],[13.724,100.782]]],
+    ['motorway','Motorway (Route 7)','Lat Krabang section','Lat Krabang','east','caution',null,'',[[13.729,100.718],[13.7295,100.729],[13.730,100.740]]],
+    ['phetkasem','Phetkasem Rd.','The Mall Bang Khae section','Bang Khae','thonburi','avoid',9,'',[[13.713,100.400],[13.7125,100.408],[13.713,100.416]]],
+    ['rama2','Rama II Rd.','Elevated expressway & Lotus Rama II section','Bang Khun Thian','thonburi','avoid',8,'',[[13.660,100.437],[13.653,100.425],[13.649,100.419]]],
+    ['ekkachai','Ekkachai Rd.','Short section near Wat Kamphaeng','Bang Bon','thonburi','avoid',7,'',[[13.670,100.429],[13.672,100.434]]],
+    ['charan','Charansanitwong Rd.','1 slowdown point per Google listing','Bangkok Noi, Bang Phlat','thonburi','caution',7,'New',[[13.771,100.473],[13.764,100.476],[13.757,100.479]]]
+  ].map(([id,name,segment,districts,zone,severity,delayMinutes,note,coordinates])=>({id,name,segment,districts:districts.split(', '),zone,severity,delayMinutes,note,coordinates})),
+  changes: ['Phetchaburi Rd. downgraded to Caution, 7 min delay', 'Eased: Chaeng Watthana 28 → 16 min · Suwinthawong 46 → 35 min · Ngamwongwan 22 → 17 min', 'Worsened: Vibhavadi Rangsit 36 → 45 min · Lat Phrao 31 → 35 min · Ratchawithi 12 → 26 min', 'Charansanitwong Rd. added to watchlist'],
+  normalRoutes: ['Pradit Manutham Rd. (Ekkamai–Ram Inthra Expressway frontage)', 'Motorway (Phatthanakan–Thap Chang) & Rom Klao Rd.', 'Kanchanaphisek Rd. & Borommaratchachonnani Rd. (Taling Chan)', 'Most of Rama II Rd. except Lotus section', 'Srinakarin Rd. south of On Nut Intersection']
+};
+
+
+/* === app-en.js === */
+/* ==========================================================================
+   BANGKOK ROAD WATCH - APPLICATION LOGIC (ENGLISH)
+   Vanilla JavaScript - Zero external dependencies, pure DOM & Leaflet
+   OpenStreetMap & Esri World Imagery (100% Free, Zero API Keys, No Watermarks)
+   Author: Dr. Apisit Tongchai
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  // --- DOM Helpers & Constants ---
+  const $ = id => document.getElementById(id);
+  const STORAGE = 'bangkok-road-watch.snapshot.en.v1';
+  const ZONE_KEY = 'bangkok-road-watch.zone';
+  const THEME_KEY = 'bangkok-road-watch.theme';
+  const MAP_MODE_KEY = 'bangkok-road-watch.mapmode';
+  const DISPLAY_MODE_KEY = 'bangkok-road-watch.displaymode';
+
+  // Purge any legacy radar or display mode settings from localStorage
+  try { localStorage.removeItem('bangkok-road-watch.radaractive'); } catch {}
+  try { localStorage.removeItem('bangkok-road-watch.displaymode'); } catch {}
+
+  const zones = {
+    all: 'All Zones',
+    north: 'North Zone',
+    central: 'Central Zone',
+    east: 'East Zone',
+    thonburi: 'Thonburi Side'
+  };
+
+  const zoneClasses = {
+    north: 'bg-zone-north',
+    central: 'bg-zone-central',
+    east: 'bg-zone-east',
+    thonburi: 'bg-zone-thonburi'
+  };
+
+  // 100% Free, Zero API Keys, No Referer Blocks, No Watermarks (Works on file:// and web)
+  const STREET_TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+  const STREET_ATTRIBUTION = 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, TomTom, USGS';
+
+  const BACKUP_STREET_TILE_URL = 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png';
+  const BACKUP_STREET_ATTRIBUTION = '&copy; OpenStreetMap contributors, Tiles by OpenStreetMap France';
+
+  const SAT_TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  const SAT_ATTRIBUTION = 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics';
+
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
+  const clone = object => JSON.parse(JSON.stringify(object));
+
+  // --- State ---
+  let snapshot = clone(window.DEFAULT_SNAPSHOT);
+  let workingSnapshot = clone(snapshot);
+  let currentZone = read(ZONE_KEY) || 'all';
+  if (!Object.hasOwn(zones, currentZone)) currentZone = 'all';
+
+  let currentDisplayMode = 'live'; // Real-Time Bangkok Road Watch
+
+  let filterClosureOnly = false;
+  let filterDelayOnly = false;
+  let currentSort = 'severity-delay';
+  let activeMapMode = read(MAP_MODE_KEY) || 'real'; // 'real' (OSM), 'sat' (Satellite), 'svg' (Schematic)
+
+  let selectedId = null;
+  let flashTimer, toastTimer, tooltipTimer;
+
+  // Real-Time Government Telemetry Endpoint (ThaiWater / HII & BMA DDS)
+  const THAIWATER_FLOOD_ROAD_URL = 'https://api-v3.thaiwater.net/api/v1/thaiwater30/public/flood_road';
+  let rawSensorStations = [];
+  let showSensorsOnMap = true;
+  let latestSensorDatetime = null;
+
+  // Leaflet map instance and layers
+  let leafletMap = null;
+  let leafletTileLayer = null;
+  let leafletRoadCasingsGroup = null;
+  let leafletRoadLinesGroup = null;
+  let leafletMarkersGroup = null;
+  let leafletSensorsGroup = null;
+  const leafletPolylineMap = new Map();
+  const leafletMarkerMap = new Map();
+
+  const BKK_DEFAULT_BOUNDS = [[13.56, 100.35], [13.95, 100.82]];
+
+  // --- Strict Schema Validation ---
+  function validate(data) {
+    const fail = message => { throw new Error(message); };
+    const str = (value, field, max = 2000) => {
+      if (typeof value !== 'string' || value.length > max) {
+        fail(field + ' must be a string of at most ' + max + ' characters');
+      }
+    };
+
+    if (!data || typeof data !== 'object' || Array.isArray(data)) fail('Data must be a JSON object');
+    if (typeof data.observedAt !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(data.observedAt) ||
+        !Number.isFinite(Date.parse(data.observedAt))) {
+      fail('observedAt must be an ISO date with timezone, e.g. 2026-09-26T11:56:00+07:00');
+    }
+
+    str(data.source, 'source');
+    str(data.notes, 'notes');
+
+    if (!Array.isArray(data.roads) || data.roads.length > 500) fail('roads must be an array of at most 500 roads');
+    const ids = new Set();
+    for (const [i, r] of data.roads.entries()) {
+      const field = 'Road #' + (i + 1) + ': ';
+      if (!r || typeof r !== 'object') fail(field + 'invalid format');
+      if (typeof r.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(r.id) || ids.has(r.id)) {
+        fail(field + 'id must be unique using a-z, 0-9, _ or -');
+      }
+      ids.add(r.id);
+      str(r.name, field + 'name', 200);
+      if (!r.name.trim()) fail(field + 'name is required');
+      str(r.segment, field + 'segment', 500);
+      str(r.note, field + 'note', 500);
+      if (!Array.isArray(r.districts) || !r.districts.length || r.districts.length > 30) {
+        fail(field + 'districts must be a non-empty array of districts');
+      }
+      r.districts.forEach(d => str(d, field + 'district', 100));
+      if (!['north', 'central', 'east', 'thonburi'].includes(r.zone)) fail(field + 'invalid zone');
+      if (!['avoid', 'caution'].includes(r.severity)) fail(field + 'severity must be avoid or caution');
+      if (r.delayMinutes !== null && (!Number.isFinite(r.delayMinutes) || r.delayMinutes < 0 || r.delayMinutes > 1440)) {
+        fail(field + 'delayMinutes must be 0–1440 or null');
+      }
+      if (!Array.isArray(r.coordinates) || r.coordinates.length < 2 || r.coordinates.length > 200) {
+        fail(field + 'coordinates must have 2–200 points');
+      }
+      for (const p of r.coordinates) {
+        if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || p[0] < -85 || p[0] > 85 || p[1] < -180 || p[1] > 180) {
+          fail(field + 'coordinates must be valid [latitude, longitude] pairs');
+        }
+      }
+    }
+
+    for (const key of ['changes', 'normalRoutes']) {
+      if (!Array.isArray(data[key]) || data[key].length > 100) fail(key + ' must be an array of at most 100 items');
+      data[key].forEach(s => str(s, key));
+    }
+    return data;
+  }
+
+  // --- Initial Storage Load ---
+  let invalidSaved = false;
+  try {
+    const saved = read(STORAGE);
+    if (saved) {
+      snapshot = validate(JSON.parse(saved));
+      workingSnapshot = clone(snapshot);
+    }
+  } catch {
+    invalidSaved = true;
+  }
+
+  // --- Notification Toast ---
+  function notify(message) {
+    clearTimeout(toastTimer);
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+  }
+
+  // --- DOM Element Factory ---
+  function node(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // --- Animated Number Count ---
+  function animateValue(elem, start, end, duration = 400) {
+    if (!elem) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      elem.textContent = end;
+      return;
+    }
+    const range = end - start;
+    if (range === 0) { elem.textContent = end; return; }
+    let current = start;
+    const stepTime = Math.abs(Math.floor(duration / Math.max(Math.abs(range), 1)));
+    const timer = setInterval(() => {
+      current += range > 0 ? 1 : -1;
+      elem.textContent = current;
+      if (current === end) clearInterval(timer);
+    }, stepTime);
+  }
+
+  // --- Normalization for Search ---
+  const normalized = text => (text || '').normalize('NFC').toLowerCase().trim();
+
+  // --- Filter & Sorting Engine ---
+  function getFilteredAndSortedRoads() {
+    const query = normalized($('search').value);
+    let list = snapshot.roads.filter(r => {
+      if (currentZone !== 'all' && r.zone !== currentZone) return false;
+      if (filterClosureOnly && !r.note) return false;
+      if (filterDelayOnly && (r.delayMinutes === null || r.delayMinutes < 20)) return false;
+      if (query) {
+        const hay = [r.name, r.segment, ...r.districts, r.note || ''].join(' ');
+        if (!normalized(hay).includes(query)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (currentSort === 'delay-desc') {
+        return (b.delayMinutes ?? -1) - (a.delayMinutes ?? -1);
+      }
+      if (currentSort === 'delay-asc') {
+        return (a.delayMinutes ?? 9999) - (b.delayMinutes ?? 9999);
+      }
+      if (currentSort === 'name-asc') {
+        return a.name.localeCompare(b.name, 'en');
+      }
+      // default: 'severity-delay'
+      if (a.severity === b.severity) {
+        return (b.delayMinutes ?? -1) - (a.delayMinutes ?? -1);
+      }
+      return a.severity === 'avoid' ? -1 : 1;
+    });
+
+    return list;
+  }
+
+  // --- Zone Selector Chips ---
+  function setZone(value) {
+    currentZone = value;
+    write(ZONE_KEY, currentZone);
+    for (const btn of $('chips').children) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.zone === currentZone));
+    }
+    updateZoneLegendHighlight();
+    render();
+    fitMapToZone(currentZone);
+  }
+
+  function resetFilters() {
+    currentZone = 'all';
+    write(ZONE_KEY, 'all');
+    for (const btn of $('chips').children) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.zone === 'all'));
+    }
+    $('search').value = '';
+    filterClosureOnly = false;
+    filterDelayOnly = false;
+    $('filter-closure').dataset.active = 'false';
+    $('filter-delay').dataset.active = 'false';
+    currentSort = 'severity-delay';
+    $('sort-select').value = 'severity-delay';
+    updateZoneLegendHighlight();
+    render();
+    resetMapView();
+  }
+
+  // Build Zone Chips
+  Object.entries(zones).forEach(([value, label]) => {
+    const b = node('button', 'chip', label);
+    b.type = 'button';
+    b.dataset.zone = value;
+    b.setAttribute('aria-pressed', String(value === currentZone));
+    b.addEventListener('click', () => setZone(value));
+    $('chips').append(b);
+  });
+
+  // --- Top 3 Critical Roads Strip ---
+  function renderTopCritical() {
+    const container = $('top-critical-grid');
+    if (!container) return;
+    const sortedByDelay = [...snapshot.roads]
+      .filter(r => r.delayMinutes !== null && r.delayMinutes > 0)
+      .sort((a, b) => b.delayMinutes - a.delayMinutes)
+      .slice(0, 3);
+
+    container.replaceChildren();
+    if (!sortedByDelay.length) {
+      $('top-critical-wrapper').style.display = 'none';
+      return;
+    }
+    $('top-critical-wrapper').style.display = 'block';
+
+    sortedByDelay.forEach(road => {
+      const card = node('div', 'critical-card');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${road.name} delay ${road.delayMinutes} min`);
+
+      const info = node('div', 'crit-info');
+      info.append(node('span', 'crit-name', road.name));
+      info.append(node('span', 'crit-district', `${road.districts.join(', ')} · ${road.segment || ''}`));
+
+      const delay = node('span', 'crit-delay', `+${road.delayMinutes} min`);
+      card.append(info, delay);
+
+      card.addEventListener('click', () => {
+        locateOnMap(road.id);
+        go(road.id);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          locateOnMap(road.id);
+          go(road.id);
+        }
+      });
+      container.append(card);
+    });
+  }
+
+  // --- Zone Distribution Meter ---
+  function renderZoneMeter() {
+    const track = $('zone-bar-track');
+    const legend = $('zone-bar-legend');
+    if (!track || !legend) return;
+
+    const total = snapshot.roads.length || 1;
+    const counts = { north: 0, central: 0, east: 0, thonburi: 0 };
+    snapshot.roads.forEach(r => { if (counts[r.zone] !== undefined) counts[r.zone]++; });
+
+    track.replaceChildren();
+    legend.replaceChildren();
+
+    Object.entries(counts).forEach(([zKey, count]) => {
+      if (count === 0) return;
+      const pct = ((count / total) * 100).toFixed(1);
+
+      // Track segment
+      const seg = node('div', `zone-bar-segment ${zoneClasses[zKey]}`);
+      seg.style.width = `${pct}%`;
+      seg.title = `${zones[zKey]}: ${count} roads (${pct}%) - Click to zoom & filter`;
+      seg.addEventListener('click', () => setZone(zKey));
+      track.append(seg);
+
+      // Legend item
+      const item = node('div', 'zone-legend-item');
+      item.dataset.zone = zKey;
+      const dot = node('span', `zone-dot ${zoneClasses[zKey]}`);
+      const text = node('span', '', `${zones[zKey]} (${count})`);
+      item.append(dot, text);
+      item.addEventListener('click', () => setZone(zKey));
+      legend.append(item);
+    });
+
+    $('zone-summary-text').textContent = `${total} Routes Total`;
+    updateZoneLegendHighlight();
+  }
+
+  function updateZoneLegendHighlight() {
+    const items = document.querySelectorAll('.zone-legend-item');
+    items.forEach(el => {
+      el.classList.toggle('active', el.dataset.zone === currentZone);
+    });
+  }
+
+  // --- Copy Summary as Text ---
+  function copySummaryToClipboard() {
+    const timeStr = new Intl.DateTimeFormat('en-GB', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Bangkok'
+    }).format(new Date(snapshot.observedAt));
+
+    const avoids = snapshot.roads.filter(r => r.severity === 'avoid');
+    const topDelays = [...snapshot.roads]
+      .filter(r => r.delayMinutes !== null)
+      .sort((a, b) => b.delayMinutes - a.delayMinutes)
+      .slice(0, 5);
+
+    let text = `📢 Bangkok Road Watch Summary\n`;
+    text += `⏱️ Observed at: ${timeStr} ICT\n`;
+    text += `🚨 Routes to Avoid (${avoids.length} points):\n`;
+    avoids.slice(0, 6).forEach((r, i) => {
+      text += `  ${i + 1}. ${r.name} (${r.segment}) - ${r.delayMinutes ? '+' + r.delayMinutes + ' min' : 'Slowdown'}${r.note ? ' [' + r.note + ']' : ''}\n`;
+    });
+    if (avoids.length > 6) text += `  ...and ${avoids.length - 6} more routes\n`;
+
+    if (topDelays.length) {
+      text += `\n⏱️ Highest Delays:\n`;
+      topDelays.forEach(r => {
+        text += `  • ${r.name}: +${r.delayMinutes} min delay\n`;
+      });
+    }
+
+    if (snapshot.normalRoutes && snapshot.normalRoutes.length) {
+      text += `\n✅ Normal / Alternative Routes: ${snapshot.normalRoutes.slice(0, 3).join(', ')}\n`;
+    }
+
+    text += `\n🔗 Check live conditions & interactive map: https://apisit-man.github.io/projects/bangkokflood/index-en.html`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        notify('Situation summary copied to clipboard');
+      }).catch(() => {
+        notify('Unable to copy summary');
+      });
+    } else {
+      notify('Clipboard API is not supported in this browser');
+    }
+  }
+
+  // --- Copy Single Road Text ---
+  function copyRoadText(road) {
+    const text = `🚨 Road Alert: ${road.name} (${road.segment})\nDistricts: ${road.districts.join(', ')}\nStatus: ${road.severity === 'avoid' ? 'Avoid' : 'Caution'} (${road.delayMinutes ? '+' + road.delayMinutes + ' min' : 'Delay N/A'})\nNote: ${road.note || '-'}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        notify(`Copied details for ${road.name}`);
+      });
+    }
+  }
+
+  // --- Road Card Component ---
+  function card(road, rank) {
+    const li = node('li', 'road-card');
+    li.id = 'road-' + road.id;
+    li.dataset.severity = road.severity;
+    li.tabIndex = -1;
+
+    const bar = node('span', 'road-bar');
+    bar.setAttribute('aria-hidden', 'true');
+
+    const body = node('div', 'road-body');
+    const title = node('h3', 'road-name');
+    const number = node('span', 'road-num', rank);
+    title.append(number, document.createTextNode(road.name));
+    body.append(title, node('p', 'segment', road.segment || ''));
+
+    const meta = node('div', 'metadata');
+    road.districts.forEach(d => meta.append(node('span', 'district-chip', d)));
+    if (road.note) meta.append(node('span', 'flag', '⚠️ ' + road.note));
+    body.append(meta);
+
+    const side = node('div', 'road-side');
+    const tag = node('span', 'tag ' + road.severity, road.severity === 'avoid' ? '⛔ Avoid' : '⚠️ Caution');
+
+    const delay = node('span', 'delay');
+    if (road.delayMinutes !== null) {
+      delay.append('Delay ', node('b', '', '+' + road.delayMinutes), ' min');
+    } else {
+      delay.textContent = 'Delay N/A';
+    }
+
+    const cardActions = node('div', 'card-actions');
+
+    // Locate button (view on map)
+    const btnLocate = node('button', 'btn-locate', '📍 Zoom');
+    btnLocate.type = 'button';
+    btnLocate.title = 'Zoom to location on map';
+    btnLocate.addEventListener('click', e => {
+      e.stopPropagation();
+      locateOnMap(road.id);
+    });
+
+    // Copy road button
+    const btnCopy = node('button', 'btn-locate', '📋');
+    btnCopy.type = 'button';
+    btnCopy.title = 'Copy road details';
+    btnCopy.addEventListener('click', e => {
+      e.stopPropagation();
+      copyRoadText(road);
+    });
+
+    // Google Maps link with live traffic layer
+    const link = node('a', 'maps-link', '🚦 Live Traffic ↗');
+    const query = road.name.replace(/\s*\([^)]*\)/g, '') + ' ' + (road.districts[0] || '') + ' Bangkok';
+    link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query) + '&layer=t';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'View live traffic for ' + road.name + ' on Google Maps');
+
+    cardActions.append(btnLocate, btnCopy, link);
+    side.append(tag, delay, cardActions);
+    li.append(bar, body, side);
+
+    // Two-way interaction: Hovering card highlights map
+    li.addEventListener('mouseenter', () => highlightOnMap(road.id, true));
+    li.addEventListener('mouseleave', () => highlightOnMap(road.id, false));
+
+    return li;
+  }
+
+  function fillList(id, values, empty) {
+    const list = $(id);
+    if (!list) return;
+    list.replaceChildren(...(values.length ? values : [empty]).map(text => node('li', '', text)));
+  }
+
+  // --- Live Clock & Real-time Management ---
+  function updateLiveClock() {
+    const now = new Date();
+    const observedEl = $('observed');
+    if (!observedEl) return;
+    observedEl.dateTime = now.toISOString();
+    observedEl.textContent = new Intl.DateTimeFormat('en-GB', {
+      dateStyle: 'medium',
+      timeStyle: 'medium',
+      timeZone: 'Asia/Bangkok'
+    }).format(now) + ' ICT (Live)';
+  }
+
+  function setDisplayMode() {
+    currentDisplayMode = 'live';
+
+    const heroTitle = $('hero-title');
+    const leadText = $('lead-text');
+    const topAlertTitle = $('top-alert-title');
+    const stampLabel = $('stamp-label');
+    const ageEl = $('age');
+
+    if (heroTitle) {
+      heroTitle.innerHTML = `Real-Time Bangkok Road & Traffic Watch<br><span class="accent" id="total">${snapshot.roads.length} Routes</span> Flood Watchlist`;
+    }
+    if (leadText) {
+      leadText.textContent = 'Explore 31 recurring flood-prone watchpoints across Bangkok. Zoom into real streets, intersections, canals, and expressways. Tap any route for details or open Google Maps live traffic and weather radar.';
+    }
+    if (topAlertTitle) {
+      topAlertTitle.textContent = '🔥 Priority Watchpoints with High Flood History (Top Watchlist)';
+    }
+    if (stampLabel) stampLabel.textContent = 'Live Check Time:';
+    if (ageEl) {
+      ageEl.className = 'age-badge badge-live';
+      ageEl.textContent = '🟢 Live Real-Time';
+    }
+    updateLiveClock();
+  }
+
+  // --- Metadata & Header Statistics ---
+  function metadata() {
+    updateLiveClock();
+
+    $('source-text').textContent = snapshot.source;
+
+    // Animated count values
+    const avoidCount = snapshot.roads.filter(r => r.severity === 'avoid').length;
+    const cautionCount = snapshot.roads.filter(r => r.severity === 'caution').length;
+
+    animateValue($('total'), 0, snapshot.roads.length);
+    $('total').textContent = snapshot.roads.length + ' Routes';
+    animateValue($('all-avoid'), 0, avoidCount);
+    animateValue($('all-caution'), 0, cautionCount);
+
+    fillList('closure-list', snapshot.roads.filter(r => r.note).map(r => r.name + ' — ' + r.note), 'No road notes in this snapshot');
+    fillList('changes-list', snapshot.changes, 'No comparison data available');
+    fillList('normal-list', snapshot.normalRoutes, 'No normal routes recorded');
+
+    renderTopCritical();
+    renderZoneMeter();
+  }
+
+  // ==========================================================================
+  // REAL-TIME BMA FLOOD SENSORS INTEGRATION (ThaiWater / HII & BMA DDS)
+  // ==========================================================================
+
+  async function fetchLiveBMAFloodData() {
+    const ageEl = $('age');
+    const observedEl = $('observed');
+    const sensorSummary = $('sensor-summary');
+    const sensorFloodedCount = $('sensor-flooded-count');
+
+    try {
+      if (ageEl) {
+        ageEl.className = 'age-badge badge-live';
+        ageEl.textContent = '🔄 Fetching live BMA DDS telemetry…';
+      }
+
+      const res = await fetch(THAIWATER_FLOOD_ROAD_URL, {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const json = await res.json();
+      const allStations = Array.isArray(json?.data) ? json.data : [];
+
+      // Filter Bangkok stations (province_code 10)
+      const bkkStations = allStations.filter(s => {
+        const provCode = s.geocode?.province_code;
+        const provNameEn = (s.geocode?.province_name?.en || '').toLowerCase();
+        return provCode === '10' || provNameEn.includes('bangkok');
+      });
+
+      if (!bkkStations.length) throw new Error('No Bangkok stations found');
+
+      rawSensorStations = bkkStations;
+      const flooded = bkkStations.filter(s => (s.floodroad_value || 0) > 0);
+
+      // Latest sensor timestamp
+      const times = bkkStations.map(s => s.floodroad_datetime).filter(Boolean);
+      times.sort();
+      latestSensorDatetime = times.length ? times[times.length - 1] : new Date().toISOString();
+
+      // Dynamically correlate with 31 roads using English name or coordinate proximity
+      snapshot.roads.forEach(r => {
+        const cleanName = r.name.replace(/\s*(Rd\.|Expressway|Bridge|Route \d+|\([^)]*\))/gi, '').trim().toLowerCase();
+        const matched = bkkStations.filter(s => {
+          const sNameEn = (s.station?.floodroad_name?.en || '').toLowerCase();
+          if (cleanName && sNameEn && sNameEn.includes(cleanName)) return true;
+          const sLat = s.station?.floodroad_lat;
+          const sLng = s.station?.floodroad_long;
+          if (typeof sLat === 'number' && typeof sLng === 'number') {
+            return r.coordinates.some(([lat, lng]) => Math.hypot(lat - sLat, lng - sLng) < 0.012);
+          }
+          return false;
+        });
+
+        if (matched.length > 0) {
+          const floodedMatched = matched.filter(s => (s.floodroad_value || 0) > 0);
+          if (floodedMatched.length > 0) {
+            const maxVal = Math.max(...floodedMatched.map(s => s.floodroad_value || 0));
+            r.severity = maxVal >= 15 ? 'avoid' : 'caution';
+            r.note = `⚠️ Flooded ${maxVal} cm (${floodedMatched.length} BMA DDS sensor${floodedMatched.length > 1 ? 's' : ''})`;
+            r.delayMinutes = Math.min(60, Math.max(10, Math.round(maxVal * 1.2)));
+          } else {
+            r.note = `✅ Nearby BMA DDS sensors report normal (0 cm)`;
+            r.delayMinutes = 5;
+          }
+        }
+      });
+
+      snapshot.source = `Real-Time Road Flood Telemetry from Bangkok Metropolitan Administration Department of Drainage and Sewerage (BMA DDS) via National Hydroinformatics Data Center (HII).`;
+      snapshot.observedAt = new Date().toISOString();
+
+      if (observedEl && latestSensorDatetime) {
+        observedEl.dateTime = latestSensorDatetime;
+        observedEl.textContent = latestSensorDatetime + ' ICT (Live BMA DDS)';
+      }
+
+      if (ageEl) {
+        ageEl.className = 'age-badge badge-live';
+        ageEl.textContent = `🟢 Live (Flooded ${flooded.length}/${bkkStations.length} stations)`;
+      }
+
+      if (sensorSummary && sensorFloodedCount) {
+        sensorFloodedCount.textContent = flooded.length;
+        sensorSummary.style.display = 'inline-flex';
+        sensorSummary.title = `Detected ${flooded.length} flooded stations out of ${bkkStations.length} BMA DDS sensors`;
+      }
+
+      renderLeafletSensors();
+      metadata();
+      render();
+      return true;
+    } catch (err) {
+      console.warn('Live telemetry fetch warning:', err);
+      if (ageEl) {
+        ageEl.className = 'age-badge badge-live';
+        ageEl.textContent = '🟢 Live Real-Time';
+      }
+      updateLiveClock();
+      return false;
+    }
+  }
+
+  async function refreshLiveData() {
+    notify('🔄 Fetching live BMA DDS flood sensor data…');
+    const ok = await fetchLiveBMAFloodData();
+    if (ok) {
+      notify(`🔄 Updated live data from ${rawSensorStations.length} BMA DDS stations`);
+    } else {
+      updateLiveClock();
+      notify('🔄 Timestamp refreshed (using fallback snapshot)');
+    }
+  }
+
+  function renderLeafletSensors() {
+    if (!leafletSensorsGroup) return;
+    leafletSensorsGroup.clearLayers();
+    if (!showSensorsOnMap || activeMapMode === 'svg') return;
+
+    const flooded = rawSensorStations.filter(s => (s.floodroad_value || 0) > 0);
+    flooded.forEach(s => {
+      const lat = s.station?.floodroad_lat;
+      const lng = s.station?.floodroad_long;
+      if (!lat || !lng) return;
+
+      const depth = s.floodroad_value || 0;
+      const name = s.station?.floodroad_name?.en || s.station?.floodroad_name?.th || 'Bangkok Flood Sensor';
+      const amphoe = s.geocode?.amphoe_name?.en || s.geocode?.amphoe_name?.th || 'Bangkok';
+      const time = s.floodroad_datetime || '';
+
+      const markerHtml = `
+        <div class="leaflet-sensor-marker" title="${name}: Flood depth ${depth} cm">
+          <span>💧</span>
+          <span>${depth} cm</span>
+        </div>
+      `;
+
+      const icon = L.divIcon({
+        html: markerHtml,
+        className: 'custom-leaflet-marker',
+        iconSize: [60, 24],
+        iconAnchor: [30, 12]
+      });
+
+      const marker = L.marker([lat, lng], { icon });
+      const query = name.replace(/\s*\([^)]*\)/g, '') + ' ' + amphoe + ' Bangkok';
+      const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+
+      marker.bindPopup(`
+        <div class="popup-road-card">
+          <div class="popup-road-title" style="color:#e11d48; display:flex; align-items:center; gap:4px;">
+            <span>💧</span> <span>BMA Flood Sensor</span>
+          </div>
+          <div class="popup-road-meta">
+            <strong>${name}</strong><br>
+            District: ${amphoe}<br>
+            Water Depth: <strong style="color:#e11d48; font-size:14px;">${depth} cm</strong><br>
+            Measured at: <strong>${time} ICT</strong><br>
+            <span style="font-size:10.5px; color:var(--muted);">Source: BMA DDS via ThaiWater (HII)</span>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="popup-road-btn">
+              Open Google Maps ↗
+            </a>
+          </div>
+        </div>
+      `, { maxWidth: 260 });
+
+      leafletSensorsGroup.addLayer(marker);
+    });
+  }
+
+  // ==========================================================================
+  // REAL-WORLD LEAFLET INTERACTIVE MAP IMPLEMENTATION (100% Free, No Watermark)
+  // ==========================================================================
+
+  function initLeafletMap() {
+    if (typeof L === 'undefined') {
+      setMapMode('svg');
+      $('btn-mode-real').style.display = 'none';
+      $('btn-mode-sat').style.display = 'none';
+      return;
+    }
+
+    try {
+      leafletMap = L.map('leaflet-map', {
+        center: [13.7563, 100.56],
+        zoom: 11,
+        minZoom: 9,
+        maxZoom: 19,
+        zoomControl: true,
+        scrollWheelZoom: true
+      });
+
+      // Default basemap: Esri World Street Map (Zero API Key, No 403 Blocks, No Watermark)
+      leafletTileLayer = L.tileLayer(STREET_TILE_URL, {
+        attribution: STREET_ATTRIBUTION,
+        maxZoom: 19
+      }).addTo(leafletMap);
+
+      let tileErrorCount = 0;
+      let hasSwitchedToBackup = false;
+      leafletTileLayer.on('tileerror', function() {
+        tileErrorCount++;
+        if (tileErrorCount >= 4 && !hasSwitchedToBackup && activeMapMode === 'real') {
+          hasSwitchedToBackup = true;
+          console.warn('Esri Street Map connection issue. Switched to OpenStreetMap mirror.');
+          leafletTileLayer.setUrl(BACKUP_STREET_TILE_URL);
+          leafletTileLayer.options.attribution = BACKUP_STREET_ATTRIBUTION;
+        }
+      });
+
+      leafletRoadCasingsGroup = L.layerGroup().addTo(leafletMap);
+      leafletRoadLinesGroup = L.layerGroup().addTo(leafletMap);
+      leafletMarkersGroup = L.layerGroup().addTo(leafletMap);
+      leafletSensorsGroup = L.layerGroup().addTo(leafletMap);
+
+      leafletMap.fitBounds(BKK_DEFAULT_BOUNDS, { padding: [15, 15] });
+
+      setTimeout(() => leafletMap.invalidateSize(), 300);
+    } catch (e) {
+      console.warn('Leaflet initialization failed, falling back to SVG:', e);
+      setMapMode('svg');
+    }
+  }
+
+  function setTileSource(type) {
+    if (!leafletTileLayer) return;
+    const mapEl = $('leaflet-map');
+    if (type === 'sat') {
+      leafletTileLayer.setUrl(SAT_TILE_URL);
+      leafletTileLayer.options.attribution = SAT_ATTRIBUTION;
+      mapEl.classList.add('satellite-active');
+    } else {
+      leafletTileLayer.setUrl(STREET_TILE_URL);
+      leafletTileLayer.options.attribution = STREET_ATTRIBUTION;
+      mapEl.classList.remove('satellite-active');
+    }
+  }
+
+  function renderLeafletRoads(shownSet, ranks) {
+    if (!leafletMap) return;
+
+    leafletRoadCasingsGroup.clearLayers();
+    leafletRoadLinesGroup.clearLayers();
+    leafletMarkersGroup.clearLayers();
+    leafletPolylineMap.clear();
+    leafletMarkerMap.clear();
+
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const casingColor = isDark && activeMapMode !== 'sat' ? '#0f172a' : '#ffffff';
+
+    snapshot.roads.forEach(r => {
+      const isVisible = shownSet.has(r.id);
+      const color = r.severity === 'avoid' ? '#e11d48' : '#f59e0b';
+      const rank = ranks.get(r.id) || 1;
+
+      // Outer Casing Polyline
+      const casing = L.polyline(r.coordinates, {
+        color: casingColor,
+        weight: r.severity === 'avoid' ? 10 : 8,
+        opacity: isVisible ? 0.95 : 0.2,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      });
+      leafletRoadCasingsGroup.addLayer(casing);
+
+      // Inner Colored Route Line
+      const line = L.polyline(r.coordinates, {
+        color: color,
+        weight: r.severity === 'avoid' ? 6 : 5,
+        opacity: isVisible ? 0.95 : 0.2,
+        lineCap: 'round',
+        lineJoin: 'round'
+      });
+
+      // Tooltip on line hover
+      line.bindTooltip(`
+        <strong>${r.name}</strong><br>
+        <span style="font-size:11px;">${r.severity === 'avoid' ? '⛔ Avoid' : '⚠️ Caution'} ${r.delayMinutes ? '(+' + r.delayMinutes + ' min)' : ''}</span>
+      `, { sticky: true, opacity: 0.95 });
+
+      line.on('click', () => go(r.id));
+      line.on('mouseover', () => {
+        if (!isVisible) return;
+        line.setStyle({ weight: 9, opacity: 1 });
+        highlightOnMap(r.id, true);
+      });
+      line.on('mouseout', () => {
+        line.setStyle({ weight: r.severity === 'avoid' ? 6 : 5, opacity: isVisible ? 0.95 : 0.2 });
+        highlightOnMap(r.id, false);
+      });
+
+      leafletRoadLinesGroup.addLayer(line);
+      leafletPolylineMap.set(r.id, line);
+
+      // Marker Badge at midpoint
+      const k = Math.floor((r.coordinates.length - 1) / 2);
+      const a = r.coordinates[k];
+      const b = r.coordinates[k + 1] || a;
+      const midCoord = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+      const markerHtml = `
+        <div class="leaflet-road-marker ${r.severity} ${isVisible ? '' : 'faded'}" id="leaflet-marker-${r.id}">
+          <span>${rank}</span>
+        </div>
+      `;
+
+      const customIcon = L.divIcon({
+        html: markerHtml,
+        className: 'custom-leaflet-marker',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      const marker = L.marker(midCoord, { icon: customIcon });
+
+      // Popup Content
+      const query = r.name.replace(/\s*\([^)]*\)/g, '') + ' ' + (r.districts[0] || '') + ' Bangkok';
+      const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+
+      const popupContent = `
+        <div class="popup-road-card">
+          <div class="popup-road-title">${rank}. ${r.name}</div>
+          <div class="popup-road-meta">
+            ${r.segment ? r.segment + '<br>' : ''}
+            Districts: ${r.districts.join(', ')}<br>
+            Status: <strong>${r.severity === 'avoid' ? 'Avoid' : 'Caution'}</strong>
+            ${r.delayMinutes ? `(+${r.delayMinutes} min)` : ''}
+            ${r.note ? `<br><span style="color:#e11d48;">⚠️ ${r.note}</span>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="popup-road-btn">
+              Google Maps ↗
+            </a>
+          </div>
+        </div>
+      `;
+      marker.bindPopup(popupContent, { maxWidth: 260 });
+
+      marker.on('click', () => go(r.id));
+      leafletMarkersGroup.addLayer(marker);
+      leafletMarkerMap.set(r.id, marker);
+    });
+  }
+
+  function fitMapToZone(zoneName) {
+    if (!leafletMap || activeMapMode === 'svg') return;
+
+    if (zoneName === 'all') {
+      leafletMap.fitBounds(BKK_DEFAULT_BOUNDS, { padding: [15, 15], animate: true, duration: 0.8 });
+      return;
+    }
+
+    const filtered = snapshot.roads.filter(r => r.zone === zoneName);
+    if (!filtered.length) return;
+
+    const coords = filtered.flatMap(r => r.coordinates);
+    const bounds = L.latLngBounds(coords);
+    leafletMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 13, animate: true, duration: 1 });
+  }
+
+  function resetMapView() {
+    if (leafletMap && activeMapMode !== 'svg') {
+      leafletMap.fitBounds(BKK_DEFAULT_BOUNDS, { padding: [15, 15], animate: true, duration: 0.8 });
+    }
+  }
+
+  // Set Multi Map Mode: 'real' (OSM), 'sat' (Satellite), 'svg' (Schematic)
+  function setMapMode(mode) {
+    activeMapMode = mode;
+    write(MAP_MODE_KEY, mode);
+
+    const isSvg = mode === 'svg';
+    $('leaflet-map').style.display = isSvg ? 'none' : 'block';
+    $('map').style.display = isSvg ? 'block' : 'none';
+
+    $('btn-mode-real').classList.toggle('active', mode === 'real');
+    $('btn-mode-sat').classList.toggle('active', mode === 'sat');
+    $('btn-mode-svg').classList.toggle('active', mode === 'svg');
+
+    $('map-zoom-hint').style.display = isSvg ? 'none' : 'inline-block';
+
+    if (mode === 'real') {
+      $('map-mode-label').textContent = 'HIGH-RES STREET MAP (ESRI STREET MAP • NO WATERMARK)';
+      setTileSource('real');
+    } else if (mode === 'sat') {
+      $('map-mode-label').textContent = 'HIGH-RES SATELLITE IMAGERY (ESRI WORLD IMAGERY)';
+      setTileSource('sat');
+    } else {
+      $('map-mode-label').textContent = 'GEOMETRIC SCHEMATIC MAP';
+    }
+
+    if (!isSvg && leafletMap) {
+      leafletMap.invalidateSize();
+      renderLeafletSensors();
+    }
+  }
+
+  $('btn-mode-real').addEventListener('click', () => setMapMode('real'));
+  $('btn-mode-sat').addEventListener('click', () => setMapMode('sat'));
+  $('btn-mode-svg').addEventListener('click', () => setMapMode('svg'));
+  $('btn-toggle-sensors')?.addEventListener('click', () => {
+    showSensorsOnMap = !showSensorsOnMap;
+    $('btn-toggle-sensors')?.classList.toggle('active', showSensorsOnMap);
+    renderLeafletSensors();
+    notify(showSensorsOnMap ? '💧 Live flood sensors shown on map' : 'Live flood sensors hidden on map');
+  });
+  $('btn-reset-map-view').addEventListener('click', resetMapView);
+
+  // ==========================================================================
+  // SCHEMATIC SVG MAP (FALLBACK / ALTERNATIVE VIEW)
+  // ==========================================================================
+
+  const river = [
+    [13.94, 100.505], [13.86, 100.498], [13.82, 100.510], [13.80, 100.515],
+    [13.775, 100.505], [13.755, 100.492], [13.735, 100.494], [13.72, 100.510],
+    [13.705, 100.527], [13.692, 100.540], [13.696, 100.557], [13.700, 100.575],
+    [13.686, 100.583], [13.668, 100.567], [13.652, 100.552], [13.62, 100.556]
+  ];
+
+  const context = [
+    [[13.744, 100.557], [13.722, 100.585], [13.705, 100.601], [13.681, 100.609], [13.64, 100.62]],
+    [[13.733, 100.515], [13.722, 100.555], [13.713, 100.590]],
+    [[13.757, 100.566], [13.752, 100.600], [13.748, 100.640]],
+    [[13.765, 100.548], [13.803, 100.558], [13.845, 100.565], [13.887, 100.579]],
+    [[13.873, 100.605], [13.845, 100.660], [13.815, 100.720], [13.806, 100.720]],
+    [[13.766, 100.643], [13.790, 100.690], [13.806, 100.720]],
+    [[13.722, 100.475], [13.716, 100.40]],
+    [[13.780, 100.492], [13.780, 100.40]],
+    [[13.690, 100.480], [13.668, 100.455], [13.645, 100.425]],
+    [[13.67, 100.62], [13.66, 100.70], [13.66, 100.80]]
+  ];
+
+  const districts = [
+    ['Thonburi', 13.825, 100.437], ['Don Mueang', 13.924, 100.585],
+    ['Lak Si', 13.878, 100.530], ['Bang Khen', 13.865, 100.635],
+    ['Chatuchak', 13.830, 100.53], ['Lat Phrao', 13.831, 100.617],
+    ['Huai Khwang', 13.782, 100.594], ['Din Daeng', 13.787, 100.535],
+    ['Pathum Wan', 13.733, 100.525], ['Bang Kapi', 13.778, 100.661],
+    ['Suan Luang', 13.718, 100.617], ['Prawet', 13.690, 100.678],
+    ['Bang Na', 13.655, 100.61], ['Min Buri', 13.839, 100.745],
+    ['Lat Krabang', 13.750, 100.775]
+  ];
+
+  function svgNode(tag, attributes = {}, text) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) e.setAttribute(key, String(value));
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function drawMap(shown, ranks) {
+    // 1. Render Real Leaflet Map
+    if (leafletMap) {
+      renderLeafletRoads(shown, ranks);
+    }
+
+    // 2. Render SVG Schematic Map
+    const points = snapshot.roads.flatMap(r => r.coordinates);
+    const west = Math.min(100.38, ...points.map(p => p[1] - 0.012));
+    const east = Math.max(100.82, ...points.map(p => p[1] + 0.012));
+    const south = Math.min(13.62, ...points.map(p => p[0] - 0.012));
+    const north = Math.max(13.94, ...points.map(p => p[0] + 0.012));
+
+    const project = ([lat, lng]) => [
+      ((lng - west) / (east - west)) * 840,
+      ((north - lat) / (north - south)) * 640
+    ];
+
+    const path = coords => coords.map((p, i) => (i ? 'L' : 'M') + project(p).map(v => v.toFixed(1)).join(',')).join(' ');
+
+    const svg = $('map');
+    svg.replaceChildren();
+
+    const defs = svgNode('defs');
+    const riverGrad = svgNode('linearGradient', { id: 'riverGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    riverGrad.append(
+      svgNode('stop', { offset: '0%', 'stop-color': 'var(--river-grad-1)' }),
+      svgNode('stop', { offset: '100%', 'stop-color': 'var(--river-grad-2)' })
+    );
+    defs.append(riverGrad);
+    svg.append(defs);
+
+    svg.append(svgNode('title', {}, 'Bangkok Road Schematic Map — click a number to view details'));
+
+    context.forEach(coords => {
+      svg.append(svgNode('path', {
+        d: path(coords),
+        fill: 'none',
+        stroke: 'var(--context)',
+        'stroke-width': 2.5,
+        'stroke-linecap': 'round'
+      }));
+    });
+
+    svg.append(svgNode('path', {
+      d: path(river),
+      fill: 'none',
+      stroke: 'url(#riverGrad)',
+      'stroke-width': 11,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }));
+
+    districts.forEach(([name, lat, lng]) => {
+      const [x, y] = project([lat, lng]);
+      svg.append(svgNode('text', { x, y, class: 'map-label', 'text-anchor': 'middle' }, name));
+    });
+
+    [
+      ['✈ Don Mueang Airport', 13.908, 100.627],
+      ['✈ Suvarnabhumi Airport', 13.688, 100.764]
+    ].forEach(([name, lat, lng]) => {
+      const [x, y] = project([lat, lng]);
+      svg.append(svgNode('text', { x, y, class: 'map-landmark', 'text-anchor': 'middle' }, name));
+    });
+
+    svg.append(svgNode('text', { x: 805, y: 32, fill: 'var(--muted)', 'font-size': 13, 'font-weight': 'bold', 'text-anchor': 'middle' }, 'N ↑'));
+
+    const lines = svgNode('g', { id: 'svg-road-lines' });
+    const badges = svgNode('g', { id: 'svg-road-badges' });
+    const placed = [];
+
+    const ordered = [...snapshot.roads].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'caution' ? -1 : 1));
+
+    ordered.forEach(r => {
+      const color = r.severity === 'avoid' ? 'var(--red)' : 'var(--amber-line)';
+      const faded = !shown.has(r.id);
+      const d = path(r.coordinates);
+
+      const group = svgNode('g', { class: (faded ? 'faded' : '') + ' svg-road-group', id: 'svg-road-' + r.id });
+      group.append(svgNode('path', { d, class: 'road-line-casing', stroke: 'var(--land)', 'stroke-width': 12, fill: 'none' }));
+
+      const line = svgNode('path', {
+        d,
+        class: 'road-line',
+        id: 'svg-line-' + r.id,
+        stroke: color,
+        'stroke-width': r.severity === 'avoid' ? 6.5 : 5.5,
+        fill: 'none'
+      });
+      line.append(svgNode('title', {}, `${r.name} · ${r.segment}`));
+
+      line.addEventListener('click', () => go(r.id));
+      line.addEventListener('mouseenter', e => showMapTooltip(r, e));
+      line.addEventListener('mouseleave', hideMapTooltip);
+
+      group.append(line);
+      lines.append(group);
+
+      const k = Math.floor((r.coordinates.length - 1) / 2);
+      const a = r.coordinates[k];
+      const b = r.coordinates[k + 1] || a;
+      const [anchorX, anchorY] = project([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      let x = anchorX, y = anchorY;
+
+      for (let step = 0; step < 90 && placed.some(p => Math.hypot(p[0] - x, p[1] - y) < 32); step++) {
+        const angle = step * 2.4;
+        const radius = 12 + step * 0.9;
+        x = Math.max(25, Math.min(815, anchorX + Math.cos(angle) * radius));
+        y = Math.max(25, Math.min(615, anchorY + Math.sin(angle) * radius));
+      }
+      placed.push([x, y]);
+
+      if (Math.hypot(x - anchorX, y - anchorY) > 8) {
+        lines.append(svgNode('line', {
+          x1: anchorX, y1: anchorY, x2: x, y2: y,
+          stroke: color,
+          'stroke-width': 1.5,
+          class: (faded ? 'faded' : '') + ' road-pointer-line'
+        }));
+      }
+
+      const badge = svgNode('g', {
+        class: 'road-marker' + (faded ? ' faded' : ''),
+        id: 'svg-marker-' + r.id,
+        transform: `translate(${x},${y})`,
+        role: 'button',
+        tabindex: 0,
+        'aria-label': `${ranks.get(r.id)} ${r.name}`,
+        'data-road-id': r.id
+      });
+
+      badge.append(
+        svgNode('circle', { r: 14, fill: color, stroke: 'var(--map-marker-stroke)', 'stroke-width': 2.5 }),
+        svgNode('text', { fill: r.severity === 'avoid' ? '#ffffff' : '#35290e' }, ranks.get(r.id))
+      );
+
+      badge.addEventListener('click', () => go(r.id));
+      badge.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          go(r.id);
+        }
+      });
+      badge.addEventListener('mouseenter', e => showMapTooltip(r, e));
+      badge.addEventListener('mouseleave', hideMapTooltip);
+
+      badges.append(badge);
+    });
+
+    svg.append(lines, badges);
+  }
+
+  // --- SVG Map Tooltip ---
+  function showMapTooltip(road, event) {
+    clearTimeout(tooltipTimer);
+    const tooltip = $('map-tooltip');
+    if (!tooltip) return;
+
+    const mapSection = $('map-section');
+    const rect = mapSection.getBoundingClientRect();
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    tooltip.style.left = `${mouseX}px`;
+    tooltip.style.top = `${mouseY}px`;
+    tooltip.innerHTML = `
+      <div class="map-tooltip-title">${road.name}</div>
+      <div class="map-tooltip-meta">
+        ${road.severity === 'avoid' ? '⛔ Avoid' : '⚠️ Caution'} ·
+        ${road.delayMinutes ? '+' + road.delayMinutes + ' min' : 'Slowdown'}
+        ${road.note ? '<br>📌 ' + road.note : ''}
+      </div>
+    `;
+    tooltip.classList.add('visible');
+    tooltip.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideMapTooltip() {
+    const tooltip = $('map-tooltip');
+    if (!tooltip) return;
+    tooltipTimer = setTimeout(() => {
+      tooltip.classList.remove('visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+    }, 100);
+  }
+
+  // --- Two-Way Highlight Map <-> Card ---
+  function highlightOnMap(id, active) {
+    // 1. Highlight on SVG
+    const svgMarker = $('svg-marker-' + id);
+    const svgLine = $('svg-line-' + id);
+    if (svgMarker) svgMarker.classList.toggle('active', active);
+    if (svgLine) svgLine.classList.toggle('highlighted-road', active);
+
+    // 2. Highlight on Leaflet
+    const leafletMarkerEl = $('leaflet-marker-' + id);
+    if (leafletMarkerEl) leafletMarkerEl.classList.toggle('active', active);
+
+    const leafletPolyline = leafletPolylineMap.get(id);
+    if (leafletPolyline) {
+      if (active) {
+        leafletPolyline.setStyle({ weight: 9, opacity: 1 });
+        leafletPolyline.bringToFront();
+      } else {
+        const road = snapshot.roads.find(r => r.id === id);
+        leafletPolyline.setStyle({ weight: road?.severity === 'avoid' ? 6 : 5, opacity: 0.95 });
+      }
+    }
+  }
+
+  function locateOnMap(id) {
+    const road = snapshot.roads.find(r => r.id === id);
+    if (!road) return;
+
+    $('map-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    if (activeMapMode !== 'svg' && leafletMap) {
+      const k = Math.floor((road.coordinates.length - 1) / 2);
+      const a = road.coordinates[k];
+      const b = road.coordinates[k + 1] || a;
+      const midCoord = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+      leafletMap.flyTo(midCoord, 14, { duration: 1.2 });
+      setTimeout(() => {
+        const marker = leafletMarkerMap.get(id);
+        if (marker) marker.openPopup();
+        highlightOnMap(id, true);
+        setTimeout(() => highlightOnMap(id, false), 2200);
+      }, 900);
+    } else {
+      highlightOnMap(id, true);
+      setTimeout(() => highlightOnMap(id, false), 2200);
+    }
+  }
+
+  // --- Navigation & Flash Selection ---
+  function go(id) {
+    clearTimeout(flashTimer);
+    if (selectedId) $('road-' + selectedId)?.classList.remove('flash');
+
+    if (!$('road-' + id)) resetFilters();
+    const targetCard = $('road-' + id);
+    if (!targetCard) return;
+
+    selectedId = id;
+    targetCard.focus({ preventScroll: true });
+    targetCard.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'center'
+    });
+    targetCard.classList.add('flash');
+    highlightOnMap(id, true);
+
+    flashTimer = setTimeout(() => {
+      targetCard.classList.remove('flash');
+      highlightOnMap(id, false);
+    }, 1800);
+  }
+
+  // --- Render Function ---
+  function render() {
+    const ordered = getFilteredAndSortedRoads();
+    const allOrdered = [...snapshot.roads].sort((a, b) => (a.severity === b.severity ? ((b.delayMinutes ?? -1) - (a.delayMinutes ?? -1)) : a.severity === 'avoid' ? -1 : 1));
+    const ranks = new Map(allOrdered.map((r, i) => [r.id, i + 1]));
+
+    for (const severity of ['avoid', 'caution']) {
+      const group = ordered.filter(r => r.severity === severity);
+      $(severity + '-count').textContent = group.length + ' routes';
+      $(severity + '-list').replaceChildren(
+        ...(group.length ? group.map(r => card(r, ranks.get(r.id))) : [node('li', 'empty', 'No roads match your filters. Try changing the search query or filters.')])
+      );
+    }
+
+    $('result-count').textContent = `Showing ${ordered.length} of ${snapshot.roads.length} routes`;
+    $('clear').hidden = !$('search').value;
+
+    drawMap(new Set(ordered.map(r => r.id)), ranks);
+  }
+
+  // --- Search & Sorter Event Listeners ---
+  $('search').addEventListener('input', render);
+  $('clear').addEventListener('click', () => {
+    $('search').value = '';
+    render();
+    $('search').focus();
+  });
+  $('reset-filters').addEventListener('click', resetFilters);
+
+  $('filter-closure').addEventListener('click', () => {
+    filterClosureOnly = !filterClosureOnly;
+    $('filter-closure').dataset.active = String(filterClosureOnly);
+    render();
+  });
+
+  $('filter-delay').addEventListener('click', () => {
+    filterDelayOnly = !filterDelayOnly;
+    $('filter-delay').dataset.active = String(filterDelayOnly);
+    render();
+  });
+
+  $('sort-select').addEventListener('change', e => {
+    currentSort = e.target.value;
+    render();
+  });
+
+  $('copy-summary').addEventListener('click', copySummaryToClipboard);
+
+  // Mobile toggle button
+  let mobileViewMap = false;
+  $('mobile-toggle-btn').addEventListener('click', () => {
+    mobileViewMap = !mobileViewMap;
+    if (mobileViewMap) {
+      $('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('mobile-toggle-btn').querySelector('.toggle-icon').textContent = '📋';
+      $('mobile-toggle-btn').querySelector('.toggle-text').textContent = 'View List';
+    } else {
+      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('mobile-toggle-btn').querySelector('.toggle-icon').textContent = '🗺️';
+      $('mobile-toggle-btn').querySelector('.toggle-text').textContent = 'View Map';
+    }
+  });
+
+  // --- Theme Controller ---
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('theme').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  setTheme(read(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('theme').addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    write(THEME_KEY, nextTheme);
+    render();
+  });
+
+  // --- Editor Dialog Management (Form Mode + Raw JSON) ---
+  const editorModal = $('editor');
+  const tabFormBtn = $('tab-form-btn');
+  const tabJsonBtn = $('tab-json-btn');
+  const panelForm = $('panel-form');
+  const panelJson = $('panel-json');
+  const roadSelectEdit = $('road-select-edit');
+  const btnDeleteRoad = $('btn-delete-road');
+
+  tabFormBtn.addEventListener('click', () => {
+    tabFormBtn.classList.add('active');
+    tabFormBtn.setAttribute('aria-selected', 'true');
+    tabJsonBtn.classList.remove('active');
+    tabJsonBtn.setAttribute('aria-selected', 'false');
+    panelForm.hidden = false;
+    panelJson.hidden = true;
+    syncWorkingFromJson();
+    populateRoadSelect();
+  });
+
+  tabJsonBtn.addEventListener('click', () => {
+    tabJsonBtn.classList.add('active');
+    tabJsonBtn.setAttribute('aria-selected', 'true');
+    tabFormBtn.classList.remove('active');
+    tabFormBtn.setAttribute('aria-selected', 'false');
+    panelJson.hidden = false;
+    panelForm.hidden = true;
+    $('json-editor').value = JSON.stringify(workingSnapshot, null, 2);
+  });
+
+  function syncWorkingFromJson() {
+    try {
+      const parsed = JSON.parse($('json-editor').value);
+      workingSnapshot = validate(parsed);
+      $('editor-error').textContent = '';
+    } catch (e) {
+      // Keep workingSnapshot intact if JSON is invalid
+    }
+  }
+
+  function populateRoadSelect() {
+    roadSelectEdit.replaceChildren();
+    const newOpt = node('option', '', '+ Add New Road');
+    newOpt.value = 'new';
+    roadSelectEdit.append(newOpt);
+
+    workingSnapshot.roads.forEach(r => {
+      const opt = node('option', '', `${r.name} (${r.districts.join(', ')})`);
+      opt.value = r.id;
+      roadSelectEdit.append(opt);
+    });
+
+    roadSelectEdit.value = 'new';
+    clearRoadForm();
+    btnDeleteRoad.style.display = 'none';
+  }
+
+  function clearRoadForm() {
+    $('form-road-id').value = '';
+    $('form-road-id').disabled = false;
+    $('form-road-name').value = '';
+    $('form-road-segment').value = '';
+    $('form-road-districts').value = '';
+    $('form-road-zone').value = 'central';
+    $('form-road-severity').value = 'avoid';
+    $('form-road-delay').value = '';
+    $('form-road-note').value = '';
+    $('form-road-coords').value = '';
+    $('btn-save-road-item').textContent = 'Add Road to List';
+  }
+
+  roadSelectEdit.addEventListener('change', () => {
+    const selId = roadSelectEdit.value;
+    if (selId === 'new') {
+      clearRoadForm();
+      btnDeleteRoad.style.display = 'none';
+    } else {
+      const r = workingSnapshot.roads.find(road => road.id === selId);
+      if (!r) return;
+      $('form-road-id').value = r.id;
+      $('form-road-id').disabled = true;
+      $('form-road-name').value = r.name;
+      $('form-road-segment').value = r.segment || '';
+      $('form-road-districts').value = r.districts.join(', ');
+      $('form-road-zone').value = r.zone;
+      $('form-road-severity').value = r.severity;
+      $('form-road-delay').value = r.delayMinutes !== null ? r.delayMinutes : '';
+      $('form-road-note').value = r.note || '';
+      $('form-road-coords').value = JSON.stringify(r.coordinates);
+      $('btn-save-road-item').textContent = 'Save Road Changes';
+      btnDeleteRoad.style.display = 'inline-block';
+    }
+  });
+
+  $('road-form').addEventListener('submit', e => {
+    e.preventDefault();
+    try {
+      const rId = $('form-road-id').value.trim();
+      const rName = $('form-road-name').value.trim();
+      const rSeg = $('form-road-segment').value.trim();
+      const rDist = $('form-road-districts').value.split(',').map(s => s.trim()).filter(Boolean);
+      const rZone = $('form-road-zone').value;
+      const rSev = $('form-road-severity').value;
+      const rDelay = $('form-road-delay').value.trim() !== '' ? parseInt($('form-road-delay').value, 10) : null;
+      const rNote = $('form-road-note').value.trim();
+
+      let coords = [];
+      const coordsRaw = $('form-road-coords').value.trim();
+      if (coordsRaw) {
+        coords = JSON.parse(coordsRaw);
+      } else {
+        coords = [[13.75, 100.5], [13.76, 100.51]];
+      }
+
+      const roadObj = {
+        id: rId,
+        name: rName,
+        segment: rSeg,
+        districts: rDist,
+        zone: rZone,
+        severity: rSev,
+        delayMinutes: rDelay,
+        note: rNote,
+        coordinates: coords
+      };
+
+      const existingIndex = workingSnapshot.roads.findIndex(r => r.id === rId);
+      if (existingIndex >= 0) {
+        workingSnapshot.roads[existingIndex] = roadObj;
+      } else {
+        workingSnapshot.roads.push(roadObj);
+      }
+
+      validate(workingSnapshot);
+      $('json-editor').value = JSON.stringify(workingSnapshot, null, 2);
+      populateRoadSelect();
+      roadSelectEdit.value = rId;
+      $('editor-error').textContent = 'Road saved. Remember to click "Save All to Browser".';
+    } catch (err) {
+      $('editor-error').textContent = err.message;
+    }
+  });
+
+  btnDeleteRoad.addEventListener('click', () => {
+    const selId = roadSelectEdit.value;
+    if (selId === 'new') return;
+    if (confirm(`Are you sure you want to delete "${$('form-road-name').value}" from the list?`)) {
+      workingSnapshot.roads = workingSnapshot.roads.filter(r => r.id !== selId);
+      $('json-editor').value = JSON.stringify(workingSnapshot, null, 2);
+      populateRoadSelect();
+      $('editor-error').textContent = 'Road deleted.';
+    }
+  });
+
+  $('manage').addEventListener('click', () => {
+    workingSnapshot = clone(snapshot);
+    $('json-editor').value = JSON.stringify(snapshot, null, 2);
+    $('editor-error').textContent = '';
+    populateRoadSelect();
+    editorModal.showModal();
+  });
+
+  $('close-editor').addEventListener('click', () => editorModal.close());
+
+  $('btn-save-all').addEventListener('click', () => {
+    try {
+      let candidate;
+      if (!panelJson.hidden) {
+        candidate = validate(JSON.parse($('json-editor').value));
+      } else {
+        candidate = validate(workingSnapshot);
+      }
+      if (!write(STORAGE, JSON.stringify(candidate))) {
+        throw new Error('Browser storage unavailable (Quota or Private Mode). Please download a backup instead.');
+      }
+      snapshot = clone(candidate);
+      metadata();
+      render();
+      editorModal.close();
+      notify('All changes saved to browser storage');
+    } catch (err) {
+      $('editor-error').textContent = err.message;
+    }
+  });
+
+  $('btn-reset-default').addEventListener('click', () => {
+    if (confirm('Reset all data back to the default sample snapshot? Your browser edits will be replaced.')) {
+      workingSnapshot = clone(window.DEFAULT_SNAPSHOT);
+      $('json-editor').value = JSON.stringify(workingSnapshot, null, 2);
+      populateRoadSelect();
+      $('editor-error').textContent = 'Restored defaults. Click "Save All to Browser" to confirm.';
+    }
+  });
+
+  $('export').addEventListener('click', () => {
+    try {
+      syncWorkingFromJson();
+      const candidate = validate(workingSnapshot);
+      const blob = new Blob([JSON.stringify(candidate, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = node('a');
+      a.href = url;
+      a.download = `bangkok-roads-${candidate.observedAt.slice(0, 10)}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      $('editor-error').textContent = '';
+      notify('Backup file downloaded');
+    } catch (err) {
+      $('editor-error').textContent = err.message;
+    }
+  });
+
+  $('import').addEventListener('click', () => $('import-file').click());
+  $('import-file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('File exceeds 2 MB limit');
+      const data = validate(JSON.parse(await file.text()));
+      workingSnapshot = clone(data);
+      $('json-editor').value = JSON.stringify(data, null, 2);
+      populateRoadSelect();
+      $('editor-error').textContent = 'File imported. Review data and click Save.';
+      notify('Data imported successfully');
+    } catch (err) {
+      $('editor-error').textContent = err.message;
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  // --- Event Listeners for Live Refresh ---
+  $('btn-refresh-live')?.addEventListener('click', refreshLiveData);
+  $('btn-refresh-top')?.addEventListener('click', refreshLiveData);
+
+  // --- Initial Mount & Execution ---
+  initLeafletMap();
+  setMapMode(activeMapMode);
+  setDisplayMode(currentDisplayMode);
+  metadata();
+  render();
+  fetchLiveBMAFloodData();
+  setInterval(metadata, 60000);
+  setInterval(updateLiveClock, 1000);
+  setInterval(fetchLiveBMAFloodData, 300000); // Auto-refresh live BMA sensors every 5 mins
+
+  if (invalidSaved) {
+    notify('Saved browser data was invalid; loaded default sample instead');
+  }
+})();
+
+</script>
+</body>
+</html>

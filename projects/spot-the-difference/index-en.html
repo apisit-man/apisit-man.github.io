@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-view="fit">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>Eagle-Eye Detective — Spot The Difference Game | Dr. Apisit Tongchai</title>
+  
+  <!-- SEO & Social Sharing Metadata -->
+  <meta name="description" content="Online Spot The Difference puzzle game featuring 10 randomized levels per round from a 94-puzzle pool to build observation, focus, and visual analysis skills by Dr. Apisit Tongchai. Mobile & desktop friendly with printable certificate." />
+  <meta name="author" content="Dr. Apisit Tongchai" />
+  <meta name="keywords" content="Spot The Difference, Focus Game, Observation Skills, Computational Thinking, Educational Game, Dr. Apisit Tongchai" />
+  <link rel="canonical" href="https://apisit-man.github.io/projects/spot-the-difference/index-en.html" />
+  <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/projects/spot-the-difference/index.html" />
+  <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/projects/spot-the-difference/index-en.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🔍 Eagle-Eye Detective — Spot The Difference (10 Randomized Levels) | Dr. Apisit Tongchai" />
+  <meta property="og:description" content="Train focus and observation with 10 randomized puzzles per round from a 94-puzzle pool, complete with a printable detective certificate." />
+  <meta property="og:url" content="https://apisit-man.github.io/projects/spot-the-difference/index-en.html" />
+  <meta property="og:image" content="https://apisit-man.github.io/assets/images/profile.jpg" />
+
+  <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Eagle-Eye Detective - Spot The Difference Game",
+    "operatingSystem": "Any",
+    "applicationCategory": "EducationalGame",
+    "author": {
+      "@type": "Person",
+      "name": "Dr. Apisit Tongchai"
+    },
+    "description": "Educational Spot The Difference puzzle game with dynamic 10-level random pool selection from 94 puzzles to enhance visual discrimination and attention to detail."
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-light: #EEF2FF;
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --accent-light: #FEF3C7;
+      --success: #10B981;
+      --danger: #EF4444;
+      --bg-page: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --font-brand: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-brand);
+      background: linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 50%, #F5F3FF 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 10px 24px;
+    }
+
+    /* Global Site Navigation Bar */
+    .site-nav {
+      width: 100%;
+      max-width: 1140px;
+      margin: 8px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: #EEF2FF;
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-brand);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #F1F5F9;
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.primary-tool {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .tool-btn.primary-tool:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Main Responsive Game Layout */
+    .game-layout {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Stage Column / Card */
+    .stage-card {
+      width: 100%;
+      max-width: 600px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 3px solid #FEF3C7;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile Header */
+    .stage-header-mobile {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px dashed #E2E8F0;
+      padding-bottom: 8px;
+    }
+
+    .level-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
+    .round-badge {
+      background: #E0E7FF;
+      color: #3730A3;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .level-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1E1B4B;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .star-counter {
+      background: #FEF3C7;
+      color: #B45309;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Stage Wrapper & Image */
+    .stage-wrapper {
+      position: relative;
+      cursor: crosshair;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #6366F1;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.16);
+      background: #000;
+      line-height: 0;
+      max-width: 100%;
+      touch-action: manipulation;
+    }
+
+    .stage-wrapper img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Target Markers */
+    .diff-ring {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 4px solid #10B981;
+      background: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 0 4px #FFFFFF, 0 0 18px #10B981;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 20;
+      animation: popRing 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popRing {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      70% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .hint-ring {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 3px dashed var(--accent);
+      background: rgba(245, 158, 11, 0.25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 15;
+      animation: hintPulse 1.2s infinite ease-out;
+    }
+
+    @keyframes hintPulse {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+    }
+
+    .wrong-pop {
+      position: absolute;
+      font-size: 26px;
+      color: var(--danger);
+      font-weight: 900;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: floatUp 0.55s ease-out forwards;
+      z-index: 30;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      50% { transform: translate(-50%, -70%) scale(1.3); }
+      100% { opacity: 0; transform: translate(-50%, -90%) scale(1); }
+    }
+
+    .stage-shake {
+      animation: shake 0.35s ease both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-3px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+      20%, 40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kid-btn {
+      padding: 9px 15px;
+      border-radius: 14px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: var(--font-brand);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    .kid-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .kid-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-nav {
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .btn-hint {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #FDE68A;
+    }
+
+    .btn-next {
+      background: var(--success);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-reload {
+      background: #EEF2FF;
+      color: #4338CA;
+    }
+
+    .btn-shuffle {
+      background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-cert-full {
+      width: 100%;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+      padding: 11px 18px;
+      font-size: 14px;
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cert-full.locked {
+      background: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .btn-cert-full.locked:hover {
+      background: #CBD5E1;
+      transform: none;
+    }
+
+    .cert-status-tag.locked {
+      background: #F1F5F9;
+      color: #64748B;
+      cursor: pointer;
+    }
+
+    .stage-wrapper.loading img {
+      opacity: 0.55;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-wrapper.loading::after {
+      content: '⏳ Loading image...';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.8);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 35;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    /* Dashboard Sidebar Panel */
+    .dashboard-panel {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      padding: 12px 16px;
+    }
+
+    .panel-header {
+      border: 2px solid #E0E7FF;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .panel-header .level-title {
+      font-size: 18px;
+      text-align: left;
+      color: #1E1B4B;
+      margin-bottom: 2px;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .kid-instruction {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      line-height: 1.4;
+    }
+
+    /* Hint Card */
+    .hint-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hint-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .hint-banner {
+      margin-top: 8px;
+      background: #FFFBEB;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #92400E;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hint-close-btn {
+      background: none;
+      border: none;
+      font-size: 15px;
+      color: #B45309;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .hint-close-btn:hover {
+      background: #FDE68A;
+    }
+
+    /* Interactive Level Grid */
+    .selector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .cert-status-tag {
+      font-size: 11.5px;
+      background: #FEF3C7;
+      color: #B45309;
+      padding: 3px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .cert-status-tag:hover {
+      background: #FDE68A;
+      transform: scale(1.04);
+    }
+
+    .level-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .level-pill {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 6px 4px;
+      font-family: var(--font-brand);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .level-pill:hover {
+      border-color: var(--primary);
+      background: #EEF2FF;
+      transform: translateY(-1px);
+    }
+
+    .level-pill.active {
+      background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+      border-color: #4338CA;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .level-pill.active .pill-num,
+    .level-pill.active .pill-stars {
+      color: #FFFFFF;
+    }
+
+    .pill-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    .pill-stars {
+      font-size: 9px;
+      color: #F59E0B;
+      letter-spacing: -1px;
+    }
+
+    /* Desktop Controls Card */
+    .controls-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .desktop-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .desktop-controls-bar .kid-btn {
+      flex: 1;
+    }
+
+    /* Site Footer (Centered Bottom) */
+    .site-footer {
+      width: 100%;
+      text-align: center;
+      padding: 18px 16px 24px;
+      margin-top: auto;
+      font-family: var(--font-brand);
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(148, 163, 184, 0.28);
+      background: transparent;
+      line-height: 1.6;
+    }
+
+    .site-footer .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .site-footer .copyright {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.88;
+      color: var(--text-main);
+    }
+
+    .site-footer .footer-author-link {
+      color: var(--primary);
+      text-decoration: underline;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+
+    .site-footer .footer-author-link:hover {
+      color: var(--primary-hover);
+    }
+
+    .site-footer .links {
+      margin: 5px auto 0;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .site-footer .links a {
+      color: inherit;
+      text-decoration: underline;
+      transition: color 0.15s ease;
+    }
+
+    .site-footer .links a:hover {
+      color: var(--primary);
+    }
+
+    .site-footer .sub-text {
+      margin: 4px auto 0;
+      font-size: 0.73rem;
+      opacity: 0.7;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       DESKTOP VIEWPORT-FITTING LAYOUT (MIN-WIDTH: 880px)
+       Fits 100% in single screen without scrolling!
+       ========================================================================== */
+    @media (min-width: 880px) {
+      html[data-view="fit"],
+      html[data-view="fit"] body {
+        height: 100vh;
+        overflow: hidden; /* Zero vertical scrolling on desktop */
+      }
+
+      body {
+        padding: 4px 16px 6px;
+        justify-content: flex-start;
+      }
+
+      .site-nav {
+        margin: 4px auto 6px;
+      }
+
+      .game-layout {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        gap: 20px;
+        height: calc(100vh - 120px);
+        max-height: calc(100vh - 120px);
+      }
+
+      /* Left Stage Card: Heights fit cleanly */
+      .stage-card {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        height: 100%;
+        max-height: 100%;
+        padding: 10px;
+        justify-content: center;
+      }
+
+      .stage-header-mobile,
+      .mobile-only {
+        display: none !important;
+      }
+
+      .stage-wrapper {
+        height: 100%;
+        max-height: calc(100vh - 144px);
+        width: auto;
+        aspect-ratio: 1024 / 1536;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stage-wrapper img {
+        height: 100%;
+        max-height: calc(100vh - 144px);
+        width: auto;
+        object-fit: contain;
+      }
+
+      /* Right Dashboard Sidebar */
+      .dashboard-panel {
+        flex: 1 1 360px;
+        max-width: 440px;
+        height: 100%;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        padding-right: 2px;
+        justify-content: space-between;
+      }
+
+      .site-footer {
+        padding: 6px 12px 6px;
+        margin-top: auto;
+        border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      }
+
+      .site-footer .copyright {
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+
+      .site-footer .links {
+        font-size: 0.72rem;
+        margin-top: 2px;
+      }
+
+      .site-footer .sub-text {
+        font-size: 0.68rem;
+        margin-top: 1px;
+      }
+    }
+
+    /* Expanded View Mode (When user explicitly toggles large view) */
+    html[data-view="expanded"] body {
+      height: auto !important;
+      overflow-y: auto !important;
+    }
+
+    html[data-view="expanded"] .game-layout {
+      height: auto !important;
+      max-height: none !important;
+    }
+
+    html[data-view="expanded"] .stage-card {
+      height: auto !important;
+      max-height: none !important;
+    }
+
+    html[data-view="expanded"] .stage-wrapper,
+    html[data-view="expanded"] .stage-wrapper img {
+      height: auto !important;
+      max-height: none !important;
+      width: 520px !important;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      border: 4px solid #FCD34D;
+      animation: popUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 50px;
+      margin-bottom: 6px;
+    }
+
+    .modal-box h2 {
+      font-size: 22px;
+      color: #1E1B4B;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #64748B;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Certificate Modal */
+    .cert-box {
+      max-width: 680px;
+    }
+
+    .cert-input {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      font-size: 15px;
+      font-family: var(--font-brand);
+      width: 80%;
+      margin: 8px auto 14px;
+      display: block;
+      outline: none;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    #cert-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid #E2E8F0;
+      margin-bottom: 14px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Breadcrumb & Tools Header -->
+  <header class="site-nav">
+    <div class="nav-breadcrumbs">
+      <a href="../../index-en.html" class="nav-link" title="Back to Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Back to Home</span>
+      </a>
+      <span style="color: #94A3B8;">/</span>
+      <a href="../../category-games-en.html" class="nav-link" title="3D Games & Interactive Fun">🎮 3D Games & Fun</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="tool-btn" id="btn-view-mode" onclick="toggleViewMode()" title="Toggle Fit Screen / Expanded View">
+        🖥️ Fit Screen
+      </button>
+      <button class="tool-btn primary-tool" onclick="openGamePopup()" title="Open in New Window">
+        🪟 Popout Window
+      </button>
+      <button class="tool-btn" id="btn-fullscreen" onclick="toggleFullScreen()" title="Fullscreen">
+        <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        <svg id="fullscreen-exit-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </button>
+      <button class="tool-btn" id="btn-sound" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- Main Game Layout -->
+  <main class="game-layout">
+    <!-- Left Stage Card -->
+    <div class="stage-card">
+      <!-- Mobile Header -->
+      <div class="stage-header-mobile">
+        <div class="level-badge" id="level-badge-m">🌟 Level 1 / 10</div>
+        <div class="level-title" id="level-title-m">Bright Yellow Umbrella</div>
+        <div class="star-counter" id="stars-display-m">⭐ 0 / 30</div>
+      </div>
+
+      <!-- Stage Wrapper -->
+      <div class="stage-wrapper" id="stage-wrapper" onclick="handleTap(event)">
+        <img id="card-img" alt="Spot the Difference puzzle image" draggable="false" decoding="async" fetchpriority="high">
+        <!-- Target rings -->
+        <div class="diff-ring" id="ring-top" style="display:none;"></div>
+        <div class="diff-ring" id="ring-bot" style="display:none;"></div>
+        <div class="hint-ring" id="hint-top" style="display:none;"></div>
+        <div class="hint-ring" id="hint-bot" style="display:none;"></div>
+        <!-- Tap effects -->
+        <div id="tap-effects"></div>
+      </div>
+
+      <!-- Mobile-only controls below image -->
+      <div class="controls-bar mobile-only">
+        <button class="kid-btn btn-nav" id="btn-prev-m" onclick="changeLevel(-1)">◀ Prev</button>
+        <button class="kid-btn btn-hint" id="btn-hint-m" onclick="showHint()">💡 Hint (<span id="hint-num-m">3</span>)</button>
+        <button class="kid-btn btn-next" id="btn-next-m" onclick="changeLevel(1)">Next ▶</button>
+      </div>
+    </div>
+
+    <!-- Right Dashboard Sidebar Panel -->
+    <aside class="dashboard-panel">
+      <!-- Level Header Card -->
+      <div class="panel-card panel-header">
+        <div class="header-top-row">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <div class="level-badge" id="level-badge">🌟 Level 1 / 10</div>
+            <span class="round-badge" id="round-badge">Round 1</span>
+          </div>
+          <div class="star-counter" id="stars-display">⭐ 0 / 30 Stars</div>
+        </div>
+        <h2 class="level-title" id="level-title">Bright Yellow Umbrella</h2>
+        <div class="panel-subtitle">
+          <span>Find 1 difference between the top and bottom image</span>
+          <span style="color:var(--primary); font-weight:700;">(94-Puzzle Pool)</span>
+        </div>
+      </div>
+
+      <!-- Kid Instruction -->
+      <div class="panel-card kid-instruction">
+        👆 <strong>How to Play:</strong> Click or tap the spot that is different (you can tap either the top or bottom image!)
+      </div>
+
+      <!-- Hint Assistant -->
+      <div class="panel-card hint-card">
+        <div class="hint-header">
+          <span class="hint-label">💡 Detective Hint</span>
+          <button class="kid-btn btn-hint" id="btn-hint" onclick="showHint()">
+            💡 Hint (<span id="hint-num">3</span>)
+          </button>
+        </div>
+        <div class="hint-banner" id="hint-banner">
+          <span id="hint-text">💡 Hint: ...</span>
+          <button onclick="hideHint()" class="hint-close-btn" title="Close hint">✕</button>
+        </div>
+      </div>
+
+      <!-- Interactive Level Selector -->
+      <div class="panel-card level-selector-card">
+        <div class="selector-header">
+          <span>🗺️ Levels in This Round (1 - 10)</span>
+          <span class="cert-status-tag" id="cert-status-tag" onclick="openCertModal()">🏆 Certificate</span>
+        </div>
+        <div class="level-pills-grid" id="level-pills-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Controls & Actions -->
+      <div class="panel-card controls-card">
+        <div class="desktop-controls-bar">
+          <button class="kid-btn btn-nav" id="btn-prev" onclick="changeLevel(-1)">◀ Prev</button>
+          <button class="kid-btn btn-reload" onclick="changeLevel(0)" title="Restart this level">🔄 Restart</button>
+          <button class="kid-btn btn-next" id="btn-next" onclick="changeLevel(1)">Next ▶</button>
+        </div>
+        <button class="kid-btn btn-shuffle" onclick="confirmNewRun()" title="Shuffle a new set of 10 puzzles">
+          🔀 New Round (10 New Puzzles)
+        </button>
+        <button class="kid-btn btn-cert-full" id="btn-open-cert" onclick="openCertModal()">
+          🏆 View Detective Certificate
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Author Attribution Footer (Bottom Center) -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p class="copyright">© 2026 <a href="../../index-en.html" class="footer-author-link" title="Back to Dr. Apisit Tongchai Portfolio">Dr. Apisit Tongchai</a> • Interactive EdTech</p>
+      <p class="links">
+        <a href="../../index-en.html">Home</a> • 
+        <a href="../../about-en.html">About</a> • 
+        <a href="../../sitemap-en.html">Sitemap</a>
+      </p>
+      <p class="sub-text">Designed to foster observation, quick thinking, and logical reasoning in science and technology.</p>
+    </div>
+  </footer>
+
+  <!-- Win Modal -->
+  <div class="modal-overlay" id="win-modal">
+    <div class="modal-box">
+      <div class="modal-emoji">🎉</div>
+      <h2 id="win-modal-title">Great Job! You Found It!</h2>
+      <p id="win-modal-desc">True eagle eyes! You earned 3 stars ⭐⭐⭐</p>
+      <div class="modal-actions">
+        <button class="kid-btn btn-nav" onclick="closeWinModal(); changeLevel(0);">🔄 Replay</button>
+        <button class="kid-btn btn-next" id="btn-modal-next" onclick="nextLevelFromModal()">Next Level ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grand Victory & Certificate Modal -->
+  <div class="modal-overlay" id="cert-modal">
+    <div class="modal-box cert-box">
+      <div class="modal-emoji">🏆</div>
+      <h2>Congratulations! You Completed All 10 Levels!</h2>
+      <p>Claim your personalized Eagle-Eye Detective Certificate or shuffle 10 new puzzles to keep playing.</p>
+      <input type="text" class="cert-input" id="cert-name" value="Eagle-Eye Junior Detective" placeholder="Enter your name here">
+      <canvas id="cert-canvas" width="800" height="560"></canvas>
+      <div class="modal-actions">
+        <button class="kid-btn btn-next" onclick="downloadCert()">📥 Download Certificate (PNG)</button>
+        <button class="kid-btn btn-shuffle" onclick="closeCertModal(); startNewRun();">🔀 New Round (10 New Puzzles)</button>
+        <button class="kid-btn btn-nav" onclick="closeCertModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // Master Pool of 34 Puzzles (Filtered dynamically for active puzzles)
+    const MASTER_LEVELS = [{"id": 1, "title": "Office Desk Drawers", "image": "assets/images/pool/card_1.jpg", "pct_x": 51.8, "pct_y_top": 30.9, "pct_y_bot": 72.4, "hint": "Look closely at the handle of the top row drawer."}, {"id": 2, "title": "Yellow Study Chair", "image": "assets/images/pool/card_2.jpg", "pct_x": 70.8, "pct_y_top": 45.6, "pct_y_bot": 88.9, "hint": "Notice the height of the tip cap on the right chair leg."}, {"id": 3, "title": "Red Mailbox", "image": "assets/images/pool/card_3.jpg", "pct_x": 64.9, "pct_y_top": 27.0, "pct_y_bot": 70.6, "hint": "Look closely around the mail slot flap."}, {"id": 4, "title": "Rolling Suitcase", "image": "assets/images/pool/card_4.jpg", "pct_x": 57.6, "pct_y_top": 18.2, "pct_y_bot": 62.7, "hint": "Notice the thickness of the right-side handle rod."}, {"id": 5, "title": "Toaster", "image": "assets/images/pool/card_5.jpg", "pct_x": 26.9, "pct_y_top": 16.3, "pct_y_bot": 59.6, "hint": "Look at the left end of the upper toast slot."}, {"id": 6, "title": "Camera & Viewfinder", "image": "assets/images/pool/card_6.jpg", "pct_x": 26.9, "pct_y_top": 25.1, "pct_y_bot": 69.1, "hint": "Look closely around the camera viewfinder."}, {"id": 7, "title": "Vintage Golden Key", "image": "assets/images/pool/card_7.jpg", "pct_x": 49.8, "pct_y_top": 21.2, "pct_y_bot": 64.5, "hint": "Notice the size of the circular hole in the key head.", "radius": 14.0}, {"id": 8, "title": "Lavender Robot", "image": "assets/images/pool/card_8.jpg", "pct_x": 19.5, "pct_y_top": 35.8, "pct_y_bot": 79.8, "hint": "Look at the robot's left claw hand."}, {"id": 9, "title": "Vintage Clock", "image": "assets/images/pool/card_9.jpg", "pct_x": 41.5, "pct_y_top": 45.6, "pct_y_bot": 90.0, "hint": "Look closely at the hour tick mark around 7 o'clock."}, {"id": 10, "title": "Electric Rice Cooker", "image": "assets/images/pool/card_10.jpg", "pct_x": 50.0, "pct_y_top": 16.5, "pct_y_bot": 60.5, "hint": "Notice the thickness of the rice cooker's carrying handle.", "radius": 22.0}, {"id": 11, "title": "Robotic Arm", "image": "assets/images/pool/card_11.jpg", "pct_x": 19.5, "pct_y_top": 39.7, "pct_y_bot": 83.7, "hint": "Look at the gripper claw on the left robotic arm."}, {"id": 12, "title": "Alarm Clock — Tick Marks", "image": "assets/images/pool/card_12.jpg", "pct_x": 41.5, "pct_y_top": 45.6, "pct_y_bot": 90.0, "hint": "Look closely at the hour tick mark at the 7 o'clock position."}, {"id": 13, "title": "Coral Orange Scissors", "image": "assets/images/pool/card_13.jpg", "pct_x": 60.5, "pct_y_top": 41.6, "pct_y_bot": 84.9, "hint": "Notice the size and length of the right finger loop.", "radius": 16.5}, {"id": 14, "title": "Pump Bottle", "image": "assets/images/pool/card_14.jpg", "pct_x": 72.3, "pct_y_top": 16.3, "pct_y_bot": 60.4, "hint": "Look at the curve of the pump nozzle tip on the right."}, {"id": 15, "title": "Lace-Up Sneakers", "image": "assets/images/pool/card_15.jpg", "pct_x": 45.9, "pct_y_top": 26.0, "pct_y_bot": 66.0, "hint": "Notice the length of the topmost shoelace bar."}, {"id": 16, "title": "Canvas Shoe Laces", "image": "assets/images/pool/card_16.jpg", "pct_x": 43.0, "pct_y_top": 26.0, "pct_y_bot": 65.9, "hint": "Notice the length of the second shoelace bar from the top."}, {"id": 17, "title": "Coffee Mug Handle", "image": "assets/images/pool/card_17.jpg", "pct_x": 81.1, "pct_y_top": 31.9, "pct_y_bot": 74.9, "hint": "Look at the coffee mug's handle on the right side."}, {"id": 18, "title": "Magic Pencil Case", "image": "assets/images/pool/card_18.jpg", "pct_x": 91.3, "pct_y_top": 31.9, "pct_y_bot": 70.5, "hint": "Look at the hole on the zipper pull on the right."}, {"id": 19, "title": "Sailboat Mast", "image": "assets/images/pool/card_19.jpg", "pct_x": 44.4, "pct_y_top": 15.3, "pct_y_bot": 57.0, "hint": "Look closely at the top tip of the sailboat mast."}, {"id": 20, "title": "Leaves & Natural Veins", "image": "assets/images/pool/card_20.jpg", "pct_x": 23.9, "pct_y_top": 21.2, "pct_y_bot": 66.6, "hint": "Look at the tip of the midrib vein on the left leaf."}, {"id": 21, "title": "Bright Yellow Umbrella", "image": "assets/images/pool/card_21.jpg", "pct_x": 66.4, "pct_y_top": 32.9, "pct_y_bot": 76.6, "hint": "Look closely at the umbrella rib line on the right side."}, {"id": 22, "title": "Bento Lunch Box", "image": "assets/images/pool/card_22.jpg", "pct_x": 60.5, "pct_y_top": 32.9, "pct_y_bot": 73.9, "hint": "Notice the curve at the top-right corner of the orange latch."}, {"id": 23, "title": "Emerald Green Glasses", "image": "assets/images/pool/card_23.jpg", "pct_x": 6.1, "pct_y_top": 33.5, "pct_y_bot": 72.8, "hint": "Look closely at the glasses temple arm on the left side.", "radius": 7.5}, {"id": 24, "title": "Computer Monitor", "image": "assets/images/pool/card_24.jpg", "pct_x": 19.0, "pct_y_top": 45.9, "pct_y_bot": 88.9, "hint": "Look at the power button on the bottom-left corner of the monitor frame.", "radius": 8.5}, {"id": 25, "title": "Calculator Keypad", "image": "assets/images/pool/card_25.jpg", "pct_x": 50.0, "pct_y_top": 34.1, "pct_y_bot": 78.1, "hint": "Notice the corner shape of the center button in the second row.", "radius": 8.0}, {"id": 26, "title": "Tea Kettle", "image": "assets/images/pool/card_26.jpg", "pct_x": 41.5, "pct_y_top": 13.3, "pct_y_bot": 57.3, "hint": "Notice the width of the knob on the lid."}, {"id": 27, "title": "Space Rocket", "image": "assets/images/pool/card_27.jpg", "pct_x": 49.8, "pct_y_top": 31.6, "pct_y_bot": 75.1, "hint": "Look at the size and rim of the circular window on the rocket body.", "radius": 10.0}, {"id": 28, "title": "Favorite Notebook", "image": "assets/images/pool/card_28.jpg", "pct_x": 24.0, "pct_y_top": 50.0, "pct_y_bot": 92.9, "hint": "Notice the roundedness at the bottom-left corner of the notebook."}, {"id": 29, "title": "Radio Tuning Dial", "image": "assets/images/pool/card_29.jpg", "pct_x": 72.3, "pct_y_top": 33.9, "pct_y_bot": 78.6, "hint": "Look at the tick marks on the radio tuning scale on the right."}, {"id": 30, "title": "Pendant Ceiling Lamp", "image": "assets/images/pool/card_30.jpg", "pct_x": 50.3, "pct_y_top": 45.6, "pct_y_bot": 90.4, "hint": "Look closely at the bottom rim of the lampshade."}, {"id": 31, "title": "Classic Teapot", "image": "assets/images/pool/card_31.jpg", "pct_x": 13.7, "pct_y_top": 26.0, "pct_y_bot": 70.4, "hint": "Notice the shape and size of the opening at the tip of the spout."}, {"id": 32, "title": "Toy Car Hubcap", "image": "assets/images/pool/card_32.jpg", "pct_x": 72.2, "pct_y_top": 46.5, "pct_y_bot": 89.5, "hint": "Look at the size of the gray circle in the center of the rear wheel.", "radius": 16.5}, {"id": 33, "title": "Twin-Bell Alarm Clock", "image": "assets/images/pool/card_33.jpg", "pct_x": 41.5, "pct_y_top": 45.6, "pct_y_bot": 90.0, "hint": "Notice the length of the tick mark at the 7 o'clock position."}, {"id": 34, "title": "Favorite Wallet", "image": "assets/images/pool/card_34.jpg", "pct_x": 76.7, "pct_y_top": 29.9, "pct_y_bot": 71.8, "hint": "Look at the shape of the snap button on the right strap."}, {"id": 35, "title": "Cat", "image": "assets/images/pool/card_35.jpg", "pct_x": 54.7, "pct_y_top": 18.1, "pct_y_bot": 60.8, "hint": "Look at the stripe markings on the right side of the cat's forehead."}, {"id": 36, "title": "Dog", "image": "assets/images/pool/card_36.jpg", "pct_x": 49.6, "pct_y_top": 27.2, "pct_y_bot": 69.0, "hint": "Look closely at the shape of the dog's nose."}, {"id": 37, "title": "Rabbit", "image": "assets/images/pool/card_37.jpg", "pct_x": 41.0, "pct_y_top": 19.2, "pct_y_bot": 61.2, "hint": "Look at the pink inner area of the rabbit's ear.", "radius": 8.5}, {"id": 38, "title": "Fox", "image": "assets/images/pool/card_38.jpg", "pct_x": 66.0, "pct_y_top": 31.0, "pct_y_bot": 72.0, "hint": "Look at the white tip area on the fox's tail.", "radius": 14.0}, {"id": 39, "title": "Panda", "image": "assets/images/pool/card_39.jpg", "pct_x": 56.0, "pct_y_top": 38.7, "pct_y_bot": 81.7, "hint": "Look at the notch on the small bamboo leaf.", "radius": 8.0}, {"id": 40, "title": "Koala", "image": "assets/images/pool/card_40.jpg", "pct_x": 71.3, "pct_y_top": 24.0, "pct_y_bot": 66.0, "hint": "Look at the pink area inside the koala's right ear.", "radius": 10.5}, {"id": 41, "title": "Elephant", "image": "assets/images/pool/card_41.jpg", "pct_x": 59.4, "pct_y_top": 33.5, "pct_y_bot": 73.3, "hint": "Look at the curved line inside the elephant's ear."}, {"id": 42, "title": "Giraffe", "image": "assets/images/pool/card_42.jpg", "pct_x": 47.7, "pct_y_top": 33.9, "pct_y_bot": 75.9, "hint": "Look at the large brown patch near the giraffe's shoulder."}, {"id": 43, "title": "Zebra", "image": "assets/images/pool/card_43.jpg", "pct_x": 41.7, "pct_y_top": 46.2, "pct_y_bot": 86.2, "hint": "Look at the black stripe on the zebra's front leg."}, {"id": 44, "title": "Lion", "image": "assets/images/pool/card_44.jpg", "pct_x": 77.2, "pct_y_top": 34.5, "pct_y_bot": 76.5, "hint": "Look closely at the tuft at the tip of the lion's tail."}, {"id": 45, "title": "Tiger", "image": "assets/images/pool/card_45.jpg", "pct_x": 78.4, "pct_y_top": 20.4, "pct_y_bot": 62.4, "hint": "Look at the black stripe near the tip of the tiger's tail."}, {"id": 46, "title": "Deer", "image": "assets/images/pool/card_46.jpg", "pct_x": 55.0, "pct_y_top": 15.0, "pct_y_bot": 57.9, "hint": "Look at the top-right branch tip of the deer's antler."}, {"id": 47, "title": "Squirrel", "image": "assets/images/pool/card_47.jpg", "pct_x": 75.7, "pct_y_top": 26.6, "pct_y_bot": 68.6, "hint": "Look at the inner curved line on the squirrel's tail."}, {"id": 48, "title": "Hedgehog", "image": "assets/images/pool/card_48.jpg", "pct_x": 62.4, "pct_y_top": 19.0, "pct_y_bot": 58.6, "hint": "Look at the shape of the spines on the right side of the hedgehog's back."}, {"id": 49, "title": "Bear", "image": "assets/images/pool/card_49.jpg", "pct_x": 67.7, "pct_y_top": 47.7, "pct_y_bot": 90.2, "hint": "Look at the center paw pad on the bear's right foot.", "radius": 8.5}, {"id": 50, "title": "Penguin", "image": "assets/images/pool/card_50.jpg", "pct_x": 50.0, "pct_y_top": 26.7, "pct_y_bot": 69.3, "hint": "Look at the dividing line on the penguin's beak.", "radius": 8.5}, {"id": 51, "title": "Owl", "image": "assets/images/pool/card_51.jpg", "pct_x": 59.0, "pct_y_top": 26.6, "pct_y_bot": 68.4, "hint": "Notice the thickness of the black outline around the owl's right eye.", "radius": 10.5}, {"id": 52, "title": "Parrot", "image": "assets/images/pool/card_52.jpg", "pct_x": 51.1, "pct_y_top": 33.3, "pct_y_bot": 74.2, "hint": "Look at the curved line across the parrot's wing."}, {"id": 53, "title": "Peacock", "image": "assets/images/pool/card_53.jpg", "pct_x": 65.3, "pct_y_top": 20.2, "pct_y_bot": 62.1, "hint": "Look at the blue eye-spot on the top-right peacock tail feather."}, {"id": 54, "title": "Duck", "image": "assets/images/pool/card_54.jpg", "pct_x": 61.6, "pct_y_top": 38.7, "pct_y_bot": 79.7, "hint": "Look closely at the edge of the duck's wingtip.", "radius": 9.0}, {"id": 55, "title": "Turtle", "image": "assets/images/pool/card_55.jpg", "pct_x": 64.9, "pct_y_top": 25.6, "pct_y_bot": 66.0, "hint": "Look at the diagonal dividing line on the top-right of the turtle's shell."}, {"id": 56, "title": "Frog", "image": "assets/images/pool/card_56.jpg", "pct_x": 73.0, "pct_y_top": 49.7, "pct_y_bot": 91.0, "hint": "Notice the length of the toe on the frog's right hind foot."}, {"id": 57, "title": "Chameleon", "image": "assets/images/pool/card_57.jpg", "pct_x": 75.8, "pct_y_top": 40.9, "pct_y_bot": 78.7, "hint": "Look at the inner spiral tip of the chameleon's tail.", "radius": 8.0}, {"id": 58, "title": "Goldfish", "image": "assets/images/pool/card_58.jpg", "pct_x": 79.2, "pct_y_top": 25.3, "pct_y_bot": 63.6, "hint": "Look at the line tip in the upper part of the goldfish's tail fin."}, {"id": 59, "title": "Seahorse", "image": "assets/images/pool/card_59.jpg", "pct_x": 60.0, "pct_y_top": 31.1, "pct_y_bot": 71.4, "hint": "Look at the black line inside the seahorse's dorsal fin.", "radius": 9.0}, {"id": 60, "title": "Octopus", "image": "assets/images/pool/card_60.jpg", "pct_x": 77.5, "pct_y_top": 24.1, "pct_y_bot": 66.3, "hint": "Look at the shape of the suction cup near the top-right tentacle tip."}, {"id": 61, "title": "Butterfly", "image": "assets/images/pool/card_61.jpg", "pct_x": 76.2, "pct_y_top": 20.9, "pct_y_bot": 61.6, "hint": "Look at the blue spot near the top-right wingtip of the butterfly."}, {"id": 62, "title": "Ladybug", "image": "assets/images/pool/card_62.jpg", "pct_x": 62.3, "pct_y_top": 16.1, "pct_y_bot": 56.8, "hint": "Notice the size of the yellow tip on the right antenna."}, {"id": 63, "title": "Snail", "image": "assets/images/pool/card_63.jpg", "pct_x": 57.7, "pct_y_top": 36.0, "pct_y_bot": 73.6, "hint": "Look at the inner spiral line on the snail's shell."}, {"id": 64, "title": "Sunflower", "image": "assets/images/pool/card_64.jpg", "pct_x": 65.0, "pct_y_top": 33.8, "pct_y_bot": 76.5, "hint": "Look at the midrib vein on the right leaf of the sunflower.", "radius": 8.0}, {"id": 65, "title": "Bike Helmet", "image": "assets/images/pool/card_65.jpg", "pct_x": 69.0, "pct_y_top": 29.4, "pct_y_bot": 66.9, "hint": "Notice the length of the air vent at the back of the helmet.", "radius": 14.0}, {"id": 66, "title": "Watering Can", "image": "assets/images/pool/card_66.jpg", "pct_x": 79.0, "pct_y_top": 35.0, "pct_y_bot": 73.0, "hint": "Look at the inner gap of the watering can's handle.", "radius": 12.5}, {"id": 67, "title": "Traffic Light", "image": "assets/images/pool/card_67.jpg", "pct_x": 50.0, "pct_y_top": 34.0, "pct_y_bot": 74.0, "hint": "Look at the rim around the center yellow light.", "radius": 10.0}, {"id": 68, "title": "Desk Fan", "image": "assets/images/pool/card_68.jpg", "pct_x": 67.0, "pct_y_top": 24.0, "pct_y_bot": 65.0, "hint": "Look at the fan grille bars on the upper-right side.", "radius": 9.0}, {"id": 69, "title": "Flashlight", "image": "assets/images/pool/card_69.jpg", "pct_x": 51.0, "pct_y_top": 38.0, "pct_y_bot": 73.0, "hint": "Look at the shape of the flashlight power button.", "radius": 10.0}, {"id": 70, "title": "Padlock", "image": "assets/images/pool/card_70.jpg", "pct_x": 50.0, "pct_y_top": 44.0, "pct_y_bot": 84.0, "hint": "Notice the vertical tail length of the keyhole."}, {"id": 71, "title": "Stapler", "image": "assets/images/pool/card_71.jpg", "pct_x": 23.0, "pct_y_top": 35.5, "pct_y_bot": 73.3, "hint": "Look at the rectangular slot near the front tip of the stapler.", "radius": 9.0}, {"id": 72, "title": "Tape Dispenser", "image": "assets/images/pool/card_72.jpg", "pct_x": 41.6, "pct_y_top": 31.3, "pct_y_bot": 69.0, "hint": "Notice the size of the center hole in the tape roll.", "radius": 11.5}, {"id": 73, "title": "Whistle", "image": "assets/images/pool/card_73.jpg", "pct_x": 46.0, "pct_y_top": 30.0, "pct_y_bot": 67.0, "hint": "Look at the corner of the sound slot on top of the whistle.", "radius": 14.5}, {"id": 74, "title": "USB Flash Drive", "image": "assets/images/pool/card_74.jpg", "pct_x": 19.4, "pct_y_top": 35.0, "pct_y_bot": 69.5, "hint": "Look at the top hole on the metal USB connector.", "radius": 8.5}, {"id": 75, "title": "Headphones", "image": "assets/images/pool/card_75.jpg", "pct_x": 64.0, "pct_y_top": 41.0, "pct_y_bot": 81.0, "hint": "Look at the inner gap of the right ear cup.", "radius": 9.5}, {"id": 76, "title": "Computer Mouse", "image": "assets/images/pool/card_76.jpg", "pct_x": 50.0, "pct_y_top": 25.0, "pct_y_bot": 65.0, "hint": "Count the notches on the mouse scroll wheel.", "radius": 8.0}, {"id": 77, "title": "Game Controller", "image": "assets/images/pool/card_77.jpg", "pct_x": 24.5, "pct_y_top": 31.5, "pct_y_bot": 70.0, "hint": "Look at the left arm of the cross-shaped D-pad."}, {"id": 78, "title": "Binoculars", "image": "assets/images/pool/card_78.jpg", "pct_x": 61.0, "pct_y_top": 44.0, "pct_y_bot": 84.0, "hint": "Notice the thickness of the right lens rim.", "radius": 17.0}, {"id": 79, "title": "Microscope", "image": "assets/images/pool/card_79.jpg", "pct_x": 62.0, "pct_y_top": 38.0, "pct_y_bot": 79.0, "hint": "Notice the size of the center hole on the focus knob."}, {"id": 80, "title": "Telescope", "image": "assets/images/pool/card_80.jpg", "pct_x": 63.0, "pct_y_top": 48.0, "pct_y_bot": 86.6, "hint": "Look at the foot cap on the rightmost tripod leg."}, {"id": 81, "title": "Weighing Scale", "image": "assets/images/pool/card_81.jpg", "pct_x": 57.4, "pct_y_top": 28.5, "pct_y_bot": 70.2, "hint": "Look at the dial tick mark near the 1 o'clock position."}, {"id": 82, "title": "Bell", "image": "assets/images/pool/card_82.jpg", "pct_x": 50.0, "pct_y_top": 47.5, "pct_y_bot": 87.3, "hint": "Look at the shape of the clapper beneath the bell."}, {"id": 83, "title": "Guitar", "image": "assets/images/pool/card_83.jpg", "pct_x": 50.0, "pct_y_top": 37.5, "pct_y_bot": 80.4, "hint": "Notice the size of the sound hole in the center of the guitar body.", "radius": 10.5}, {"id": 84, "title": "Snare Drum", "image": "assets/images/pool/card_84.jpg", "pct_x": 40.4, "pct_y_top": 42.3, "pct_y_bot": 80.4, "hint": "Look at the black groove in the second drum lug from the left."}, {"id": 85, "title": "Violin", "image": "assets/images/pool/card_85.jpg", "pct_x": 56.6, "pct_y_top": 17.5, "pct_y_bot": 60.5, "hint": "Look at the shape of the tuning peg on the upper-right side."}, {"id": 86, "title": "Rolling Pin", "image": "assets/images/pool/card_86.jpg", "pct_x": 80.0, "pct_y_top": 38.5, "pct_y_bot": 71.7, "hint": "Count the rings on the right handle of the rolling pin."}, {"id": 87, "title": "Chef Hat", "image": "assets/images/pool/card_87.jpg", "pct_x": 69.0, "pct_y_top": 40.0, "pct_y_bot": 80.3, "hint": "Look at the rightmost seam line on the chef hat.", "radius": 8.0}, {"id": 88, "title": "Treasure Chest", "image": "assets/images/pool/card_88.jpg", "pct_x": 43.6, "pct_y_top": 37.3, "pct_y_bot": 77.4, "hint": "Look at the black keyhole slot in the center of the chest lock plate."}, {"id": 89, "title": "Toy Train", "image": "assets/images/pool/card_89.jpg", "pct_x": 78.0, "pct_y_top": 31.8, "pct_y_bot": 72.4, "hint": "Look at the bottom-right corner of the train cab window."}, {"id": 90, "title": "Hot Air Balloon", "image": "assets/images/pool/card_90.jpg", "pct_x": 56.1, "pct_y_top": 45.6, "pct_y_bot": 87.0, "hint": "Look at the vertical weave lines in the balloon basket."}, {"id": 91, "title": "Hourglass", "image": "assets/images/pool/card_91.jpg", "pct_x": 50.0, "pct_y_top": 33.3, "pct_y_bot": 74.0, "hint": "Notice the width of the narrow glass neck in the middle of the hourglass.", "radius": 9.0}, {"id": 92, "title": "Lantern", "image": "assets/images/pool/card_92.jpg", "pct_x": 50.0, "pct_y_top": 18.0, "pct_y_bot": 61.0, "hint": "Look at the inner gap of the lantern's carrying handle.", "radius": 19.0}, {"id": 93, "title": "Spray Bottle", "image": "assets/images/pool/card_93.jpg", "pct_x": 42.3, "pct_y_top": 25.5, "pct_y_bot": 67.0, "hint": "Look at the gap between the trigger and the bottle neck."}, {"id": 94, "title": "Pencil Sharpener", "image": "assets/images/pool/card_94.jpg", "pct_x": 33.3, "pct_y_top": 42.3, "pct_y_bot": 81.0, "hint": "Look at the yellow rim around the pencil insertion hole.", "radius": 12.0}];
+
+    const RUN_SIZE = 10;
+    let activeLevels = [];
+    let curRunIdx = 0;
+    let runStars = Array(RUN_SIZE).fill(0);
+    let hintsRemaining = Array(RUN_SIZE).fill(3);
+    let isFound = false;
+    let isLoadingImage = false;
+    let winTimeoutId = null;
+    let soundOn = true;
+    let viewMode = 'fit'; // 'fit' | 'expanded'
+    let currentRound = 1;
+    let playedHistoryIds = [];
+
+    // LocalStorage State Management
+    const STORAGE_KEY = 'apisit_spot_diff_pool_v10';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentRound: currentRound,
+          playedHistoryIds: playedHistoryIds,
+          activeLevelIds: activeLevels.map(l => l.id),
+          curRunIdx: curRunIdx,
+          runStars: runStars,
+          hintsRemaining: hintsRemaining
+        }));
+      } catch(e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('apisit_spot_diff_pool_v4') || localStorage.getItem('apisit_spot_diff_pool_v3');
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (typeof d.currentRound === 'number') currentRound = d.currentRound;
+          if (Array.isArray(d.playedHistoryIds)) playedHistoryIds = d.playedHistoryIds;
+          
+          if (Array.isArray(d.activeLevelIds) && d.activeLevelIds.length === RUN_SIZE) {
+            const activePool = MASTER_LEVELS.filter(l => l.active !== false);
+            const restored = d.activeLevelIds.map(id => activePool.find(l => l.id === id)).filter(Boolean);
+            if (restored.length === RUN_SIZE) {
+              activeLevels = restored;
+              if (Array.isArray(d.runStars) && d.runStars.length === RUN_SIZE) runStars = d.runStars;
+              if (Array.isArray(d.hintsRemaining) && d.hintsRemaining.length === RUN_SIZE) hintsRemaining = d.hintsRemaining;
+              if (typeof d.curRunIdx === 'number' && d.curRunIdx >= 0 && d.curRunIdx < RUN_SIZE) curRunIdx = d.curRunIdx;
+              return true;
+            }
+          }
+        }
+      } catch(e) {}
+      return false;
+    }
+
+    // In-Memory Image Preloader & Next-Round Pre-Warming Queue
+    const imageCache = new Map();
+    let prewarmedNextRun = null;
+    let preloadSessionId = 0;
+
+    function preloadImage(url, highPriority = false) {
+      if (!url) return Promise.resolve();
+      const existing = imageCache.get(url);
+      if (existing) {
+        if (existing.complete && existing.naturalWidth > 0) {
+          return Promise.resolve(existing);
+        }
+        return existing._promise || Promise.resolve(existing);
+      }
+
+      const img = new Image();
+      img.decoding = 'async';
+      if ('fetchPriority' in img) {
+        img.fetchPriority = highPriority ? 'high' : 'low';
+      }
+      const p = new Promise(resolve => {
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(img);
+      });
+      img._promise = p;
+      img.src = url;
+      imageCache.set(url, img);
+      return p;
+    }
+
+    // Pure helper to compute a fair 10-card run from any given history state
+    function computeNextRunFromHistory(sourceHistoryIds) {
+      const pool = MASTER_LEVELS.filter(lvl => lvl.active !== false);
+      let nextHistoryIds = [...sourceHistoryIds];
+      let unplayed = pool.filter(lvl => !nextHistoryIds.includes(lvl.id));
+      let selected = [];
+
+      if (unplayed.length >= RUN_SIZE) {
+        const shuffledUnplayed = [...unplayed];
+        for (let i = shuffledUnplayed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffledUnplayed[i], shuffledUnplayed[j]] = [shuffledUnplayed[j], shuffledUnplayed[i]];
+        }
+        selected = shuffledUnplayed.slice(0, RUN_SIZE);
+      } else {
+        selected = [...unplayed];
+        nextHistoryIds = [];
+        const needed = RUN_SIZE - selected.length;
+        const availablePool = pool.filter(lvl => !selected.some(s => s.id === lvl.id));
+        for (let i = availablePool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [availablePool[i], availablePool[j]] = [availablePool[j], availablePool[i]];
+        }
+        selected = selected.concat(availablePool.slice(0, needed));
+        for (let i = selected.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [selected[i], selected[j]] = [selected[j], selected[i]];
+        }
+      }
+
+      selected.forEach(lvl => {
+        if (!nextHistoryIds.includes(lvl.id)) nextHistoryIds.push(lvl.id);
+      });
+
+      return { selected, nextHistoryIds };
+    }
+
+    function ensureNextRunPrewarmed() {
+      if (!prewarmedNextRun) {
+        prewarmedNextRun = computeNextRunFromHistory(playedHistoryIds);
+      }
+      // Preload the first 3 cards of the upcoming round so clicking "New Round" is instantaneous
+      const previewSlice = prewarmedNextRun.selected.slice(0, 3);
+      previewSlice.forEach(lvl => preloadImage(lvl.image, false));
+    }
+
+    async function scheduleRunPreload(startIdx) {
+      const sessionId = ++preloadSessionId;
+      if (!activeLevels || activeLevels.length === 0) return;
+
+      // Build ordered lookahead list: current -> subsequent unsolved -> remaining in current run
+      const order = [];
+      for (let offset = 1; offset < activeLevels.length; offset++) {
+        const idx = (startIdx + offset) % activeLevels.length;
+        if (runStars[idx] === 0) order.push(activeLevels[idx].image);
+      }
+      for (let idx = 0; idx < activeLevels.length; idx++) {
+        const url = activeLevels[idx].image;
+        if (idx !== startIdx && !order.includes(url)) order.push(url);
+      }
+
+      // Immediately kick off the next 2 upcoming levels in parallel for instant "Next Level" clicks
+      const immediate = order.slice(0, 2);
+      const rest = order.slice(2);
+      await Promise.all(immediate.map(url => preloadImage(url, true)));
+
+      if (sessionId !== preloadSessionId) return;
+
+      // Load remaining levels in the current 10-card run in pairs
+      for (let i = 0; i < rest.length; i += 2) {
+        if (sessionId !== preloadSessionId) return;
+        const batch = rest.slice(i, i + 2);
+        await Promise.all(batch.map(url => preloadImage(url, false)));
+      }
+
+      // Once current run is cached, pre-generate and warm up the next round!
+      if (sessionId === preloadSessionId) {
+        ensureNextRunPrewarmed();
+      }
+    }
+
+    // Dynamic Pool Shuffle Engine (Exhaustive Fair Pool: Guarantees 100% of puzzles are seen before any repeat)
+    function startNewRun(incrementRound = true) {
+      if (incrementRound && activeLevels.length > 0) {
+        currentRound++;
+      }
+
+      // Use pre-warmed next run if available for 0ms instant round switch
+      const nextRun = prewarmedNextRun || computeNextRunFromHistory(playedHistoryIds);
+      prewarmedNextRun = null;
+
+      activeLevels = nextRun.selected;
+      playedHistoryIds = nextRun.nextHistoryIds;
+
+      curRunIdx = 0;
+      runStars = Array(RUN_SIZE).fill(0);
+      hintsRemaining = Array(RUN_SIZE).fill(3);
+      saveState();
+
+      const rb = document.getElementById('round-badge');
+      if (rb) rb.textContent = `Round ${currentRound}`;
+      loadLevel(0);
+    }
+
+    function confirmNewRun() {
+      const totalStars = runStars.reduce((a, b) => a + b, 0);
+      if (totalStars > 0 && curRunIdx < RUN_SIZE - 1) {
+        if (!confirm('Start a new round with 10 randomized puzzles? (Current round stars will reset)')) {
+          return;
+        }
+      }
+      startNewRun();
+    }
+
+    // Web Audio Synthesizer
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playTone(freq, type, dur, start = 0, vol = 0.2) {
+      if (!soundOn) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + start);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime + start);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + start + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + start);
+        osc.stop(audioCtx.currentTime + start + dur);
+      } catch(e) {}
+    }
+
+    function sfxCorrect() {
+      playTone(523, 'sine', 0.15, 0);
+      playTone(659, 'sine', 0.18, 0.1);
+      playTone(784, 'sine', 0.3, 0.2);
+    }
+    function sfxWrong() {
+      if (!soundOn) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        // Layer 1: Punchy Impact Kick (Fast percussive transient)
+        const kickOsc = audioCtx.createOscillator();
+        const kickGain = audioCtx.createGain();
+        kickOsc.type = 'sine';
+        kickOsc.frequency.setValueAtTime(260, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(45, now + 0.08);
+        kickGain.gain.setValueAtTime(0.35, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        kickOsc.connect(kickGain);
+        kickGain.connect(audioCtx.destination);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.09);
+
+        // Layer 2: Dramatic Descending Arcade Bwoomp (Warm filtered sawtooth)
+        const buzz1 = audioCtx.createOscillator();
+        const buzzGain1 = audioCtx.createGain();
+        buzz1.type = 'sawtooth';
+        buzz1.frequency.setValueAtTime(196, now + 0.02);
+        buzz1.frequency.exponentialRampToValueAtTime(98, now + 0.22);
+        buzzGain1.gain.setValueAtTime(0.22, now + 0.02);
+        buzzGain1.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 0.24);
+
+        buzz1.connect(filter);
+        filter.connect(buzzGain1);
+        buzzGain1.connect(audioCtx.destination);
+        buzz1.start(now + 0.02);
+        buzz1.stop(now + 0.24);
+
+        // Layer 3: Sub-bass Tension Wobble (Bouncy game error tone)
+        const buzz2 = audioCtx.createOscillator();
+        const buzzGain2 = audioCtx.createGain();
+        buzz2.type = 'triangle';
+        buzz2.frequency.setValueAtTime(155, now + 0.08);
+        buzz2.frequency.exponentialRampToValueAtTime(70, now + 0.27);
+        buzzGain2.gain.setValueAtTime(0.25, now + 0.08);
+        buzzGain2.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        buzz2.connect(buzzGain2);
+        buzzGain2.connect(audioCtx.destination);
+        buzz2.start(now + 0.08);
+        buzz2.stop(now + 0.28);
+      } catch(e) {}
+    }
+    function sfxHint() {
+      playTone(440, 'sine', 0.12, 0);
+      playTone(880, 'sine', 0.25, 0.08);
+    }
+    function sfxWin() {
+      [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.3, i * 0.12, 0.25));
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    function toggleViewMode() {
+      viewMode = (viewMode === 'fit') ? 'expanded' : 'fit';
+      document.documentElement.setAttribute('data-view', viewMode);
+      const btn = document.getElementById('btn-view-mode');
+      if (btn) {
+        btn.textContent = (viewMode === 'fit') ? '🖥️ Fit Screen' : '🔍 Expanded View';
+      }
+    }
+
+    // Confetti Engine
+    const cCanvas = document.getElementById('confetti-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confettiParts = [];
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function fireConfetti() {
+      const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6'];
+      for (let i = 0; i < 75; i++) {
+        confettiParts.push({
+          x: cCanvas.width / 2 + (Math.random() - 0.5) * 180,
+          y: cCanvas.height / 2 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 10 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          life: 1.0
+        });
+      }
+      if (confettiParts.length > 0) requestAnimationFrame(loopConfetti);
+    }
+
+    function loopConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      for (let i = confettiParts.length - 1; i >= 0; i--) {
+        const p = confettiParts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.rot += p.vRot;
+        p.life -= 0.012;
+        if (p.life <= 0 || p.y > cCanvas.height) {
+          confettiParts.splice(i, 1);
+          continue;
+        }
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+      if (confettiParts.length > 0) requestAnimationFrame(loopConfetti);
+    }
+
+    // Game Core
+    function loadLevel(idx) {
+      // Cancel any pending win modal transition from previous level
+      if (winTimeoutId) {
+        clearTimeout(winTimeoutId);
+        winTimeoutId = null;
+      }
+
+      curRunIdx = idx;
+      isFound = (runStars[curRunIdx] > 0);
+      const lvl = activeLevels[curRunIdx];
+
+      // Update badge, title, buttons across both desktop & mobile
+      ['level-badge', 'level-badge-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `🌟 Level ${curRunIdx + 1} / ${RUN_SIZE}`;
+      });
+      ['level-title', 'level-title-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = lvl.title;
+      });
+
+      const rb = document.getElementById('round-badge');
+      if (rb) rb.textContent = `Round ${currentRound}`;
+
+      // Reset markers and hint indicators
+      document.getElementById('ring-top').style.display = isFound ? 'block' : 'none';
+      document.getElementById('ring-bot').style.display = isFound ? 'block' : 'none';
+      document.getElementById('hint-top').style.display = 'none';
+      document.getElementById('hint-bot').style.display = 'none';
+      document.getElementById('hint-banner').style.display = 'none';
+
+      document.getElementById('ring-top').style.left = `${lvl.pct_x}%`;
+      document.getElementById('ring-top').style.top = `${lvl.pct_y_top}%`;
+      document.getElementById('ring-bot').style.left = `${lvl.pct_x}%`;
+      document.getElementById('ring-bot').style.top = `${lvl.pct_y_bot}%`;
+
+      document.getElementById('hint-top').style.left = `${lvl.pct_x}%`;
+      document.getElementById('hint-top').style.top = `${lvl.pct_y_top}%`;
+      document.getElementById('hint-bot').style.left = `${lvl.pct_x}%`;
+      document.getElementById('hint-bot').style.top = `${lvl.pct_y_bot}%`;
+
+      ['btn-prev', 'btn-prev-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = (curRunIdx === 0);
+      });
+      ['btn-next', 'btn-next-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = (curRunIdx >= RUN_SIZE - 1);
+      });
+
+      // Asynchronous Image Load Lock with Instant Cache Swap
+      const stage = document.getElementById('stage-wrapper');
+      const img = document.getElementById('card-img');
+      const cached = imageCache.get(lvl.image);
+      const isAlreadyCached = !!(cached && cached.complete && cached.naturalWidth > 0);
+
+      const onImageReady = () => {
+        isLoadingImage = false;
+        stage.classList.remove('loading');
+        updateHintUI();
+        scheduleRunPreload(curRunIdx);
+      };
+
+      if (isAlreadyCached) {
+        isLoadingImage = false;
+        stage.classList.remove('loading');
+        img.onload = null;
+        img.onerror = null;
+        img.src = lvl.image;
+        onImageReady();
+      } else {
+        isLoadingImage = true;
+        stage.classList.add('loading');
+        preloadImage(lvl.image, true);
+        img.onload = onImageReady;
+        img.onerror = onImageReady;
+        img.src = lvl.image;
+        if (img.complete && img.naturalWidth > 0) {
+          onImageReady();
+        }
+      }
+
+      updateHintUI();
+      updateStarsUI();
+      saveState();
+    }
+
+    function updateHintUI() {
+      const h = (hintsRemaining[curRunIdx] !== undefined) ? hintsRemaining[curRunIdx] : 3;
+      ['hint-num', 'hint-num-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = h;
+      });
+      ['btn-hint', 'btn-hint-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = (h <= 0 || isFound || isLoadingImage);
+      });
+    }
+
+    function isRunComplete() {
+      return runStars.length === RUN_SIZE && runStars.every(s => s > 0);
+    }
+
+    function updateStarsUI() {
+      const total = runStars.reduce((a, b) => a + b, 0);
+      ['stars-display', 'stars-display-m'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `⭐ ${total} / 30 Stars`;
+      });
+
+      // Update certificate button and status tag states
+      const allDone = isRunComplete();
+      const clearedCount = runStars.filter(s => s > 0).length;
+      const btnCert = document.getElementById('btn-open-cert');
+      const tagCert = document.getElementById('cert-status-tag');
+
+      if (btnCert) {
+        if (allDone) {
+          btnCert.classList.remove('locked');
+          btnCert.innerHTML = '🏆 View Detective Certificate (Unlocked!)';
+        } else {
+          btnCert.classList.add('locked');
+          btnCert.innerHTML = `🔒 Unlock Certificate (${clearedCount} / ${RUN_SIZE} Cleared)`;
+        }
+      }
+
+      if (tagCert) {
+        if (allDone) {
+          tagCert.classList.remove('locked');
+          tagCert.textContent = '🏆 Certificate (Unlocked)';
+        } else {
+          tagCert.classList.add('locked');
+          tagCert.textContent = '🔒 Certificate';
+        }
+      }
+
+      renderLevelPills();
+    }
+
+    function renderLevelPills() {
+      const grid = document.getElementById('level-pills-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      activeLevels.forEach((lvl, i) => {
+        const pill = document.createElement('button');
+        const isCur = (i === curRunIdx);
+        const stars = runStars[i];
+        pill.className = `level-pill ${isCur ? 'active' : ''}`;
+        pill.innerHTML = `
+          <span class="pill-num">${i + 1}</span>
+          <span class="pill-stars">${stars > 0 ? '⭐'.repeat(stars) : '☆☆☆'}</span>
+        `;
+        pill.title = lvl.title;
+        pill.onclick = () => loadLevel(i);
+        grid.appendChild(pill);
+      });
+    }
+
+    // Isotropic circular hit detection
+    function handleTap(e) {
+      if (isFound || isLoadingImage) return;
+
+      const img = document.getElementById('card-img');
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      const aspect = rect.height / rect.width;
+
+      const lvl = activeLevels[curRunIdx];
+
+      // Isotropic Euclidean Distance: scale Y difference by aspect ratio so 1 unit in X equals 1 unit in Y
+      const dx = x - lvl.pct_x;
+      const dyTop = (y - lvl.pct_y_top) * aspect;
+      const dyBot = (y - lvl.pct_y_bot) * aspect;
+
+      const dTop = Math.hypot(dx, dyTop);
+      const dBot = Math.hypot(dx, dyBot);
+      const hitRadius = lvl.radius || 6.8;
+
+      if (dTop <= hitRadius || dBot <= hitRadius) {
+        // WIN!
+        isFound = true;
+        sfxCorrect();
+        document.getElementById('ring-top').style.display = 'block';
+        document.getElementById('ring-bot').style.display = 'block';
+        runStars[curRunIdx] = 3;
+        updateStarsUI();
+        updateHintUI();
+        fireConfetti();
+        saveState();
+
+        const solvedIdx = curRunIdx;
+        winTimeoutId = setTimeout(() => {
+          if (curRunIdx !== solvedIdx) return; // User navigated to another level during delay
+
+          const allCleared = isRunComplete();
+          if (allCleared) {
+            document.getElementById('win-modal-title').textContent = '🏆 Awesome! All 10 Levels Cleared!';
+            document.getElementById('win-modal-desc').textContent = `You completed all 10 puzzles in Round ${currentRound} perfectly! ⭐⭐⭐`;
+            document.getElementById('btn-modal-next').textContent = '🏆 Claim Detective Certificate';
+          } else {
+            const nextUnsolved = runStars.findIndex(s => s === 0);
+            const remainCount = runStars.filter(s => s === 0).length;
+            document.getElementById('win-modal-title').textContent = 'Great Job! You Found It!';
+            document.getElementById('win-modal-desc').textContent = `True eagle eyes! You earned 3 stars ⭐⭐⭐ (${remainCount} levels remaining in this round)`;
+            document.getElementById('btn-modal-next').textContent = (nextUnsolved !== -1) ? `Go to Level ${nextUnsolved + 1} ➡️` : 'Next Level ➡️';
+          }
+          document.getElementById('win-modal').style.display = 'flex';
+        }, 500);
+      } else {
+        // MISS!
+        sfxWrong();
+        const pop = document.createElement('div');
+        pop.className = 'wrong-pop';
+        pop.textContent = '❌';
+        pop.style.left = `${x}%`;
+        pop.style.top = `${y}%`;
+        document.getElementById('tap-effects').appendChild(pop);
+        setTimeout(() => pop.remove(), 550);
+
+        const stage = document.getElementById('stage-wrapper');
+        stage.classList.add('stage-shake');
+        setTimeout(() => stage.classList.remove('stage-shake'), 350);
+      }
+    }
+
+    function showHint() {
+      const h = (hintsRemaining[curRunIdx] !== undefined) ? hintsRemaining[curRunIdx] : 3;
+      if (h <= 0 || isFound || isLoadingImage) return;
+
+      hintsRemaining[curRunIdx] = h - 1;
+      updateHintUI();
+      saveState();
+
+      sfxHint();
+      document.getElementById('hint-text').textContent = '💡 Hint: ' + activeLevels[curRunIdx].hint;
+      document.getElementById('hint-banner').style.display = 'flex';
+
+      document.getElementById('hint-top').style.display = 'block';
+      document.getElementById('hint-bot').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('hint-top').style.display = 'none';
+        document.getElementById('hint-bot').style.display = 'none';
+      }, 3000);
+    }
+
+    function hideHint() {
+      document.getElementById('hint-banner').style.display = 'none';
+    }
+
+    function changeLevel(delta) {
+      if (winTimeoutId) {
+        clearTimeout(winTimeoutId);
+        winTimeoutId = null;
+      }
+      if (delta === 0) {
+        loadLevel(curRunIdx);
+        return;
+      }
+      const n = curRunIdx + delta;
+      if (n >= 0 && n < RUN_SIZE) loadLevel(n);
+    }
+
+    function closeWinModal() {
+      document.getElementById('win-modal').style.display = 'none';
+    }
+
+    function nextLevelFromModal() {
+      closeWinModal();
+      if (isRunComplete()) {
+        openCertModal();
+      } else {
+        // Jump to next unsolved level if current is last, or next unsolved
+        const nextUnsolved = runStars.findIndex((s, i) => i > curRunIdx && s === 0);
+        if (nextUnsolved !== -1) {
+          loadLevel(nextUnsolved);
+        } else {
+          const firstUnsolved = runStars.findIndex(s => s === 0);
+          if (firstUnsolved !== -1) {
+            loadLevel(firstUnsolved);
+          } else if (curRunIdx < RUN_SIZE - 1) {
+            loadLevel(curRunIdx + 1);
+          }
+        }
+      }
+    }
+
+    // Certificate Generator with access protection
+    function openCertModal() {
+      if (!isRunComplete()) {
+        const clearedCount = runStars.filter(s => s > 0).length;
+        const totalStars = runStars.reduce((a, b) => a + b, 0);
+        alert(`🔒 Certificate Locked!\n\nYou have cleared ${clearedCount} / ${RUN_SIZE} levels (${totalStars} / 30 stars).\nComplete all 10 levels in this round to unlock your certificate!`);
+        return;
+      }
+      sfxWin();
+      fireConfetti();
+      document.getElementById('cert-modal').style.display = 'flex';
+      drawCert();
+      const nameInput = document.getElementById('cert-name');
+      nameInput.removeEventListener('input', drawCert);
+      nameInput.addEventListener('input', drawCert);
+    }
+
+    function closeCertModal() {
+      document.getElementById('cert-modal').style.display = 'none';
+    }
+
+    // Preload Author Photo Logo for Certificate Badge
+    const certLogoImg = new Image();
+    certLogoImg.src = 'assets/images/author-logo.png';
+    certLogoImg.onload = () => {
+      const certModal = document.getElementById('cert-modal');
+      if (certModal && certModal.style.display === 'flex') {
+        drawCert();
+      }
+    };
+
+    function drawCert() {
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const name = document.getElementById('cert-name').value.trim() || 'Eagle-Eye Junior Detective';
+      const activeTotal = MASTER_LEVELS.filter(l => l.active !== false).length;
+
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+      ctx.strokeStyle = '#4F46E5';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(26, 26, canvas.width - 52, canvas.height - 52);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#312E81';
+      ctx.font = 'bold 36px "Prompt", sans-serif';
+      ctx.fillText('CERTIFICATE OF ACHIEVEMENT', canvas.width / 2, 110);
+
+      ctx.fillStyle = '#D97706';
+      ctx.font = 'bold 20px "Prompt", sans-serif';
+      ctx.fillText(`★ Spot The Difference Champion — Round ${currentRound} ★`, canvas.width / 2, 150);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '16px "Prompt", sans-serif';
+      ctx.fillText('This certificate is proudly presented to', canvas.width / 2, 210);
+
+      ctx.fillStyle = '#1E1B4B';
+      ctx.font = 'bold 38px "Prompt", sans-serif';
+      ctx.fillText(name, canvas.width / 2, 270);
+
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2 - 220, 285);
+      ctx.lineTo(canvas.width / 2 + 220, 285);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '18px "Prompt", sans-serif';
+      ctx.fillText('for demonstrating sharp observation, focus, and attention to detail', canvas.width / 2, 340);
+      ctx.fillText(`by completing all 10 challenging levels (${activeTotal}-puzzle pool) with excellence.`, canvas.width / 2, 372);
+
+      // Author Photo Logo Badge (Crisp & Balanced)
+      const badgeX = canvas.width / 2;
+      const badgeY = 448;
+      const badgeR = 36;
+
+      ctx.save();
+      // Outer Gold Halo
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, badgeR + 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fill();
+
+      // Badge Border
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Inner Circle Mask
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.clip();
+
+      if (certLogoImg.complete && certLogoImg.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(certLogoImg, badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2);
+      } else {
+        ctx.fillStyle = '#F59E0B';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '24px sans-serif';
+        ctx.fillText('🦅', badgeX, badgeY + 8);
+      }
+      ctx.restore();
+
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillStyle = '#64748B';
+      ctx.font = '14px "Prompt", sans-serif';
+      ctx.fillText(`Issued on ${today}`, canvas.width / 2, 514);
+
+      // Author Signature & Credit
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 12.5px "Prompt", sans-serif';
+      ctx.fillText('Dr. Apisit Tongchai — Independent Educator & Interactive EdTech Developer', canvas.width / 2, 538);
+    }
+
+    function downloadCert() {
+      if (!isRunComplete()) {
+        alert('Please complete all 10 levels in this round before downloading your certificate.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = `EagleEye_Detective_Certificate_Round${currentRound}.png`;
+      link.href = document.getElementById('cert-canvas').toDataURL('image/png');
+      link.click();
+    }
+
+    function openGamePopup() {
+      const popup = window.open(window.location.href, 'SpotDiffGame', 'width=1100,height=820,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
+      if (!popup || popup.closed || typeof popup.closed == 'undefined') {
+        alert('Pop-up blocked by browser. Please allow pop-ups or use the Fullscreen button instead!');
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // Dynamic Fullscreen Icon State Toggle
+    document.addEventListener('fullscreenchange', () => {
+      const enterIcon = document.getElementById('fullscreen-enter-icon');
+      const exitIcon = document.getElementById('fullscreen-exit-icon');
+      const btn = document.getElementById('btn-fullscreen');
+      if (!btn) return;
+      const isFull = !!document.fullscreenElement;
+      if (enterIcon && exitIcon) {
+        enterIcon.style.display = isFull ? 'none' : 'inline-block';
+        exitIcon.style.display = isFull ? 'inline-block' : 'none';
+      }
+      btn.title = isFull ? 'Exit Fullscreen' : 'Fullscreen';
+    });
+
+    // Initialize Game
+    const hasExisting = loadState();
+    if (!hasExisting) {
+      startNewRun(false);
+    } else {
+      loadLevel(curRunIdx);
+    }
+  </script>
+  <script src="game-en.js"></script>
+</body>
+</html>

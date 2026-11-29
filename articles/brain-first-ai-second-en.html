@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain First, AI Second: How Should We Use AI So We Still Think and Learn? - Dr. Apisit Tongchai</title>
+    
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Decoding MIT Media Lab's research on Cognitive Debt into the 'Brain First, AI Second' framework—so humans remain the primary thinkers and AI serves as a thinking partner.">
+    <meta name="keywords" content="Brain First AI Second, Cognitive Debt, MIT Media Lab, EEG, ChatGPT, Gemini, AI in Education, Learning Innovation, Dr. Apisit Tongchai">
+    <meta name="author" content="Dr. Apisit Tongchai">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://apisit-man.github.io/articles/brain-first-ai-second-en.html">
+    <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/articles/brain-first-ai-second.html">
+    <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/articles/brain-first-ai-second-en.html">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Brain First, AI Second: How Should We Use AI So We Still Think and Learn? - Dr. Apisit Tongchai">
+    <meta property="og:description" content="Decoding MIT Media Lab's research on Cognitive Debt when using AI for writing, and applying the Brain First, AI Second principle to learning and teaching.">
+    <meta property="og:image" content="https://apisit-man.github.io/assets/images/articles/brain-first-ai-learner.jpg">
+    <meta property="og:url" content="https://apisit-man.github.io/articles/brain-first-ai-second-en.html">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Brain First, AI Second: How Should We Use AI So We Still Think and Learn?">
+    <meta property="twitter:description" content="Decoding MIT Media Lab's research on Cognitive Debt into the 'Brain First, AI Second' framework.">
+    <meta property="twitter:image" content="https://apisit-man.github.io/assets/images/articles/brain-first-ai-learner.jpg">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Brain First, AI Second: How Should We Use AI So We Still Think and Learn?",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Apisit Tongchai",
+        "jobTitle": "Independent Educator &amp; Researcher",
+        "url": "https://apisit-man.github.io/about-en.html"
+      },
+      "datePublished": "2026-09-21",
+      "dateModified": "2026-09-21",
+      "image": "https://apisit-man.github.io/assets/images/articles/brain-first-ai-learner.jpg",
+      "description": "An academic and pedagogical article on preventing Cognitive Debt and reframing AI as a thinking partner under the Brain First, AI Second principle.",
+      "publisher": {
+        "@type": "Person",
+        "name": "Dr. Apisit Tongchai"
+      },
+      "mainEntityOfPage": "https://apisit-man.github.io/articles/brain-first-ai-second-en.html"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+                        prompt: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Theme Switcher Init script -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        #reading-progress {
+            transition: width 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased transition-colors duration-300">
+
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-brand-500 via-indigo-500 to-sky-500 w-0"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/60 dark:border-slate-800/60 transition-colors duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+            <div class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent hover:scale-105 transition-transform">
+                <a href="../index-en.html" class="flex items-center gap-2">
+                    <span class="text-2xl leading-none">🏠</span>
+                    <span>Home</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="../about-en.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About Me</a>
+                <a href="../index-en.html#innovations" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Resources</a>
+                <a href="../research-en.html#articles" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Articles &amp; Research</a>
+                <a href="../about-en.html#contact" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                <!-- Divider -->
+                <div class="border-l border-slate-200 dark:border-slate-800 h-5"></div>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Theme">
+                    <svg id="theme-toggle-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="theme-toggle-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+
+                <!-- Language Link -->
+                <a href="brain-first-ai-second.html" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 text-xs font-semibold tracking-wide hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300" title="เปลี่ยนเป็นภาษาไทย (Switch to Thai)">
+                    🇹🇭 TH
+                </a>
+            </div>
+            
+            <!-- Mobile Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 md:hidden">
+                <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Theme">
+                    <svg class="w-4 h-4 hidden dark:block mobile-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg class="w-4 h-4 block dark:hidden mobile-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+                <button id="mobile-menu-button" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Navigation Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/60 dark:border-slate-800/60 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md px-6 py-4 space-y-3">
+            <a href="../about-en.html" class="block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 py-1">About Me</a>
+            <a href="../index-en.html#innovations" class="block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 py-1">Resources</a>
+            <a href="../research-en.html#articles" class="block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 py-1">Articles &amp; Research</a>
+            <a href="../about-en.html#contact" class="block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 py-1">Contact</a>
+            <a href="brain-first-ai-second.html" class="block text-sm font-medium text-slate-500 py-1">🇹🇭 ภาษาไทย (Thai Version)</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 md:px-6 py-10 max-w-4xl space-y-10">
+        
+        <!-- Back Link -->
+        <div>
+            <a href="../research-en.html#articles" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors group">
+                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span>Back to Articles &amp; Research</span>
+            </a>
+        </div>
+
+        <!-- Article Card Container -->
+        <article class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-3xl p-6 sm:p-10 md:p-14 shadow-xl shadow-slate-200/40 dark:shadow-none space-y-10">
+            
+            <!-- Article Header -->
+            <header class="space-y-5 border-b border-slate-100 dark:border-slate-800 pb-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/50 dark:border-brand-900/40">
+                        🧠 Brain First, AI Second
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-900/40">
+                        📊 MIT Media Lab Research
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-900/40">
+                        🤖 AI in Education
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40">
+                        ⏱️ ~6 min read
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                    Brain First, AI Second: How Should We Use AI So We Still Think and Learn?
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                    Decoding MIT Media Lab's research on <em>Cognitive Debt</em> into the <strong>“Brain First, AI Second”</strong> framework—so humans remain the primary thinkers, analysts, and sense-makers while AI serves as a thinking partner.
+                </p>
+
+                <!-- Author Profile Info -->
+                <div class="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <img src="../assets/images/profile-transparent.png" alt="Dr. Apisit Tongchai" class="w-12 h-12 object-contain drop-shadow-md" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Apisit+Tongchai&background=7c3aed&color=fff&size=200';">
+                    <div>
+                        <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <span>Dr. Apisit Tongchai</span>
+                            <span class="text-brand-600 dark:text-brand-400 text-xs px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 font-semibold">
+                                Educator &amp; Researcher
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Ph.D. in Science &amp; Technology Education • STEM &amp; Educational AI Specialist • September 21, 2026
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Lead Hero Image: Learner Perspective -->
+            <figure class="space-y-3">
+                <div class="overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none bg-slate-100 dark:bg-slate-950">
+                    <img src="../assets/images/articles/brain-first-ai-learner.jpg" alt="The Brain First, AI Second principle: learners think, draft, and question on their own before inviting AI in as a thinking partner" class="w-full h-auto object-cover transform hover:scale-[1.01] transition-transform duration-500">
+                </div>
+                <figcaption class="text-xs sm:text-sm text-center text-slate-500 dark:text-slate-400 italic">
+                    💡 <strong>Brain First, AI Second:</strong> When we think, ask questions, and draft ideas on our own first (My Thinking First), our cognitive processes engage at full capacity—only then do we invite AI in to expand our perspective as a “thinking partner.”
+                </figcaption>
+            </figure>
+
+            <!-- Executive Summary Callout Box -->
+            <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-brand-50 via-indigo-50/50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 border border-brand-100 dark:border-slate-800 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-brand-900 dark:text-brand-300 text-base">
+                    <span class="text-xl">⚡</span>
+                    <span>Executive Takeaway</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Relying on AI from the very start of a writing or problem-solving task may save time in the short run, but it comes at the cost of <strong>“Cognitive Debt”</strong> because the brain misses the opportunity to connect and construct knowledge on its own. The sustainable solution is not banning AI, but reordering our thinking sequence: <strong>“Think first, draft on your own first, and then bring AI in to challenge, verify, and extend”</strong>—shifting from a <em>passive recipient of ready-made answers</em> to an <em>active director of the thinking process</em>.
+                </p>
+            </div>
+
+            <!-- Article Body -->
+            <div class="space-y-10 text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                
+                <!-- Section 1 -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-brand-600 dark:text-brand-400">1.</span> Convenience That Brings an Essential Question
+                    </h2>
+                    <p>
+                        Today, AI tools such as ChatGPT, Gemini, and various Generative AI platforms can assist us with almost everything—from searching information, summarizing content, and brainstorming ideas to drafting complete pieces of work in just a few minutes.
+                    </p>
+                    <p>
+                        Technology reduces paperwork and repetitive steps remarkably well. Yet in an era where speed has become the new standard, the critical question may no longer be just:
+                    </p>
+                    <blockquote class="border-l-4 border-brand-500 bg-slate-50 dark:bg-slate-950/80 p-5 rounded-r-2xl text-slate-900 dark:text-slate-100 font-semibold text-lg italic">
+                        “What can AI do for us?”
+                    </blockquote>
+                    <p>
+                        Instead, we must also ask with mindful awareness:
+                    </p>
+                    <blockquote class="border-l-4 border-indigo-500 bg-slate-50 dark:bg-slate-950/80 p-5 rounded-r-2xl text-indigo-950 dark:text-indigo-200 font-semibold text-lg italic">
+                        “While AI is helping us, how much are we actually thinking and learning?”
+                    </blockquote>
+                </section>
+
+                <!-- Section 2 -->
+                <section class="space-y-4 pt-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-brand-600 dark:text-brand-400">2.</span> Warning Signs from MIT Media Lab: Cognitive Debt
+                    </h2>
+                    <p>
+                        Research from the MIT Media Lab titled <em>“Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task”</em> (Kosmyna et al., 2025) sheds compelling, empirically grounded light on this question.
+                    </p>
+                    <p>
+                        The research team designed an essay-writing experiment in which participants were divided into three groups:
+                    </p>
+                    
+                    <!-- 3 Groups Grid -->
+                    <div class="grid sm:grid-cols-3 gap-4 my-6">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-2">
+                            <div class="text-2xl">✍️</div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Brain-Only Group</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                Wrote purely using their own thinking without external tools.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-2">
+                            <div class="text-2xl">🔍</div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Search Engine Group</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                Used search engines to find information, filter sources, and synthesize understanding themselves.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-2">
+                            <div class="text-2xl">🤖</div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">ChatGPT (LLM) Group</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                Used artificial intelligence to assist in composing and synthesizing the content.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p>
+                        Throughout the essay-writing process, the researchers measured brainwave activity using <strong>Electroencephalography (EEG)</strong> to observe neural engagement and connectivity patterns.
+                    </p>
+                    
+                    <div class="p-6 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/60 dark:border-violet-900/40 space-y-3">
+                        <h4 class="font-bold text-violet-950 dark:text-violet-200 text-base flex items-center gap-2">
+                            <span>🧠</span> Surprising Initial Findings:
+                        </h4>
+                        <ul class="space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc list-inside">
+                            <li>
+                                <strong>Brain-Only Group:</strong> Exhibited significantly broader and denser patterns of Brain Network Connectivity.
+                            </li>
+                            <li>
+                                <strong>LLM-from-the-Start Group:</strong> Showed the lowest level of brain network connectivity among the experimental conditions.
+                            </li>
+                            <li>
+                                <strong>Memory Recall:</strong> In the early sessions of the experiment, many participants in the LLM group struggled to accurately quote passages from the very essays they had “just written and submitted.”
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 text-sm sm:text-base text-amber-900 dark:text-amber-200 space-y-2">
+                        <div class="flex items-center gap-2 font-bold">
+                            <span>⚠️</span>
+                            <span>Critical Perspective &amp; Caution in Interpretation:</span>
+                        </div>
+                        <p class="leading-relaxed">
+                            This does not mean that <em>“using AI causes brain degeneration”</em> or <em>“AI makes people incapable of thinking.”</em> The study neither can nor intends to make such a claim.
+                        </p>
+                        <p class="leading-relaxed">
+                            What the research warns us about is this: <strong>if we use AI to bypass our own thinking process from the very beginning, we may reduce our opportunities to actively think, analyze, connect ideas, and construct understanding for ourselves.</strong>
+                        </p>
+                    </div>
+
+                    <p>
+                        The researchers use the term <strong class="text-brand-600 dark:text-brand-400">Cognitive Debt</strong> to describe this phenomenon.
+                    </p>
+                    <p>
+                        We may save mental effort today because AI completes the task for us rapidly. However, if this becomes a habit, we miss out on the cognitive exercise that ought to occur during learning—and over time, our capacity for deep thinking may quietly erode without our noticing.
+                    </p>
+                </section>
+
+                <!-- Section 3 -->
+                <section class="space-y-4 pt-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-brand-600 dark:text-brand-400">3.</span> Does This Mean We Shouldn't Use AI?
+                    </h2>
+                    <p class="text-xl font-bold text-slate-900 dark:text-white">
+                        Quite the opposite!
+                    </p>
+                    <p>
+                        One of the most compelling parts of the study occurred when participants <strong>started by thinking and writing on their own first, and only brought in AI afterward.</strong>
+                    </p>
+                    <p>
+                        This group demonstrated strong memory recall and notably higher brain connectivity compared with the condition that relied on an LLM from the very beginning.
+                    </p>
+                    <p>
+                        This brings to mind a remarkably simple yet powerful principle:
+                    </p>
+
+                    <!-- Core Mantra Banner -->
+                    <div class="text-center py-8 px-6 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-sky-600 text-white shadow-xl shadow-brand-500/20 space-y-2">
+                        <div class="text-xs uppercase tracking-widest font-extrabold text-brand-200">The Golden Principle</div>
+                        <div class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+                            Brain First, AI Second
+                        </div>
+                        <div class="text-lg sm:text-xl font-medium text-brand-100 tracking-wide">
+                            Human Thinking Leads, AI Follows
+                        </div>
+                    </div>
+
+                    <p>
+                        Instead of opening AI and immediately typing:
+                    </p>
+                    <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-slate-500 dark:text-slate-400 font-mono text-sm border border-slate-200/60 dark:border-slate-800 line-through">
+                        ❌ "Write this topic for me."
+                    </div>
+
+                    <p>
+                        We can pause for a moment and ask ourselves these four reflective questions first:
+                    </p>
+
+                    <!-- Interactive Self-Check Widget: 4 Reflective Questions -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-white to-brand-50/40 dark:from-slate-900 dark:to-slate-950 border-2 border-brand-300/60 dark:border-brand-800/60 shadow-lg space-y-5">
+                        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-brand-100 dark:border-slate-800 pb-4">
+                            <div class="flex items-center gap-2.5 font-extrabold text-slate-900 dark:text-white text-lg">
+                                <span class="p-2 rounded-xl bg-brand-500 text-white text-base">📝</span>
+                                <span>4 Questions Before Opening AI (Brain First Checklist)</span>
+                            </div>
+                            <span class="text-xs text-brand-600 dark:text-brand-400 font-bold bg-brand-50 dark:bg-brand-950/80 px-2.5 py-1 rounded-full border border-brand-200 dark:border-brand-800">
+                                Check off your thinking steps
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-3" id="checklist-container">
+                            <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors cursor-pointer group">
+                                <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 accent-brand-600 transition-all">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors text-base">
+                                        1. What do I already know about this topic?
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Activate your prior knowledge and personal experience first.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors cursor-pointer group">
+                                <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 accent-brand-600 transition-all">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors text-base">
+                                        2. What do I think about this?
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Clarify your own stance, reasoning, values, and perspective.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors cursor-pointer group">
+                                <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 accent-brand-600 transition-all">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors text-base">
+                                        3. What parts do I still not understand?
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Identify your knowledge gaps so you can ask AI targeted questions.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors cursor-pointer group">
+                                <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 accent-brand-600 transition-all">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors text-base">
+                                        4. If I had to explain this in my own words, how would I say it?
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Draft the structure and argument using your own language and logic first.</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="checklist-feedback" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-semibold text-center">
+                            🎉 Excellent! Now that your brain has done the heavy lifting, this is the most powerful moment to open AI and build upon your thinking!
+                        </div>
+                    </div>
+
+                    <p>
+                        Only then should we bring AI in to extend our thinking in constructive ways, such as:
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-3 my-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3">
+                            <span class="text-brand-500 font-bold">🎯</span>
+                            <span class="text-sm sm:text-base"><strong>Asking probing questions</strong> to challenge our thinking (Socratic Questioning)</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3">
+                            <span class="text-brand-500 font-bold">🔍</span>
+                            <span class="text-sm sm:text-base"><strong>Identifying weak points</strong> in our reasoning and logical gaps</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3">
+                            <span class="text-brand-500 font-bold">💡</span>
+                            <span class="text-sm sm:text-base"><strong>Offering alternative perspectives</strong> we may have overlooked</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3">
+                            <span class="text-brand-500 font-bold">📋</span>
+                            <span class="text-sm sm:text-base"><strong>Checking completeness</strong> of our evidence and key points</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3 sm:col-span-2">
+                            <span class="text-brand-500 font-bold">✍️</span>
+                            <span class="text-sm sm:text-base"><strong>Refining clarity of communication</strong> by polishing style and structure</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Matrix -->
+                    <div class="overflow-x-auto my-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <table class="w-full text-left border-collapse text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-extrabold">
+                                    <th class="p-4">Dimension</th>
+                                    <th class="p-4 text-rose-600 dark:text-rose-400">Old Mode: AI as Thinker</th>
+                                    <th class="p-4 text-emerald-600 dark:text-emerald-400">New Mode: AI as Thinking Partner</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-slate-900">
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800 dark:text-slate-200">Human Role</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-400">Passive Consumer</td>
+                                    <td class="p-4 text-slate-800 dark:text-slate-100 font-medium">Primary Thinker &amp; Decision Maker (Active Agency)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800 dark:text-slate-200">AI Role</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-400">Ready-made answer generator</td>
+                                    <td class="p-4 text-slate-800 dark:text-slate-100 font-medium">Dialogue partner, critic, and thought amplifier</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-800 dark:text-slate-200">Impact on the Brain</td>
+                                    <td class="p-4 text-slate-600 dark:text-slate-400">Accumulates Cognitive Debt (low neural connectivity)</td>
+                                    <td class="p-4 text-slate-800 dark:text-slate-100 font-medium">Builds durable understanding (Deep Learning &amp; Retention)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="font-semibold text-brand-700 dark:text-brand-300">
+                        The difference may seem subtle, yet it is the decisive dividing line between technology making us sharper or quietly stalling our growth.
+                    </p>
+                </section>
+
+                <!-- Section 4: Educator & Pedagogical Design -->
+                <section class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-brand-600 dark:text-brand-400">4.</span> For Education: Why This Matters Even More
+                    </h2>
+                    <p>
+                        If students receive an assignment and immediately turn to AI for a finished answer, the submitted work may look impressive—eloquent language, spotless formatting.
+                    </p>
+                    <p>
+                        But as teachers and educators, we must pause and ask honestly:
+                    </p>
+                    <blockquote class="border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/30 p-5 rounded-r-2xl text-amber-950 dark:text-amber-200 font-bold text-xl italic">
+                        “Did the output improve, or did the learning improve?”
+                    </blockquote>
+                    <p>
+                        Those two are not always the same thing.
+                    </p>
+                    <p>
+                        AI can upgrade an “artifact” in the blink of an eye, but genuine learning must emerge from a process in which learners think, ask questions, make mistakes, analyze data, and reconstruct their own Cognitive Schema.
+                    </p>
+
+                    <!-- Second Visual: Educator & Lesson Design Perspective -->
+                    <figure class="space-y-3 my-8">
+                        <div class="overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none bg-slate-100 dark:bg-slate-950">
+                            <img src="../assets/images/articles/brain-first-ai-educator.jpg" alt="Instructional design in the AI era: Your ideas + AI support = Greater impact" class="w-full h-auto object-cover transform hover:scale-[1.01] transition-transform duration-500">
+                        </div>
+                        <figcaption class="text-xs sm:text-sm text-center text-slate-500 dark:text-slate-400 italic">
+                            👩‍🏫 <strong>The Educator's Role in Learning Design:</strong> <em>“Your ideas + AI support = Greater impact.”</em> When teachers design activities that guide students through the thinking cycle (Engage, Explore, Practice, Reflect, Grow) first, AI becomes a true educational multiplier.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        Therefore, the role of teachers in the AI era may not be chasing after students to ban AI or spending all their energy trying to police it.
+                    </p>
+                    <p>
+                        Instead, it is <strong>designing learning activities so that AI enters only after meaningful human thinking has already taken place.</strong>
+                    </p>
+
+                    <!-- Sequential Pedagogy Box -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-50 to-brand-50 dark:from-slate-950 dark:to-slate-900 border border-indigo-100 dark:border-slate-800 space-y-4">
+                        <div class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
+                            <span>🔄</span>
+                            <span>Sequencing the Learning Process in Modern Classrooms:</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-xs sm:text-sm font-bold">
+                            <div class="w-full sm:w-auto p-3.5 rounded-xl bg-white dark:bg-slate-800 shadow-xs border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
+                                1. Think Independently First
+                            </div>
+                            <div class="text-brand-500 text-lg hidden sm:block">➔</div>
+                            <div class="w-full sm:w-auto p-3.5 rounded-xl bg-white dark:bg-slate-800 shadow-xs border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
+                                2. Draft Text / Concepts
+                            </div>
+                            <div class="text-brand-500 text-lg hidden sm:block">➔</div>
+                            <div class="w-full sm:w-auto p-3.5 rounded-xl bg-white dark:bg-slate-800 shadow-xs border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
+                                3. Exchange with Peers
+                            </div>
+                            <div class="text-brand-500 text-lg hidden sm:block">➔</div>
+                            <div class="w-full sm:w-auto p-3.5 rounded-xl bg-brand-600 text-white shadow-md">
+                                4. Use AI to Extend &amp; Broaden
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>
+                        When we sequence timing this way, we can assign AI a far more constructive role:
+                    </p>
+                    <ul class="space-y-2 list-none pl-0">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
+                            <span>Let AI act as a <strong>Questioner</strong> that challenges ideas</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
+                            <span>Let AI act as a <strong>Reviewer</strong> providing Formative Feedback</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>
+                            <span>Let AI act as a <strong>Dialogic Partner</strong> that helps reflect on thinking</span>
+                        </li>
+                    </ul>
+                    <p>
+                        Rather than leaving it as a mere <em>“ready-made answer machine”</em> that puts the learner's brain on standby.
+                    </p>
+                </section>
+
+                <!-- Section 5: Conclusion -->
+                <section class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-brand-600 dark:text-brand-400">5.</span> Conclusion: Designing the Human–AI Relationship
+                    </h2>
+                    <p>
+                        Ultimately, I believe the central issue is not a competition over whether humans or AI can think better.
+                    </p>
+                    <p>
+                        Rather, it is <strong>how we design the relationship between humans and AI so that technology amplifies our capacity to think, instead of gradually replacing that thinking process.</strong>
+                    </p>
+                    <p>
+                        So the next time before you open AI, give yourself a moment to think first:
+                    </p>
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-3 font-medium">
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-600 dark:text-brand-400 font-bold">1.</span>
+                            <span>Write down what you already have and what you already know</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-600 dark:text-brand-400 font-bold">2.</span>
+                            <span>Formulate your own questions</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-600 dark:text-brand-400 font-bold">3.</span>
+                            <span>Draft an answer using your own words and logic</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-brand-700 dark:text-brand-300 font-bold">
+                            <span class="text-brand-600 dark:text-brand-400">4.</span>
+                            <span>Only then invite AI in as a thinking partner by your side</span>
+                        </div>
+                    </div>
+                    <p>
+                        Because in an age where AI can generate answers for us ever more effortlessly...
+                    </p>
+                    <p class="text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+                        The ability to ask meaningful questions, think critically, and make independent judgments becomes more valuable—and more central to what makes us human—than ever before.
+                    </p>
+                </section>
+
+                <!-- References & Caveats -->
+                <section class="pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span>📚</span> References
+                    </h3>
+                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 pl-4 list-disc">
+                        <li>
+                            Kosmyna, N., et al. (2025). <em>Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task</em>. arXiv:2506.08872.
+                        </li>
+                        <li>
+                            MIT Media Lab. (2025). <em>Your Brain on ChatGPT project</em>. Massachusetts Institute of Technology.
+                        </li>
+                    </ul>
+
+                    <!-- Disclaimer Box -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed space-y-1.5">
+                        <div class="font-bold text-slate-700 dark:text-slate-300">
+                            📌 Academic Note:
+                        </div>
+                        <p>
+                            The study cited above is preliminary research conducted with a specific participant sample and essay-writing context, and further replication across broader populations and contexts is needed. Accordingly, it should not be interpreted as claiming that “AI degrades the brain” or used to draw long-term conclusions about the cognitive abilities of AI users.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Related Articles Navigation -->
+            <div class="space-y-4 pt-6">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>📖</span> Related Articles in AI &amp; Education
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <a href="ai-critical-literacy-en.html" class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 transition-all hover:-translate-y-0.5 group">
+                        <span class="text-xs text-brand-600 dark:text-brand-400 font-semibold">🧭 AI Critical Literacy</span>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mt-1">Beyond Being Just an AI User: Building AI Critical Literacy</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Cultivating critical thinking skills to avoid algorithmic dependency and uphold human agency.</p>
+                    </a>
+                    <a href="ai-authentic-assessment-en.html" class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 transition-all hover:-translate-y-0.5 group">
+                        <span class="text-xs text-violet-600 dark:text-violet-400 font-semibold">🎯 Authentic Assessment</span>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mt-1">When AI Can Do Homework: Shifting Assessment to Real Competency</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Moving beyond the AI Detector trap toward assessing thinking processes and learning evidence.</p>
+                    </a>
+                    <a href="ai-safety-educators-reflection-en.html" class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 transition-all hover:-translate-y-0.5 group">
+                        <span class="text-xs text-rose-600 dark:text-rose-400 font-semibold">🚨 AI Safety &amp; Ethics</span>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mt-1">Lessons from Jacob Coxon: When an AI Builder Warns Humanity</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Why teaching AI must go beyond tool usage to nurturing morally responsible humans.</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Share Section -->
+            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                <h3 class="text-center text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Share This Article</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <!-- Line -->
+                    <button onclick="shareToLine()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm duration-200">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 10.3c0-4.7-5.4-8.5-12-8.5S0 5.6 0 10.3c0 4.2 4.3 7.7 10.1 8.4l-.4 2.6c-.1.7.3.7.6.5l3.8-2.6c5.9-.6 9.9-4.1 9.9-8.9zm-15 2.1c0 .2-.2.4-.4.4H6.2c-.2 0-.4-.2-.4-.4V8.5c0-.2.2-.4.4-.4s.4.2.4.4v3.4h1.9c.3 0 .5.2.5.4zm3.3 0c0 .2-.2.4-.4.4h-1.9c-.2 0-.4-.2-.4-.4V8.5c0-.2.2-.4.4-.4s.4.2.4.4v3.8h1.5c.2 0 .4.2.4.4zm1.9 0c0 .2-.2.4-.4.4s-.4-.2-.4-.4V8.5c0-.2.2-.4.4-.4s.4.2.4.4v3.9zm3.8 0c0 .2-.2.4-.4.4h-1.9c-.2 0-.4-.2-.4-.4V8.5c0-.2.2-.4.4-.4s.4.2.4.4v1.5h1.5c.2 0 .4.2.4.4s-.2.4-.4.4H16v1.5h1.9c.2 0 .4.2.4.4z"/></svg>
+                        <span>Line</span>
+                    </button>
+
+                    <!-- Facebook -->
+                    <button onclick="shareToFacebook()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm duration-200">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <span>Facebook</span>
+                    </button>
+
+                    <!-- X (Twitter) -->
+                    <button onclick="shareToX()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-black hover:bg-slate-900 text-white font-bold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm duration-200 border border-slate-800">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        <span>X (Twitter)</span>
+                    </button>
+
+                    <!-- Instagram -->
+                    <button onclick="shareToInstagram()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] hover:brightness-110 text-white font-bold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm duration-200">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        <span>Instagram</span>
+                    </button>
+
+                    <!-- Copy Link Button -->
+                    <button onclick="copyToClipboard()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-700 hover:bg-slate-800 text-white font-bold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-sm duration-200 col-span-2 sm:col-span-1">
+                        <svg class="w-4 h-4 fill-none stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toast Notification Element -->
+            <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white border border-slate-700/85 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 max-w-sm">
+                <span id="toast-icon" class="text-xl"></span>
+                <span id="toast-text" class="text-xs font-semibold"></span>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 py-10 bg-white/50 dark:bg-slate-950/50 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+        <p class="text-sm font-medium">© 2026 Dr. Apisit Tongchai. All Rights Reserved.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400"><a href="../index-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a> • <a href="../about-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a> • <a href="../sitemap-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sitemap</a></p>
+        <p class="text-[11px] text-slate-400 dark:text-slate-400">Promoting Critical AI Literacy and Future-Ready Learning (Brain First, AI Second)</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Reading Progress Indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Theme Switcher Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+        // --- Interactive Brain First Checklist Logic ---
+        const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+        const feedback = document.getElementById('checklist-feedback');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const checkedCount = Array.from(checkboxes).filter(c => c.checked).length;
+                if (checkedCount === checkboxes.length) {
+                    feedback.classList.remove('hidden');
+                } else {
+                    feedback.classList.add('hidden');
+                }
+            });
+        });
+
+        // --- Toast Notification Logic ---
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast-notification');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastText = document.getElementById('toast-text');
+            
+            toastIcon.textContent = icon;
+            toastText.textContent = text;
+            
+            toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // --- Social Share Functions ---
+        const pageUrl = window.location.href;
+        const pageTitle = document.title;
+
+        function shareToLine() {
+            window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`, '_blank');
+        }
+
+        function shareToFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`, '_blank');
+        }
+
+        function shareToX() {
+            window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(pageTitle)}`, '_blank');
+        }
+
+        function shareToInstagram() {
+            navigator.clipboard.writeText(pageUrl).then(() => {
+                showToast("📸", "Link copied! You can now paste it into your IG Story or Bio.");
+            });
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(pageUrl).then(() => {
+                showToast("🔗", "Link copied to clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>

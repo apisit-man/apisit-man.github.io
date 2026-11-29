@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Video Clips into a Physics Lab: Analyzing Water Waves with Python on Google Colab - Dr. Apisit Tongchai</title>
+    
+    <!-- SEO & Metadata -->
+    <meta name="description" content="How to use Computer Vision and Python on Google Colab to turn ordinary water-wave video clips into a quantitative physics experiment—concise guide with classroom inquiry activities.">
+    <meta name="keywords" content="Physics, Water Waves, Computer Vision, Python, Google Colab, FFT, Classroom Experiment, STEM Education, Dr. Apisit Tongchai">
+    <meta name="author" content="Dr. Apisit Tongchai">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://apisit-man.github.io/articles/physics-water-wave-python-en.html">
+    <link rel="alternate" hreflang="th" href="https://apisit-man.github.io/articles/physics-water-wave-python.html">
+    <link rel="alternate" hreflang="en" href="https://apisit-man.github.io/articles/physics-water-wave-python-en.html">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Turn Video Clips into a Physics Lab: Analyzing Water Waves with Python on Google Colab">
+    <meta property="og:description" content="A modern physics lab workflow: record a water surface clip, then use AI &amp; Python to decode wave speed and oscillation period.">
+    <meta property="og:image" content="https://apisit-man.github.io/assets/images/articles/water-wave/wave-3d-spatiotemporal.png">
+    <meta property="og:url" content="https://apisit-man.github.io/articles/physics-water-wave-python-en.html">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Turn Video Clips into a Physics Lab: Analyzing Water Waves with Python on Colab">
+    <meta property="twitter:description" content="A classroom physics experiment framework using Computer Vision and Python.">
+    <meta property="twitter:image" content="https://apisit-man.github.io/assets/images/articles/water-wave/wave-3d-spatiotemporal.png">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Turn Video Clips into a Physics Lab: Analyzing Water Wave Propagation and Period with Computer Vision and Python on Google Colab",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Apisit Tongchai",
+        "jobTitle": "Independent Educator &amp; Researcher",
+        "url": "https://apisit-man.github.io/about-en.html"
+      },
+      "datePublished": "2026-10-04",
+      "dateModified": "2026-10-04",
+      "image": "https://apisit-man.github.io/assets/images/articles/water-wave/wave-3d-spatiotemporal.png",
+      "description": "A practical guide to using Computer Vision and Python on Google Colab to analyze water waves in classroom physics experiments.",
+      "publisher": {
+        "@type": "Person",
+        "name": "Dr. Apisit Tongchai"
+      },
+      "mainEntityOfPage": "https://apisit-man.github.io/articles/physics-water-wave-python-en.html"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for Math Equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+                        thai: ['"Prompt"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa',
+                            500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif; }
+        .prose-custom p { margin-bottom: 1.15rem; line-height: 1.8; }
+        .prose-custom h2 { margin-top: 2.25rem; margin-bottom: 0.85rem; font-weight: 700; }
+        .prose-custom h3 { margin-top: 1.5rem; margin-bottom: 0.65rem; font-weight: 600; }
+    </style>
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 via-indigo-500 to-purple-600 z-50 transition-all duration-150" style="width: 0%"></div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/60 dark:border-slate-800/60 transition-colors duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+            <div class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent hover:scale-105 transition-transform">
+                <a href="../index-en.html" class="flex items-center gap-2">
+                    <span class="text-2xl leading-none">🏠</span>
+                    <span>Home</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="../index-en.html#innovations" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors hidden md:inline">Resources</a>
+                <a href="../research-en.html#articles" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">All Articles</a>
+                <a href="../about-en.html" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About Me</a>
+                <a href="../about-en.html#contact" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors hidden sm:inline">Contact</a>
+                <a href="physics-water-wave-python.html" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="เปลี่ยนเป็นภาษาไทย (Switch to Thai)">🇹🇭 TH</a>
+                <button id="theme-toggle" type="button" aria-label="Toggle Dark/Light Mode" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">🌓</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <article class="prose-custom">
+
+            <!-- Article Header / Hero -->
+            <header class="mb-8 border-b border-slate-200/80 dark:border-slate-800 pb-8">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300">
+                        Computational Physics Lab
+                    </span>
+                    <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300">
+                        AI &amp; STEM Education
+                    </span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">• 4 min read</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight mb-4">
+                    Turn Video Clips into a Physics Lab: Analyzing Water Wave Propagation and Period with Python on Google Colab
+                </h1>
+
+                <div class="flex items-center gap-4 pt-4 border-b border-slate-200/60 dark:border-slate-800/60 pb-6">
+                    <img src="../assets/images/profile-transparent.png" alt="Dr. Apisit Tongchai" class="w-12 h-12 object-contain drop-shadow-md">
+                    <div>
+                        <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <span>Dr. Apisit Tongchai</span>
+                            <span class="text-brand-600 dark:text-brand-400 text-xs px-1.5 py-0.5 rounded bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800">Educator &amp; Researcher</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ph.D. in Science &amp; Technology Education • STEM &amp; Educational AI Specialist</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Summary Callout -->
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-50/80 via-white to-indigo-50/80 dark:from-brand-950/30 dark:via-slate-900/60 dark:to-indigo-950/30 border border-brand-200/60 dark:border-brand-900/50 shadow-sm">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-xl">💡</span>
+                    <h2 class="font-bold text-slate-900 dark:text-white">TL;DR / Summary</h2>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Simply use a <strong>smartphone</strong> to record a water surface in a tray or pool, then upload the clip to <strong>Google Colab</strong> for processing with <strong>OpenCV</strong> and <strong>FFT (Fast Fourier Transform)</strong>. The computer transforms visual observation into a <strong>quantitative physics experiment</strong>, accurately calculating wave speed and oscillation period while giving students hands-on data analysis experience without installing any software.
+                </p>
+            </div>
+
+            <!-- Direct Colab CTA Button -->
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-900 text-white rounded-2xl mb-8 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <img src="https://colab.research.google.com/img/colab_favicon_256px.png" alt="Colab" class="w-7 h-7 object-contain">
+                    <div>
+                        <div class="font-bold text-sm text-white">Try Running the Live Code on Google Colab</div>
+                        <div class="text-xs text-slate-400">Open the notebook and analyze water wave clips directly in the cloud</div>
+                    </div>
+                </div>
+                <a href="https://colab.research.google.com/drive/12bCiWmw989cLdutUUvCOrTPpmzloniIW?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 font-bold rounded-xl text-xs sm:text-sm shadow-md transition-all hover:scale-105">
+                    <span>Open Colab Notebook</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <!-- Section 1 -->
+            <h2 class="text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-2 h-6 bg-brand-600 rounded-full inline-block"></span>
+                1. Why Does This Approach Transform the Physics Classroom?
+            </h2>
+            <p>
+                When teaching <strong>Water Waves</strong> in physics, a major challenge for teachers and students alike is that <strong>waves propagate rapidly and fade within seconds</strong>. Counting periods by eye or measuring wavefronts with a ruler introduces significant human error, leaving many students feeling that physics is just memorizing the formula $v = f\lambda$.
+            </p>
+            <p>
+                By bringing <strong>Computer Vision + Python</strong> into the lab, we can convert a 30-frames-per-second video into millisecond-resolution $(x, y, t)$ coordinate data—allowing students to observe ripple motion in fine detail and compute verifiable wave speeds and periods.
+            </p>
+
+            <!-- Section 2 -->
+            <h2 class="text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2 mt-10">
+                <span class="w-2 h-6 bg-brand-600 rounded-full inline-block"></span>
+                2. Key Visualizations: What Is the Data Telling Us at High School Physics Level?
+            </h2>
+
+            <!-- Visual 1: Detection & Difference -->
+            <div class="my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 text-xs font-bold rounded bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">Figure 1</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">Detecting Ripples via Frame Differencing</h3>
+                </div>
+                <img src="../assets/images/articles/water-wave/wave-frame-differencing.png" alt="Frame Differencing of Water Wave" class="w-full rounded-xl border border-slate-200 dark:border-slate-800 my-3 object-cover">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 m-0 leading-relaxed">
+                    <strong>How it works:</strong> By comparing brightness between consecutive frames, pixels where the water surface ripples light up. The computer automatically calculates the centroid of the wavefront across <strong>448 coordinate points</strong> throughout the entire clip.
+                </p>
+            </div>
+
+            <!-- Visual 2: Wave Activity Heatmap (KDE Density) -->
+            <div class="my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">Figure 2</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">Wave Activity Heatmap</h3>
+                </div>
+                <img src="../assets/images/articles/water-wave/wave-density-heatmap.png" alt="Heatmap Density of Water Wave" class="w-full rounded-xl border border-slate-200 dark:border-slate-800 my-3 object-cover">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 m-0 leading-relaxed">
+                    <strong>Visualizing 2D energy transfer:</strong> In physics, a wave is <em>"the transfer of energy through a medium without the net transport of particles."</em> This heatmap—computed via Kernel Density Estimation—clearly shows students that the <strong>bright warm-toned hotspot marks the wave source</strong> where energy oscillations occur most frequently before radiating outward and attenuating.
+                </p>
+            </div>
+
+            <!-- Visual 3: 3D Spatiotemporal -->
+            <div class="my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">Figure 3</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">3D Space-Time Trajectory</h3>
+                </div>
+                <img src="../assets/images/articles/water-wave/wave-3d-spatiotemporal.png" alt="3D Spatiotemporal Trajectory of Water Wave" class="w-full rounded-xl border border-slate-200 dark:border-slate-800 my-3 object-cover">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 m-0 leading-relaxed">
+                    <strong>Evolution over time:</strong> The vertical axis represents time ($t$) and the base plane represents pixel coordinates $(X, Y)$, revealing an orderly spiral of outward wave propagation with an average spreading speed of <strong>45.99 px/frame</strong> (approximately <strong>1,380.7 px/s</strong>).
+                </p>
+            </div>
+
+            <!-- Visual 4: FFT Spectrum -->
+            <div class="my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Figure 4</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">Decoding Wave Frequency and Period with FFT</h3>
+                </div>
+                <img src="../assets/images/articles/water-wave/wave-fft-power-spectrum.png" alt="FFT Power Spectrum for Water Wave" class="w-full rounded-xl border border-slate-200 dark:border-slate-800 my-3 object-cover">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 m-0 leading-relaxed">
+                    <strong>Decoding the Dominant Frequency:</strong> When the coordinate signal is transformed using a Fast Fourier Transform, the $X$-axis signal exhibits a distinct power spectrum peak at:
+                </p>
+                <div class="my-3 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-center font-mono text-sm sm:text-base text-brand-600 dark:text-brand-400 font-bold overflow-x-auto">
+                    $$f = 1.497 \text{ Hz} \quad \longrightarrow \quad \text{Oscillation Period } T = \frac{1}{f} \approx 0.67 \text{ s}$$
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 m-0">
+                    *This result gives students mathematically precise frequency and period values, eliminating errors from visual counting or manual stopwatch timing.
+                </p>
+            </div>
+
+            <!-- Section 3 -->
+            <h2 class="text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2 mt-10">
+                <span class="w-2 h-6 bg-brand-600 rounded-full inline-block"></span>
+                3. Classroom Activity Guide (3 Simple Steps)
+            </h2>
+            <p>
+                Teachers can easily adapt this workflow into a concise 50-minute <strong>Inquiry-based Lab</strong>:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                <!-- Step 1 -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center text-sm mb-3">1</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Record a Clip in Class</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Fill a tray or basin with water, place a coin or ruler for scale reference, and film top-down for 10–20 seconds with a smartphone while dripping water.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-3">Gear: Smartphone + Water tray</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold flex items-center justify-center text-sm mb-3">2</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Run on Google Colab</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Upload the clip to Colab and run the cells. Students immediately get coordinate plots, wave speed, and the frequency spectrum.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium mt-3">Free in browser • Zero installation</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center text-sm mb-3">3</div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Pose Inquiry Questions</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Invite students to analyze: If the water is deeper or the drip rate increases, how do the FFT graph and wave speed change?
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-3">Connects $v = \sqrt{gh}$ and $v = f\lambda$</span>
+                </div>
+            </div>
+
+            <!-- Question Prompts for Teachers -->
+            <div class="bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 my-6">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <span>💬</span> Sample Classroom Discussion Prompts (Inquiry Prompts):
+                </h3>
+                <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5 m-0 leading-relaxed">
+                    <li><strong>Energy Center (from Heatmap):</strong> Have students compare the bright spot on the heatmap with the actual drop impact point. At what coordinates is the energy transfer centered, and is the dispersion symmetric? Why or why not?</li>
+                    <li><strong>Scale Conversion:</strong> If a 30 cm tray width spans 1,080 pixels, how do we convert the wave speed from px/s into m/s?</li>
+                    <li><strong>Nature of Frequency:</strong> Why does the FFT plot clearly peak at a dominant frequency of 1.50 Hz? How does this number relate to the water-drip rhythm?</li>
+                    <li><strong>Deep Observation:</strong> Why does the $Y$-axis centroid show a slow drift across the clip? Is the tray slightly tilted, or is there a subtle current in the water?</li>
+                </ul>
+            </div>
+
+            <!-- Section 4 -->
+            <h2 class="text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2 mt-10">
+                <span class="w-2 h-6 bg-brand-600 rounded-full inline-block"></span>
+                4. Conclusion: Toward Data-Driven Science Learning
+            </h2>
+            <p>
+                Using <strong>Python and Google Colab</strong> in physics experiments is not overly complex for students; rather, it builds a bridge between <strong>observing nature</strong> and <strong>Data Science</strong>—turning traditional instruction into hands-on inquiry and revealing the mathematics hidden inside every ripple on the water's surface.
+            </p>
+
+            <!-- Bottom Colab Action Box -->
+            <div class="mt-10 p-6 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Ready to Bring This into Your Classroom?</h3>
+                    <p class="text-xs sm:text-sm text-blue-100 max-w-lg m-0">Open the original Google Colab notebook to test it out or customize the code right away.</p>
+                </div>
+                <a href="https://colab.research.google.com/drive/12bCiWmw989cLdutUUvCOrTPpmzloniIW?usp=sharing" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-2.5 bg-white text-brand-700 font-bold rounded-xl text-sm shadow hover:bg-blue-50 transition-colors flex items-center gap-2">
+                    <span>Open Colab Notebook</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Related Articles -->
+            <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Related Articles</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="brain-first-ai-second-en.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brand-600 dark:text-brand-400">Academic Article</span>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors mt-1">Brain First, AI Second</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Decoding Cognitive Debt into a practical framework for using AI as a thinking partner</p>
+                        </div>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 mt-3 block">Read Article →</span>
+                    </a>
+                    <a href="ai-literacy-classroom-activities-en.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Teacher's Guide</span>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors mt-1">10 AI Literacy Activities for Real Classrooms</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Practical activities to build critical thinking and AI awareness across all subjects</p>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-3 block">Read Article →</span>
+                    </a>
+                </div>
+            </div>
+
+        <!-- Social Share Bar -->
+            <section class="flex flex-wrap items-center gap-3 pt-6 border-t border-slate-200/60 dark:border-slate-800/60">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">Share this article:</span>
+                <button type="button" onclick="shareToLine()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">LINE</button>
+                <button type="button" onclick="shareToFacebook()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors">Facebook</button>
+                <button type="button" onclick="shareToX()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors">X</button>
+                <button type="button" onclick="copyToClipboard()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold transition-colors">Copy Link</button>
+            </section>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200/50 dark:border-slate-800/50 text-slate-500 dark:text-slate-400 text-center py-8 transition-colors space-y-2">
+        <p class="text-sm font-medium">© 2026 Dr. Apisit Tongchai. All Rights Reserved.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+            <a href="../index-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a> • 
+            <a href="../about-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a> • 
+            <a href="../sitemap-en.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sitemap</a>
+        </p>
+        <p class="text-[11px] text-slate-400 dark:text-slate-400 mt-1">Advancing learning through Science, STEM Technology, and Artificial Intelligence</p>
+    </footer>
+
+    <!-- Reading Progress Bar, Theme Toggle & Share Script -->
+    <script>
+        window.addEventListener('scroll', function () {
+            const h = document.documentElement;
+            const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+            const bar = document.getElementById('reading-progress');
+            if (bar) bar.style.width = p + '%';
+        });
+
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+        }
+
+        const pageUrl = window.location.href;
+        const pageTitle = document.title;
+        function shareToLine() { window.open('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(pageUrl), '_blank'); }
+        function shareToFacebook() { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl), '_blank'); }
+        function shareToX() { window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(pageUrl) + '&text=' + encodeURIComponent(pageTitle), '_blank'); }
+        function copyToClipboard() { navigator.clipboard.writeText(pageUrl); alert('Link copied to clipboard!'); }
+    </script>
+</body>
+</html>

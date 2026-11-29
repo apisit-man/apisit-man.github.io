@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Builder Pro</title>
+    <meta name="description" content="A structured AI prompt builder for ChatGPT, Gemini, and Claude to help you craft clear prompts and get the best results.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Config (for GAS API URL) -->
+    <script src="../../assets/js/admin-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#promptForm">Skip to Prompt Builder form</a>
+    <nav class="top-nav" aria-label="Main navigation">
+        <a href="../../index-en.html" class="nav-link">
+            <i class="fa-solid fa-house" aria-hidden="true"></i> Home
+        </a>
+        <a href="../../index-en.html?category=ai#innovations" class="nav-link">
+            <i class="fa-solid fa-robot" aria-hidden="true"></i> AI for Education
+        </a>
+    </nav>
+
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div>
+                <h1><span class="logo-icon" style="font-size: 2.2rem; margin-right: 10px; display: inline-block; vertical-align: middle;"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>AI Prompt Builder</h1>
+                <p style="max-width: 800px; margin: 0 auto; line-height: 1.6;">Your effective prompt assistant: A prompt is an instruction you give to AI—just like ordering food, where clear details matter. This prompt builder acts like an interpreter, helping you organize your ideas into a clear, structured command so AI understands your intent and delivers accurate results.</p>
+            </div>
+        </header>
+
+        <div class="app-grid">
+            <!-- Left Panel: Input Form -->
+            <section class="panel input-panel glass-effect">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Prompt Components</h2>
+                    <button id="clearBtn" type="button" class="btn-icon" title="Clear all fields" aria-label="Clear all fields"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+                </div>
+                
+                <form id="promptForm">
+                    <div class="form-group">
+                        <label for="role">
+                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i> Role
+                            <span class="tooltip-icon" title="What kind of expert should the AI act as?"><i class="fa-solid fa-circle-info"></i></span>
+                        </label>
+                        <input type="text" id="role" placeholder="e.g., You are a digital marketing specialist...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task">
+                            <i class="fa-solid fa-bullseye" aria-hidden="true"></i> Task <span class="required">*</span>
+                            <span class="tooltip-icon" title="What do you want the AI to do? Explain briefly."><i class="fa-solid fa-circle-info"></i></span>
+                        </label>
+                        <textarea id="task" rows="3" placeholder="e.g., Write a 500-word blog post about the benefits of AI..." required aria-describedby="taskHelp taskError"></textarea>
+                        <small id="taskHelp" class="field-help">Clearly specify what you want the AI to do</small>
+                        <small id="taskError" class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="context">
+                            <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Context
+                            <span class="tooltip-icon" title="What background information is relevant? More detail helps the AI understand your needs better."><i class="fa-solid fa-circle-info"></i></span>
+                        </label>
+                        <textarea id="context" rows="3" placeholder="e.g., The target audience is high school students with no prior background..."></textarea>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="format">
+                            <i class="fa-solid fa-list-check" aria-hidden="true"></i> Format
+                            <span class="tooltip-icon" title="Specify if you want bullet points, a table, or a specific structure."><i class="fa-solid fa-circle-info"></i></span>
+                        </label>
+                        <input type="text" id="format" placeholder="e.g., Summarize into 5 bullet points">
+                    </div>
+
+
+                </form>
+            </section>
+
+            <!-- Right Panel: Preview -->
+            <section class="panel preview-panel glass-effect">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-terminal" aria-hidden="true"></i> Result</h2>
+                    <span class="status-indicator">Real-time update <span class="pulse"></span></span>
+                </div>
+                
+                <div class="framework-selector">
+                    <label for="framework"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Prompt Framework:</label>
+                    <select id="framework" class="form-select">
+                        <option value="markdown">Markdown Structured (Recommended for general use)</option>
+                        <option value="rtf">RTF (Concise Role-Task-Format)</option>
+                        <option value="xml">XML Tags (For complex tasks / code)</option>
+                    </select>
+                </div>
+
+                <div class="prompt-score" aria-live="polite">
+                    <div class="score-heading">
+                        <span>Prompt Readiness</span>
+                        <strong id="scoreValue">0/100</strong>
+                    </div>
+                    <div class="score-track" aria-hidden="true"><span id="scoreBar"></span></div>
+                    <p id="scoreHint">Start by specifying the main task for the AI</p>
+                </div>
+                
+                <div class="preview-container">
+                    <label for="resultPrompt" class="sr-only">Generated Prompt</label>
+                    <textarea id="resultPrompt" readonly placeholder="Your generated prompt will appear here. Fill in the fields on the left to begin..."></textarea>
+                    <div class="prompt-meta" aria-live="polite">
+                        <span id="characterCount">0 characters</span>
+                        <span id="tokenEstimate">~0 tokens</span>
+                    </div>
+                </div>
+                
+                <div class="panel-footer">
+                    <button id="magicRefineBtn" type="button" class="btn-magic" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <span class="btn-text">AI Magic Refine</span>
+                    </button>
+                    <button id="copyBtn" type="button" class="btn-primary" disabled>
+                        <span class="btn-text">Copy Prompt</span>
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    </button>
+                    <button id="downloadBtn" type="button" class="btn-secondary" title="Download Prompt" aria-label="Download Prompt" disabled>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    </button>
+                    <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" title="Open ChatGPT">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT" class="ai-logo">
+                    </a>
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" title="Open Gemini">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini" class="ai-logo">
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+      <!-- Author Credit Footer -->
+    <!-- Author Credit Footer -->
+  <footer class="site-footer" style="text-align: center; padding: 28px 16px 36px; margin-top: auto; font-family: 'Prompt', 'Plus Jakarta Sans', system-ui, sans-serif;">
+    <div class="footer-container" style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <p class="copyright" style="margin: 0; font-size: 0.88rem; font-weight: 500; opacity: 0.85; line-height: 1.6;">© 2026 <a href="../../index-en.html" class="footer-author-link" style="color: inherit; text-decoration: underline; font-weight: 600;" title="Back to Dr. Apisit Tongchai's Portfolio Home">Dr. Apisit Tongchai</a> • Interactive EdTech</p>
+      <p class="links" style="margin: 6px auto 0; font-size: 0.75rem; opacity: 0.8;"><a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap-en.html" style="color: inherit; text-decoration: underline;">Sitemap</a></p>
+      <p class="sub-text" style="margin: 4px auto 0; font-size: 0.72rem; opacity: 0.65; letter-spacing: 0.02em;">Developed to foster scientific inquiry and conceptual understanding in STEM education.</p>
+    </div>
+  </footer>
+
+    <!-- Chat UI -->
+    <button id="chatToggleBtn" class="chat-toggle-btn" aria-label="Open chat">
+        <i class="fa-solid fa-message"></i>
+    </button>
+
+    <div id="chatWindow" class="chat-window glass-effect hidden">
+        <div class="chat-header">
+            <div>
+                <h3><i class="fa-solid fa-robot"></i> Prompt Expert</h3>
+                <span class="status-indicator">Online <span class="pulse"></span></span>
+            </div>
+            <button id="chatCloseBtn" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="chatMessages" class="chat-messages">
+            <div class="message ai-message">
+                <div class="message-content">
+                    Hello! I'm your Prompt Engineering expert 👋<br>
+                    Tell me what you need, and I'll help you craft a complete, effective prompt.
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <textarea id="chatInput" rows="1" placeholder="Type your message here..."></textarea>
+            <button id="chatSendBtn" class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i id="toastIcon" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span id="toastMessage" role="status" aria-live="polite" aria-atomic="true">Copied to clipboard!</span>
+        <button id="undoBtn" type="button" class="toast-action" hidden>Undo</button>
+    </div>
+
+    <script src="script-en.js"></script>
+</body>
+</html>
