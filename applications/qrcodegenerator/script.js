@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
+    const isEn = document.documentElement.lang === 'en';
 
     // Enable full UTF-8 support (including Thai text) in qrcode-generator
     if (typeof qrcode === 'function' && qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
@@ -206,19 +207,19 @@ document.addEventListener('DOMContentLoaded', () => {
     function setDensityBadge(level) {
         densityBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold border ';
         if (level === 'low') {
-            densityBadge.textContent = 'ความหนาแน่นต่ำ • สแกนไกลดีเยี่ยม';
+            densityBadge.textContent = isEn ? 'Low Density • Easy Scan' : 'ความหนาแน่นต่ำ • สแกนไกลดีเยี่ยม';
             densityBadge.className += 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300/60 dark:border-emerald-800';
         } else if (level === 'medium') {
-            densityBadge.textContent = 'ความหนาแน่นปานกลาง';
+            densityBadge.textContent = isEn ? 'Medium Density' : 'ความหนาแน่นปานกลาง';
             densityBadge.className += 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-300/60 dark:border-amber-800';
         } else if (level === 'high') {
-            densityBadge.textContent = 'ความหนาแน่นสูง • ควรย่อลิงก์';
+            densityBadge.textContent = isEn ? 'High Density • Shorten URL' : 'ความหนาแน่นสูง • ควรย่อลิงก์';
             densityBadge.className += 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-300/60 dark:border-rose-800';
         } else if (level === 'sample') {
-            densityBadge.textContent = 'ภาพจำลองตัวอย่าง';
+            densityBadge.textContent = isEn ? 'Sample Preview' : 'ภาพจำลองตัวอย่าง';
             densityBadge.className += 'bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border-brand-300/60 dark:border-brand-800';
         } else {
-            densityBadge.textContent = 'รอข้อมูล';
+            densityBadge.textContent = isEn ? 'Waiting' : 'รอข้อมูล';
             densityBadge.className += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700';
         }
     }
@@ -241,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             if (typeof qrcode !== 'function') {
-                throw new Error('โหลดไลบรารีสร้าง QR ไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต');
+                throw new Error(isEn ? 'Failed to load QR library. Check your internet connection.' : 'โหลดไลบรารีสร้าง QR ไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต');
             }
 
             // TypeNumber 0 = auto-select minimum QR version (1..40)
@@ -273,12 +274,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (isSample) {
                 setDensityBadge('sample');
-                statSummary.textContent = `ตัวอย่างจำลอง QR Code (${n}×${n} โมดูล พร้อมโลโก้จำลอง "LOGO") • พิมพ์ลิงก์ของคุณเพื่อสร้างจริง`;
-                setStatus('ok', '✨', 'แสดงตัวอย่างจำลอง QR Code (พร้อมโลโก้ LOGO ตรงกลาง) — พิมพ์ลิงก์ URL หรือข้อความของคุณในช่องด้านบนได้เลย');
+                statSummary.textContent = isEn ? `Sample Preview (${n}×${n} modules with "LOGO") • Type your URL above` : `ตัวอย่างจำลอง QR Code (${n}×${n} โมดูล พร้อมโลโก้จำลอง "LOGO") • พิมพ์ลิงก์ของคุณเพื่อสร้างจริง`;
+                setStatus('ok', '✨', isEn ? 'Showing Sample QR Code (with center LOGO badge) — enter your URL or text above.' : 'แสดงตัวอย่างจำลอง QR Code (พร้อมโลโก้ LOGO ตรงกลาง) — พิมพ์ลิงก์ URL หรือข้อความของคุณในช่องด้านบนได้เลย');
                 return;
             }
 
-            statSummary.textContent = `ตาราง ${n}×${n} โมดูล + ขอบขาว 4 โมดูล • ECC ระดับ ${ecc}${logoImage ? ' • มีโลโก้ตรงกลาง' : ''}`;
+            statSummary.textContent = isEn ? `Grid ${n}×${n} + 4-module quiet zone • ECC ${ecc}${logoImage ? ' • Center Logo' : ''}` : `ตาราง ${n}×${n} โมดูล + ขอบขาว 4 โมดูล • ECC ระดับ ${ecc}${logoImage ? ' • มีโลโก้ตรงกลาง' : ''}`;
 
             // Check if logo is used with low ECC (L or M)
             if (logoImage && (ecc === 'L' || ecc === 'M')) {
@@ -286,27 +287,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 setStatus(
                     'warn',
                     '⚠️',
-                    `คุณใส่โลโก้ตรงกลางแต่เลือก ECC ระดับ ${ecc} ซึ่งอาจทำให้สแกนติดยาก แนะนำให้เปลี่ยนระดับ ECC เป็น H (30%) หรือ Q (25%)`
+                    isEn ? `Center logo with ECC ${ecc} may reduce scan reliability. Switch to ECC H (30%) or Q (25%).` : `คุณใส่โลโก้ตรงกลางแต่เลือก ECC ระดับ ${ecc} ซึ่งอาจทำให้สแกนติดยาก แนะนำให้เปลี่ยนระดับ ECC เป็น H (30%) หรือ Q (25%)`
                 );
                 return;
             }
 
             if (n <= 29) {
                 setDensityBadge('low');
-                setStatus('ok', '✅', 'เม็ด QR มีขนาดใหญ่และโปร่ง สแกนติดง่ายมากทั้งระยะใกล้และระยะไกล (ใช้ได้ตลอดไม่หมดอายุ)');
+                setStatus('ok', '✅', isEn ? 'Large, crisp modules — easy to scan from both close and far distances (never expires).' : 'เม็ด QR มีขนาดใหญ่และโปร่ง สแกนติดง่ายมากทั้งระยะใกล้และระยะไกล (ใช้ได้ตลอดไม่หมดอายุ)');
             } else if (n <= 41) {
                 setDensityBadge('medium');
-                setStatus('ok', '👍', 'ความหนาแน่นปานกลาง สแกนได้ดี แนะนำให้ขยายภาพ QR บนสไลด์ให้ใหญ่ชัดเจนเมื่อใช้ในห้องประชุม');
+                setStatus('ok', '👍', isEn ? 'Medium density — scans reliably. Enlarge on presentation slides for large rooms.' : 'ความหนาแน่นปานกลาง สแกนได้ดี แนะนำให้ขยายภาพ QR บนสไลด์ให้ใหญ่ชัดเจนเมื่อใช้ในห้องประชุม');
             } else {
                 setDensityBadge('high');
-                const tipEcc = (!logoImage && ecc !== 'L') ? ' หรือปรับ ECC เป็นระดับ M / L' : '';
-                setStatus('warn', '⚠️', `ข้อมูลค่อนข้างยาว (${utf8Bytes} bytes, ตาราง ${n}×${n}) เม็ด QR มีความถี่สูง แนะนำให้ใช้ลิงก์สั้นลง${tipEcc} เพื่อให้สแกนจากระยะไกลง่ายขึ้น`);
+                const tipEcc = (!logoImage && ecc !== 'L') ? (isEn ? ' or switch ECC to M / L' : ' หรือปรับ ECC เป็นระดับ M / L') : '';
+                setStatus('warn', '⚠️', isEn ? `Long payload (${utf8Bytes} bytes, ${n}×${n} grid). Consider shortening the URL${tipEcc} for better distance scanning.` : `ข้อมูลค่อนข้างยาว (${utf8Bytes} bytes, ตาราง ${n}×${n}) เม็ด QR มีความถี่สูง แนะนำให้ใช้ลิงก์สั้นลง${tipEcc} เพื่อให้สแกนจากระยะไกลง่ายขึ้น`);
             }
         } catch (err) {
             matrix = null;
             setControlsEnabled(false);
             setDensityBadge('idle');
-            setStatus('error', '❌', err.message || 'ไม่สามารถสร้าง QR Code ได้ (ข้อมูลอาจยาวเกินความจุสูงสุด)');
+            setStatus('error', '❌', err.message || (isEn ? 'Unable to generate QR Code (data exceeds max capacity).' : 'ไม่สามารถสร้าง QR Code ได้ (ข้อมูลอาจยาวเกินความจุสูงสุด)'));
         }
     }
 
@@ -410,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 makeQR();
             };
             img.onerror = () => {
-                setStatus('error', '❌', 'ไม่สามารถอ่านไฟล์รูปภาพโลโก้ได้ กรุณาเลือกไฟล์ PNG, JPG หรือ SVG');
+                setStatus('error', '❌', isEn ? 'Could not read image file. Please select PNG, JPG, or SVG.' : 'ไม่สามารถอ่านไฟล์รูปภาพโลโก้ได้ กรุณาเลือกไฟล์ PNG, JPG หรือ SVG');
             };
             img.src = dataUrl;
         };
@@ -421,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
         logoImage = null;
         logoDataUrl = null;
         logoInput.value = '';
-        logoFileLabel.textContent = 'เลือกรูปโลโก้จากเครื่อง...';
+        logoFileLabel.textContent = isEn ? 'Choose Logo Image...' : 'เลือกรูปโลโก้จากเครื่อง...';
         removeLogoBtn.style.display = 'none';
         logoSizeSelect.disabled = true;
         logoShapeSelect.disabled = true;
@@ -482,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (blob && navigator.clipboard && window.ClipboardItem) {
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
                 const originalText = copyBtnText.textContent;
-                copyBtnText.textContent = 'คัดลอกสำเร็จ! ✓';
+                copyBtnText.textContent = isEn ? 'Copied! ✓' : 'คัดลอกสำเร็จ! ✓';
                 setTimeout(() => {
                     copyBtnText.textContent = originalText;
                 }, 1800);
@@ -490,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error('Clipboard API not supported');
             }
         } catch (_) {
-            setStatus('warn', 'ℹ️', 'เบราว์เซอร์นี้ไม่รองรับการคัดลอกภาพโดยตรง กรุณากดปุ่ม "ดาวน์โหลด PNG" แทน');
+            setStatus('warn', 'ℹ️', isEn ? 'Direct image copy is not supported in this browser. Use "Download PNG" instead.' : 'เบราว์เซอร์นี้ไม่รองรับการคัดลอกภาพโดยตรง กรุณากดปุ่ม "ดาวน์โหลด PNG" แทน');
         }
     });
 
@@ -498,7 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProjectorModal() {
         if (!matrix) return;
         drawQRToCanvas(projectorCanvas, 1024, getActiveLogoImage());
-        projectorCaption.textContent = qrInput.value.trim() || 'ตัวอย่างจำลอง QR Code (https://example.com)';
+        projectorCaption.textContent = qrInput.value.trim() || (isEn ? 'Sample QR Code (https://example.com)' : 'ตัวอย่างจำลอง QR Code (https://example.com)');
         projectorModal.classList.remove('hidden');
         projectorModal.classList.add('flex');
     }

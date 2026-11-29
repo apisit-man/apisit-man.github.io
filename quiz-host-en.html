@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quiz System (Host Control Panel) | Admin Center - Dr. Apisit Tongchai</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Interactive Quiz System Host Control Panel for projector display, live question control, and real-time Top 3 leaderboard. Developed by Dr. Apisit Tongchai, Researcher &amp; Educator.">
+  <meta name="author" content="Dr. Apisit Tongchai">
+  <script>
+    // Immediate Admin session pre-check to prevent unauthorized access or flickers
+    try {
+      var token = sessionStorage.getItem('expenseAdminToken');
+      var expiry = parseInt(sessionStorage.getItem('expenseAdminExpiry') || '0', 10);
+      if (!token || !expiry || Date.now() >= expiry) {
+        window.location.replace('admin.html?returnTo=quiz-host-en.html');
+      } else {
+        document.documentElement.classList.add('has-admin-session');
+      }
+    } catch(e) {
+      window.location.replace('admin.html?returnTo=quiz-host-en.html');
+    }
+  </script>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Interactive Quiz System (Host Control Panel) - Dr. Apisit Tongchai">
+  <meta property="og:description" content="Live classroom and workshop quiz control system with CSV import and real-time results.">
+  <meta property="og:type" content="website">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- QR Code Engine from applications/qrcodegenerator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <!-- PapaParse for robust CSV Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <!-- KaTeX for High-Performance LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Firebase App & Database & Functions (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+  <script src="quiz-firebase-config.js"></script>
+  <script src="assets/js/quiz-sound.js"></script>
+
+  <style>
+    * {
+      font-family: 'Prompt', sans-serif;
+    }
+    body {
+      background-color: #0b132b;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+    #adminAuthLoading {
+      display: flex;
+    }
+    html.has-admin-session #adminAuthLoading {
+      display: none !important;
+    }
+    html:not(.has-admin-session) header,
+    html:not(.has-admin-session) main,
+    html:not(.has-admin-session) footer {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Admin Verification Loading Screen -->
+  <div id="adminAuthLoading" class="fixed inset-0 z-50 bg-[#0b132b] flex flex-col items-center justify-center space-y-4">
+    <div class="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin"></div>
+    <div class="text-slate-300 text-sm font-medium tracking-wide flex items-center gap-2">
+      <span>🔐</span>
+      <span>Verifying Admin access...</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full bg-[#1c2541]/95 backdrop-blur-md px-4 sm:px-6 py-3.5 border-b border-white/10 flex flex-wrap justify-between items-center gap-4 sticky top-0 z-30 shadow-lg">
+    <div class="flex items-center space-x-3">
+      <div class="w-3.5 h-3.5 rounded-full bg-cyan-400 animate-pulse"></div>
+      <div>
+        <h1 class="font-extrabold text-base md:text-lg text-white flex items-center gap-2">
+          <span>Interactive Quiz System</span>
+          <span class="text-xs font-normal bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-md">For Instructors</span>
+        </h1>
+        <p class="text-xs text-slate-400">Live Quiz Control &bull; Real-time Top 3 Leaderboard</p>
+      </div>
+    </div>
+
+    <!-- Quick Actions & Navigation Links -->
+    <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+      <a 
+        href="admin.html" 
+        class="text-xs bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-sm"
+        title="Back to Admin Hub"
+      >
+        <svg class="w-4 h-4 text-cyan-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Admin Menu</span>
+      </a>
+
+      <button 
+        id="adminLogoutBtn" 
+        onclick="if(window.AdminAPI){ AdminAPI.logout(); } else { sessionStorage.clear(); window.location.replace('admin.html'); }" 
+        class="text-xs bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 hover:text-rose-200 border border-rose-500/30 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all"
+        title="Log out from Admin"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <span>Log Out</span>
+      </button>
+
+      <a 
+        href="category-tools-en.html" 
+        class="text-xs bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white border border-white/10 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all"
+        title="Back to Teaching Tools & Applications"
+      >
+        <svg class="w-4 h-4 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>
+        <span>Teaching Tools</span>
+      </a>
+
+      <!-- Sound Effects Toggle Button -->
+      <button 
+        id="hostSoundToggleBtn"
+        onclick="toggleHostSound()" 
+        class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 border border-white/20 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all"
+        title="Toggle Sound Effects"
+      >
+        <span id="hostSoundIcon">🔊</span>
+        <span id="hostSoundText">Sound On</span>
+      </button>
+
+      <button 
+        onclick="toggleConfigModal(true)" 
+        class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 border border-white/20 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all"
+      >
+        <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Firebase Config</span>
+      </button>
+
+      <a 
+        href="quiz.html" 
+        target="_blank" 
+        class="text-xs bg-cyan-600 hover:bg-cyan-500 text-white font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-md shadow-cyan-600/30 transition-all"
+      >
+        <span>Open Player View</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+
+      <a 
+        href="quiz-host.html" 
+        class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 border border-white/20 px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all font-semibold"
+        title="เปลี่ยนเป็นภาษาไทย (Switch to Thai)"
+      >
+        <span>🇹🇭 TH</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT COLUMN: Stage Display & Live Question Controls (8 Cols) -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Stage / Big Screen Display for Projector -->
+      <div class="bg-[#1c2541] border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+        
+        <!-- Live Badge & Question Header -->
+        <div class="flex justify-between items-center mb-4">
+          <div class="flex items-center space-x-2">
+            <span id="gameStatusPill" class="text-xs font-bold uppercase tracking-wider bg-slate-700 text-slate-300 px-3 py-1 rounded-full border border-white/10">
+              Status: Waiting to Start (Lobby)
+            </span>
+          </div>
+          <div class="text-xs font-semibold text-slate-300">
+            Question <span id="currentQDisplay" class="text-cyan-400 font-bold text-base">0</span> / <span id="totalQDisplay" class="font-bold">0</span>
+          </div>
+        </div>
+
+        <!-- 1. Lobby Stage (When not started) -->
+        <div id="stageLobby" class="py-8 text-center space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white">Ready to Start the Live Quiz!</h2>
+            <p class="text-slate-300 text-sm">Have participants scan the QR Code or open the link to join.</p>
+          </div>
+
+          <div class="inline-flex flex-col items-center p-5 bg-white rounded-3xl shadow-2xl border-4 border-cyan-400/30">
+            <div id="qrcodeLobby" class="p-1 flex items-center justify-center"></div>
+            <div class="mt-3 flex items-center space-x-2 text-slate-800">
+              <span class="inline-block w-2 h-2 rounded-full bg-cyan-600 animate-ping"></span>
+              <span class="text-xs font-bold tracking-tight">Scan with mobile camera to join</span>
+            </div>
+            <span class="text-[10px] text-slate-500 mt-0.5">Auto-connects &mdash; no room code required</span>
+          </div>
+
+          <div class="flex justify-center items-center gap-2">
+            <input 
+              type="text" 
+              id="playerShareUrl" 
+              readonly 
+              class="bg-[#0b132b] text-slate-300 text-xs px-4 py-2 rounded-xl border border-white/15 w-72 text-center"
+            >
+            <button 
+              onclick="copyShareUrl()" 
+              class="bg-white/10 hover:bg-white/20 text-xs text-white px-3 py-2 rounded-xl border border-white/20"
+            >
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Question Active Stage -->
+        <div id="stageQuestion" class="hidden py-4 space-y-5">
+          <!-- Host Timer & Live Answer Progress Bar -->
+          <div id="hostQuestionTimerBar" class="space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-semibold">
+              <div class="flex items-center gap-2">
+                <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1 rounded-full">
+                  Answered <span id="hostAnsweredCount" class="font-bold text-white">0</span> / <span id="hostTotalPlayersCount" class="font-bold">0</span>
+                </span>
+              </div>
+              <div id="hostTimerBadge" class="flex items-center gap-1.5 text-base font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="hostCountdownSeconds">20</span><span>s</span>
+              </div>
+            </div>
+            <div class="w-full bg-[#0b132b] h-2.5 rounded-full overflow-hidden border border-white/10">
+              <div id="hostTimerProgress" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-full w-full transition-all duration-100 ease-linear"></div>
+            </div>
+          </div>
+
+          <!-- Big Question Text -->
+          <div class="bg-[#0b132b] border border-white/15 rounded-2xl p-6 text-center shadow-inner min-h-[120px] flex items-center justify-center">
+            <h2 id="stageQuestionText" class="text-xl md:text-2xl font-bold text-white leading-relaxed">
+              Loading question...
+            </h2>
+          </div>
+
+          <!-- Answer Options Grid (4 Cards) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="stageChoiceA" class="bg-rose-900/40 border border-rose-500/40 rounded-2xl p-4 flex items-center space-x-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-rose-600 flex items-center justify-center font-black text-white shrink-0">▲ A</span>
+              <span id="stageTextA" class="text-sm md:text-base font-semibold text-rose-100 flex-1">Choice A</span>
+              <span id="countChoiceA" class="hidden text-xs bg-rose-500 text-white font-bold px-2 py-1 rounded-lg">0 votes</span>
+            </div>
+
+            <div id="stageChoiceB" class="bg-blue-900/40 border border-blue-500/40 rounded-2xl p-4 flex items-center space-x-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-black text-white shrink-0">◆ B</span>
+              <span id="stageTextB" class="text-sm md:text-base font-semibold text-blue-100 flex-1">Choice B</span>
+              <span id="countChoiceB" class="hidden text-xs bg-blue-500 text-white font-bold px-2 py-1 rounded-lg">0 votes</span>
+            </div>
+
+            <div id="stageChoiceC" class="bg-amber-900/40 border border-amber-500/40 rounded-2xl p-4 flex items-center space-x-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center font-black text-white shrink-0">● C</span>
+              <span id="stageTextC" class="text-sm md:text-base font-semibold text-amber-100 flex-1">Choice C</span>
+              <span id="countChoiceC" class="hidden text-xs bg-amber-500 text-slate-950 font-bold px-2 py-1 rounded-lg">0 votes</span>
+            </div>
+
+            <div id="stageChoiceD" class="bg-emerald-900/40 border border-emerald-500/40 rounded-2xl p-4 flex items-center space-x-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center font-black text-white shrink-0">■ D</span>
+              <span id="stageTextD" class="text-sm md:text-base font-semibold text-emerald-100 flex-1">Choice D</span>
+              <span id="countChoiceD" class="hidden text-xs bg-emerald-500 text-white font-bold px-2 py-1 rounded-lg">0 votes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Review Stage (Top 3 of this Question) -->
+        <div id="stageReview" class="hidden pt-4 pb-2 border-t border-white/10 mt-4 space-y-4">
+          <div class="text-center space-y-1">
+            <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold">Cumulative Question Results</span>
+            <h3 class="text-xl md:text-2xl font-black text-white">🏆 TOP 3 LEADERBOARD</h3>
+          </div>
+
+          <div id="stageTop3Cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <!-- Dynamic 1st, 2nd, 3rd Cards -->
+          </div>
+        </div>
+
+        <!-- 4. Grand Finale Podium Stage -->
+        <div id="stageFinished" class="hidden py-8 space-y-6 text-center">
+          <div class="space-y-2">
+            <div class="text-6xl animate-bounce">👑</div>
+            <h2 class="text-3xl md:text-4xl font-black text-amber-300">TOP 3 CHAMPIONS OF THE SESSION!</h2>
+            <p id="grandPodiumSubtitle" class="text-slate-300 text-sm">The quiz has concluded. Congratulations to everyone!</p>
+          </div>
+
+          <div id="grandPodiumCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto pt-4">
+            <!-- Grand 3 Podium Cards -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Control Action Bar (Host Flow) -->
+      <div class="bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs text-slate-400 block mb-0.5">Instructor Control Panel</span>
+          <span id="controlStatusLabel" class="text-sm font-bold text-amber-300">No questions loaded. Please import a CSV file.</span>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <button 
+            id="btnResetGame" 
+            onclick="resetGameToLobby()" 
+            class="text-xs bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/60 px-3.5 py-2.5 rounded-xl font-semibold transition-all"
+            title="Clear all players and start a new round"
+          >
+            🔄 Clear Players &amp; Reset Room
+          </button>
+
+          <button 
+            id="btnActionPrimary" 
+            onclick="handleHostNextStep()" 
+            class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all flex items-center space-x-2"
+          >
+            <span id="btnActionText">🚀 Launch Question 1</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: CSV Importer & Live Participant List (4 Cols) -->
+    <div class="lg:col-span-4 space-y-6">
+
+      <!-- 1. Live Players Counter Card -->
+      <div class="bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+          <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-bold text-sm text-white">Participants in Room</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="exportResultsCSV()"
+              class="text-[11px] bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 px-2.5 py-0.5 rounded-full transition-all flex items-center gap-1"
+              title="Download all participants' scores and answers as a CSV file"
+            >
+              <span>📊 Export (.CSV)</span>
+            </button>
+            <span id="playerCountBadge" class="text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
+              0 players
+            </span>
+          </div>
+        </div>
+
+        <!-- Participants Mini Scrollable List -->
+        <div id="playerListMini" class="max-h-48 overflow-y-auto custom-scroll space-y-1.5 text-xs text-slate-300 pr-1">
+          <div class="text-center text-slate-500 py-4">No participants in the room yet...</div>
+        </div>
+      </div>
+
+      <!-- 2. CSV Import Card -->
+      <div class="bg-[#1c2541] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+          <span class="font-bold text-sm text-cyan-300 flex items-center gap-1.5">
+            📂 Import Questions (CSV)
+          </span>
+          <div class="flex items-center gap-3">
+            <button 
+              type="button" 
+              onclick="loadDefaultQuestions()" 
+              class="text-[11px] text-slate-400 hover:text-cyan-300 hover:underline flex items-center gap-1 transition-colors"
+              title="Load the 5 default sample questions"
+            >
+              <span>Default Template</span>
+            </button>
+            <a 
+              href="quiz-template.csv" 
+              download 
+              class="text-[11px] text-cyan-400 hover:underline flex items-center gap-1"
+            >
+              <span>Download .CSV</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Select a CSV question file to use in the quiz (format: question, choice_a, choice_b, choice_c, choice_d, correct_answer, time_limit).
+        </p>
+
+        <div>
+          <label class="block w-full cursor-pointer bg-[#0b132b] hover:bg-[#111c3e] border border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-xl p-4 text-center transition-all">
+            <svg class="w-6 h-6 text-cyan-400 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <span class="text-xs font-semibold text-slate-200 block">Click to upload .CSV file</span>
+            <span id="fileNameLabel" class="text-[10px] text-slate-500">or drag and drop here</span>
+            <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="handleCSVUpload(event)">
+          </label>
+        </div>
+
+        <!-- Loaded Questions Summary -->
+        <div id="questionsPreviewBox" class="space-y-2 pt-1">
+          <div class="flex justify-between items-center text-xs font-semibold text-slate-300">
+            <span>Current Question Set:</span>
+            <div class="flex items-center gap-2">
+              <span id="loadedQCount" class="text-slate-400">0 questions (Please import CSV)</span>
+              <button 
+                id="btnClearQuestions" 
+                onclick="resetQuestionsData()" 
+                class="text-[11px] bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 hover:text-rose-200 border border-rose-500/30 px-2 py-0.5 rounded-md transition-all flex items-center gap-1"
+                title="Clear all questions from the system to free up space"
+              >
+                🗑️ Clear
+              </button>
+            </div>
+          </div>
+          <div id="questionListPreview" class="max-h-36 overflow-y-auto custom-scroll space-y-1.5 text-[11px] text-slate-400">
+            <!-- Questions List -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Firebase Config Modal -->
+  <div id="configModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-[#1c2541] border border-white/20 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <span>⚙️ Firebase Realtime Database Settings</span>
+        </h3>
+        <button onclick="toggleConfigModal(false)" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Paste your Firebase Web Config (JSON or JavaScript Object) from your Firebase Console to enable real-time sync. Your config is stored locally in your browser only.
+      </p>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Firebase Configuration Object</label>
+        <textarea 
+          id="firebaseConfigTextarea" 
+          rows="7" 
+          placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-app.firebaseapp.com",
+  "databaseURL": "https://your-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "projectId": "your-app",
+  "storageBucket": "your-app.appspot.com"
+}'
+          class="w-full bg-[#0b132b] text-cyan-300 font-mono text-xs border border-white/20 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-cyan-400 custom-scroll"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-2">
+        <button 
+          onclick="toggleConfigModal(false)" 
+          class="text-xs text-slate-400 hover:text-white px-4 py-2"
+        >
+          Cancel
+        </button>
+        <button 
+          onclick="saveFirebaseConfig()" 
+          class="text-xs bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-cyan-600/30"
+        >
+          Save Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#141b2d] border-t border-white/10 text-slate-400 text-center py-8 transition-colors space-y-2 mt-8">
+    <p class="text-sm font-medium text-slate-300">© 2026 Dr. Apisit Tongchai • Researcher &amp; Educator</p>
+    <p class="text-xs text-slate-400">
+      <a href="index-en.html" class="hover:text-cyan-400 transition-colors">Home</a> • 
+      <a href="category-tools-en.html" class="hover:text-cyan-400 transition-colors">Teaching Tools</a> • 
+      <a href="about-en.html" class="hover:text-cyan-400 transition-colors">About</a> • 
+      <a href="sitemap-en.html" class="hover:text-cyan-400 transition-colors">Sitemap</a>
+    </p>
+    <p class="text-[11px] text-slate-500 mt-1">Interactive Learning Innovations &amp; Educational Media Repository</p>
+  </footer>
+
+  <script>
+    // --- Default 5 Questions (Built-in Template) ---
+    const DEFAULT_TEMPLATE_QUESTIONS = [
+      {
+        index: 1,
+        text: "Which of the following is Newton's First Law of Motion?",
+        options: ["Law of Acceleration", "Law of Inertia", "Law of Action and Reaction", "Law of Universal Gravitation"],
+        correct: "B",
+        timeLimit: 20
+      },
+      {
+        index: 2,
+        text: "What is the SI standard unit of 'Force'?",
+        options: ["Joule", "Pascal", "Newton", "Watt"],
+        correct: "C",
+        timeLimit: 15
+      },
+      {
+        index: 3,
+        text: "Which of the following is a clean energy source that does not directly produce greenhouse gases?",
+        options: ["Solar Energy", "Coal Energy", "Natural Gas Energy", "Diesel Fuel Energy"],
+        correct: "A",
+        timeLimit: 20
+      },
+      {
+        index: 4,
+        text: "Which type of AI uses Large Language Models (LLMs) to create new content?",
+        options: ["Predictive AI", "Generative AI", "Computer Vision", "Robotics"],
+        correct: "B",
+        timeLimit: 20
+      },
+      {
+        index: 5,
+        text: "According to Active Learning principles, which activity promotes student learning the most?",
+        options: ["Listening to a 1-hour lecture", "Reading a textbook sequentially", "Hands-on projects and real-world problem solving", "Copying notes from slides"],
+        correct: "C",
+        timeLimit: 20
+      }
+    ];
+
+    const QUESTIONS_STORAGE_KEY = 'quiz_host_questions_v1';
+    let questions = []; // Loaded from localStorage or Firebase if persisted
+
+    function persistQuestions() {
+      try {
+        if (questions && questions.length > 0) {
+          localStorage.setItem(QUESTIONS_STORAGE_KEY, JSON.stringify(questions));
+        } else {
+          localStorage.removeItem(QUESTIONS_STORAGE_KEY);
+        }
+      } catch (e) {}
+      if (db) {
+        db.ref('live_quiz/questions').set(questions && questions.length > 0 ? questions : null).catch(err => {
+          console.warn('Sync questions to Firebase error:', err);
+        });
+      }
+    }
+
+    function restoreQuestionsFromLocal() {
+      try {
+        const raw = localStorage.getItem(QUESTIONS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            questions = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function loadDefaultQuestions() {
+      questions = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE_QUESTIONS));
+      persistQuestions();
+      const fileInput = document.getElementById('csvFileInput');
+      if (fileInput) fileInput.value = '';
+      const fileNameLabel = document.getElementById('fileNameLabel');
+      if (fileNameLabel) fileNameLabel.innerText = 'Default Template (5 questions)';
+      renderQuestionsPreview();
+      if (currentStep === 'lobby') {
+        document.getElementById('controlStatusLabel').innerText = `Ready to launch Question 1 (${questions.length} questions total)`;
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+      }
+      alert('Loaded the 5 default template questions!');
+    }
+
+    // --- State Machine for Host Flow ---
+    // States: 'lobby' -> 'question' -> 'review' -> 'question' ... -> 'finished'
+    let currentStep = 'lobby';
+    let currentQIndex = 0; // 0 means not started, 1 to questions.length
+    let db = null;
+    let allPlayers = {};
+    let currentAnswers = {};
+    let serverTimeOffset = 0;
+    let hostTimerInterval = null;
+    let hasRecoveredInitialState = false;
+
+    function getServerNow() {
+      return Date.now() + (serverTimeOffset || 0);
+    }
+
+    // --- KaTeX Math Rendering Helper ---
+    function renderMathFormulas() {
+      if (typeof window.renderMathInElement === 'function') {
+        const s = String.fromCharCode(36);
+        const dbl = s + s;
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: dbl, right: dbl, display: true },
+            { left: s, right: s, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // --- DOM Elements ---
+    const stages = {
+      lobby: document.getElementById('stageLobby'),
+      question: document.getElementById('stageQuestion'),
+      review: document.getElementById('stageReview'),
+      finished: document.getElementById('stageFinished')
+    };
+
+    function showStage(name) {
+      if (name === 'review') {
+        // Show both the question (with highlighted correct answer & counts) and Top 3 review cards
+        stages.lobby.classList.add('hidden');
+        stages.question.classList.remove('hidden');
+        stages.review.classList.remove('hidden');
+        stages.finished.classList.add('hidden');
+        return;
+      }
+      Object.keys(stages).forEach(k => {
+        if (k === name) stages[k].classList.remove('hidden');
+        else stages[k].classList.add('hidden');
+      });
+    }
+
+    // --- Initialize ---
+    window.addEventListener('DOMContentLoaded', () => {
+      restoreQuestionsFromLocal();
+      renderQuestionsPreview();
+      initQR();
+      initFirebase();
+      if (window.QuizSound) updateHostSoundUI();
+    });
+
+    // --- Host Countdown Timer ---
+    function startHostTimer(duration, startTime) {
+      clearInterval(hostTimerInterval);
+      const totalSec = duration || 20;
+      const startMs = startTime || getServerNow();
+      const timerBar = document.getElementById('hostQuestionTimerBar');
+      if (timerBar) timerBar.classList.remove('hidden');
+
+      function tick() {
+        const elapsed = Math.max(0, (getServerNow() - startMs) / 1000);
+        const remaining = Math.max(0, totalSec - elapsed);
+        const ceilSec = Math.ceil(remaining);
+
+        const secEl = document.getElementById('hostCountdownSeconds');
+        const progEl = document.getElementById('hostTimerProgress');
+        const badgeEl = document.getElementById('hostTimerBadge');
+
+        if (secEl) secEl.innerText = ceilSec;
+        if (progEl) {
+          const pct = Math.min(100, Math.max(0, (remaining / totalSec) * 100));
+          progEl.style.width = pct + '%';
+        }
+        if (badgeEl) {
+          if (ceilSec <= 5 && ceilSec > 0) {
+            badgeEl.className = "flex items-center gap-1.5 text-base font-extrabold text-rose-400 bg-rose-500/20 border border-rose-500/40 px-3.5 py-1 rounded-full animate-pulse";
+          } else if (ceilSec === 0) {
+            badgeEl.className = "flex items-center gap-1.5 text-base font-extrabold text-rose-300 bg-rose-900/40 border border-rose-500/40 px-3.5 py-1 rounded-full";
+          } else {
+            badgeEl.className = "flex items-center gap-1.5 text-base font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full";
+          }
+        }
+
+        if (remaining <= 0) {
+          clearInterval(hostTimerInterval);
+          const lbl = document.getElementById('controlStatusLabel');
+          if (lbl && currentStep === 'question') {
+            lbl.innerText = `⏰ Time's up for Question ${currentQIndex}! Click the red button to reveal the answer and Top 3.`;
+            lbl.className = 'text-sm font-bold text-rose-300';
+          }
+        }
+      }
+
+      tick();
+      hostTimerInterval = setInterval(tick, 100);
+    }
+
+    function stopHostTimer() {
+      clearInterval(hostTimerInterval);
+    }
+
+    // --- High-Resolution Crisp QR Generator ---
+    function initQR() {
+      const currentUrl = window.location.href;
+      const playerUrl = currentUrl.replace('quiz-host-en.html', 'quiz.html').split('?')[0];
+
+      document.getElementById('playerShareUrl').value = playerUrl;
+      const qrContainer = document.getElementById('qrcodeLobby');
+      qrContainer.innerHTML = '';
+
+      const qr = qrcode(0, 'M');
+      qr.addData(playerUrl);
+      qr.make();
+
+      const canvas = document.createElement('canvas');
+      const px = 240;
+      canvas.style.width = '240px';
+      canvas.style.height = '240px';
+      canvas.style.display = 'block';
+
+      drawCrispQR(qr, canvas, px);
+      qrContainer.appendChild(canvas);
+    }
+
+    function drawCrispQR(matrix, canvas, px) {
+      canvas.width = px * 2;
+      canvas.height = px * 2;
+      const ctx = canvas.getContext('2d');
+      const realPx = px * 2;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, realPx, realPx);
+
+      const n = matrix.getModuleCount();
+      const quietZone = 4;
+      const totalModules = n + (quietZone * 2);
+      const unit = realPx / totalModules;
+
+      const centerFrac = 0.22;
+      const badgeModules = Math.max(3, Math.floor(n * centerFrac));
+      const badgeStart = Math.floor((n - badgeModules) / 2);
+      const badgeEnd = badgeStart + badgeModules - 1;
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (r >= badgeStart && r <= badgeEnd && c >= badgeStart && c <= badgeEnd) {
+            continue;
+          }
+          if (matrix.isDark(r, c)) {
+            const x0 = Math.round((c + quietZone) * unit);
+            const x1 = Math.round((c + quietZone + 1) * unit);
+            const y0 = Math.round((r + quietZone) * unit);
+            const y1 = Math.round((r + quietZone + 1) * unit);
+            ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+          }
+        }
+      }
+
+      const boxX = Math.round((badgeStart + quietZone) * unit);
+      const boxY = Math.round((badgeStart + quietZone) * unit);
+      const boxSize = Math.round((badgeEnd + quietZone + 1) * unit) - boxX;
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = Math.round(realPx * 0.005);
+
+      const radius = Math.round(boxSize * 0.22);
+      traceRoundedRect(ctx, boxX, boxY, boxSize, boxSize, radius);
+      ctx.fill();
+      ctx.stroke();
+
+      const innerMargin = Math.round(boxSize * 0.08);
+      const innerX = boxX + innerMargin;
+      const innerY = boxY + innerMargin;
+      const innerSize = boxSize - (innerMargin * 2);
+      const innerRadius = Math.round(innerSize * 0.2);
+
+      const grad = ctx.createLinearGradient(innerX, innerY, innerX + innerSize, innerY + innerSize);
+      grad.addColorStop(0, '#06b6d4');
+      grad.addColorStop(1, '#2563eb');
+
+      ctx.fillStyle = grad;
+      traceRoundedRect(ctx, innerX, innerY, innerSize, innerSize, innerRadius);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.round(innerSize * 0.38)}px 'Prompt', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('QUIZ', innerX + innerSize / 2, innerY + innerSize / 2 + 1);
+
+      ctx.restore();
+    }
+
+    function traceRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('playerShareUrl');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(() => {
+          alert('Player link copied to clipboard!');
+        }).catch(() => {
+          input.select();
+          document.execCommand('copy');
+          alert('Player link copied to clipboard!');
+        });
+      } else {
+        input.select();
+        document.execCommand('copy');
+        alert('Player link copied to clipboard!');
+      }
+    }
+
+    // --- Normalize Answer Choice ---
+    function normalizeCorrectChoice(raw) {
+      const val = String(raw || 'A').trim().toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(val)) return val;
+      if (val === '1' || val.endsWith('A')) return 'A';
+      if (val === '2' || val.endsWith('B')) return 'B';
+      if (val === '3' || val.endsWith('C')) return 'C';
+      if (val === '4' || val.endsWith('D')) return 'D';
+      return 'A';
+    }
+
+    // --- CSV Import Handling ---
+    function handleCSVUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      document.getElementById('fileNameLabel').innerText = file.name;
+
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        transformHeader: function(h) {
+          return h.replace(/^\uFEFF/, '').trim();
+        },
+        complete: function(results) {
+          const rows = results.data;
+          if (!rows || rows.length === 0) {
+            alert('No data found in the CSV file.');
+            return;
+          }
+
+          const parsedQ = [];
+          rows.forEach((row) => {
+            const qText = (row.question ?? row.Question ?? '').toString().trim();
+            const cA = (row.choice_a ?? row.A ?? '').toString().trim();
+            const cB = (row.choice_b ?? row.B ?? '').toString().trim();
+            const cC = (row.choice_c ?? row.C ?? '').toString().trim();
+            const cD = (row.choice_d ?? row.D ?? '').toString().trim();
+            const ans = normalizeCorrectChoice(row.correct_answer ?? row.Correct ?? 'A');
+            const time = parseInt(row.time_limit ?? 20, 10);
+
+            if (qText && cA !== '' && cB !== '') {
+              parsedQ.push({
+                index: parsedQ.length + 1,
+                text: qText,
+                options: [cA, cB, cC !== '' ? cC : '-', cD !== '' ? cD : '-'],
+                correct: ans,
+                timeLimit: isNaN(time) || time <= 0 ? 20 : time
+              });
+            }
+          });
+
+          if (parsedQ.length === 0) {
+            alert('Invalid CSV structure. Please check the column headers against the template.');
+            return;
+          }
+
+          questions = parsedQ;
+          persistQuestions();
+          renderQuestionsPreview();
+          if (currentStep === 'lobby') {
+            document.getElementById('controlStatusLabel').innerText = `Ready to launch Question 1 (${questions.length} questions total)`;
+            document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+          }
+          alert(`Successfully imported ${questions.length} questions!`);
+        },
+        error: function(err) {
+          alert('Error reading CSV: ' + err.message);
+        }
+      });
+    }
+
+    function renderQuestionsPreview() {
+      const qCount = questions ? questions.length : 0;
+      document.getElementById('loadedQCount').innerText = qCount > 0 ? `${qCount} question${qCount === 1 ? '' : 's'}` : '0 questions (Please import CSV)';
+      document.getElementById('totalQDisplay').innerText = qCount;
+
+      const container = document.getElementById('questionListPreview');
+      if (qCount === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-white/5 border border-dashed border-white/10 text-center space-y-1">
+            <span class="text-slate-400 block text-xs">No questions loaded yet</span>
+            <span class="text-[10px] text-cyan-400">Upload a .CSV file or click "Default Template"</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = questions.map((q) => `
+        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+          <div class="truncate mr-2 flex items-center space-x-2">
+            <span class="font-bold text-cyan-400">#${q.index}</span>
+            <span class="text-slate-200 truncate text-xs">${escapeHtml(q.text)}</span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-white/10 shrink-0 font-medium">Ans ${q.correct} • ⏱️ ${q.timeLimit}s</span>
+        </div>
+      `).join('');
+      setTimeout(renderMathFormulas, 50);
+    }
+
+    // --- Reset Questions Data ---
+    function resetQuestionsData() {
+      if (questions.length === 0) {
+        alert('There are no questions to clear.');
+        return;
+      }
+
+      if (!confirm('Are you sure you want to clear all questions from the system?\n(Questions in local memory and Firebase will be permanently removed.)')) {
+        return;
+      }
+
+      questions = [];
+      persistQuestions();
+      const fileInput = document.getElementById('csvFileInput');
+      if (fileInput) fileInput.value = '';
+      const fileNameLabel = document.getElementById('fileNameLabel');
+      if (fileNameLabel) fileNameLabel.innerText = 'or drag and drop here';
+
+      if (db) {
+        const updates = {};
+        updates['live_quiz/current_question'] = null;
+        updates['live_quiz/questions'] = null;
+        updates['live_quiz/state/current_question_index'] = 0;
+        db.ref().update(updates, error => {
+          if (error) console.error("Firebase wipe questions error:", error);
+        });
+      }
+
+      renderQuestionsPreview();
+      document.getElementById('currentQDisplay').innerText = 0;
+      document.getElementById('controlStatusLabel').innerText = 'No questions loaded. Please import a CSV file.';
+      document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-amber-300';
+      
+      alert('All questions have been cleared!');
+    }
+
+    // --- Export Results to CSV ---
+    function exportResultsCSV() {
+      const playerIds = new Set([
+        ...Object.keys(allPlayers || {}),
+        ...collectAllAnswerPlayerIds()
+      ]);
+
+      if (playerIds.size === 0) {
+        alert('No participant or answer data available to export.');
+        return;
+      }
+
+      const maxQ = Math.max(
+        questions.length,
+        ...Object.keys(currentAnswers || {}).map(k => parseInt(k.replace('q', ''), 10) || 0)
+      );
+
+      const headers = ['Rank', 'Player ID', 'Participant Name', 'Total Score', 'Total Time (s)'];
+      for (let i = 1; i <= maxQ; i++) {
+        headers.push(`Q${i}_Answer`, `Q${i}_Score`, `Q${i}_Time(s)`);
+      }
+
+      const rowsData = Array.from(playerIds).map(pid => {
+        const p = allPlayers[pid] || {};
+        const name = (p.name && p.name.trim()) ? p.name.trim() : (findNameFromAnswers(pid) || 'Player');
+        let totalTime = 0;
+        const qCols = [];
+
+        for (let i = 1; i <= maxQ; i++) {
+          const ans = currentAnswers[`q${i}`] && currentAnswers[`q${i}`][pid];
+          const qDef = questions[i - 1];
+          if (ans) {
+            const isCorrect = qDef ? (ans.choice === qDef.correct) : null;
+            const pts = isCorrect === false ? 0 : (ans.calculatedPoints || 0);
+            const t = Number(ans.timeTaken || 0);
+            totalTime += t;
+            qCols.push(ans.choice || '-', isCorrect === null ? pts : (isCorrect ? pts : 0), t.toFixed(2));
+          } else {
+            qCols.push('-', 0, '');
+          }
+        }
+
+        return {
+          pid,
+          name,
+          score: Number(p.score || 0),
+          totalTime: Number(totalTime.toFixed(2)),
+          qCols
+        };
+      }).sort((a, b) => (b.score - a.score) || (a.totalTime - b.totalTime));
+
+      const csvLines = [
+        headers.map(escapeCsvCell).join(','),
+        ...rowsData.map((r, idx) => [
+          idx + 1,
+          r.pid,
+          r.name,
+          r.score,
+          r.totalTime,
+          ...r.qCols
+        ].map(escapeCsvCell).join(','))
+      ];
+
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quiz-results-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeCsvCell(val) {
+      const str = String(val ?? '');
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    function collectAllAnswerPlayerIds() {
+      const ids = [];
+      if (!currentAnswers) return ids;
+      Object.values(currentAnswers).forEach(qMap => {
+        if (qMap && typeof qMap === 'object') {
+          Object.keys(qMap).forEach(pid => ids.push(pid));
+        }
+      });
+      return ids;
+    }
+
+    // --- Firebase Initialization & Sync ---
+    function initFirebase() {
+      let storedConfigStr = localStorage.getItem('quiz_firebase_config');
+      
+      if (!storedConfigStr && window.DEFAULT_FIREBASE_CONFIG) {
+        storedConfigStr = JSON.stringify(window.DEFAULT_FIREBASE_CONFIG);
+        localStorage.setItem('quiz_firebase_config', storedConfigStr);
+      }
+
+      if (!storedConfigStr) {
+        toggleConfigModal(true);
+        return;
+      }
+
+      let config = null;
+      try {
+        config = JSON.parse(storedConfigStr);
+        document.getElementById('firebaseConfigTextarea').value = JSON.stringify(config, null, 2);
+      } catch (e) {
+        toggleConfigModal(true);
+        return;
+      }
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(config);
+      }
+      db = firebase.database();
+
+      // Track Firebase server clock offset to eliminate device clock skew
+      db.ref('.info/serverTimeOffset').on('value', snap => {
+        serverTimeOffset = snap.val() || 0;
+      });
+
+      // Listen for players joining
+      db.ref('live_quiz/players').on('value', snapshot => {
+        allPlayers = snapshot.val() || {};
+        renderPlayerList();
+        updateLiveAnswerStats();
+      });
+
+      // Listen for answers of all questions
+      db.ref('live_quiz/answers').on('value', snapshot => {
+        currentAnswers = snapshot.val() || {};
+        renderPlayerList();
+        updateLiveAnswerStats();
+      });
+
+      // Recover questions and active game state if host page was refreshed mid-session
+      recoverHostStateFromFirebase();
+    }
+
+    function recoverHostStateFromFirebase() {
+      if (!db || hasRecoveredInitialState) return;
+      hasRecoveredInitialState = true;
+
+      db.ref('live_quiz').once('value', snap => {
+        const data = snap.val();
+        if (!data) return;
+
+        // 1. Recover questions from Firebase if local is empty
+        if ((!questions || questions.length === 0) && Array.isArray(data.questions) && data.questions.length > 0) {
+          questions = data.questions;
+          try {
+            localStorage.setItem(QUESTIONS_STORAGE_KEY, JSON.stringify(questions));
+          } catch (e) {}
+          renderQuestionsPreview();
+        } else if (questions && questions.length > 0 && !data.questions) {
+          db.ref('live_quiz/questions').set(questions).catch(() => {});
+        }
+
+        const state = data.state;
+        const curQ = data.current_question;
+        if (!state || !state.status || state.status === 'lobby') {
+          if (questions.length > 0) {
+            document.getElementById('controlStatusLabel').innerText = `Ready to launch Question 1 (${questions.length} questions total)`;
+            document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+          }
+          return;
+        }
+
+        const qIdx = state.current_question_index || (curQ && curQ.index) || 1;
+        currentQIndex = qIdx;
+
+        if (state.status === 'question' && (questions[qIdx - 1] || curQ)) {
+          const qObj = questions[qIdx - 1] || {
+            index: curQ.index || qIdx,
+            text: curQ.text || '',
+            options: curQ.options || ['', '', '', ''],
+            correct: curQ.correct || 'A',
+            timeLimit: state.time_limit || 20
+          };
+          currentStep = 'question';
+          populateStageQuestionUI(qIdx, qObj, false);
+          showStage('question');
+          startHostTimer(state.time_limit || qObj.timeLimit || 20, state.question_start_time);
+          updateLiveAnswerStats();
+        } else if (state.status === 'review' && (questions[qIdx - 1] || curQ)) {
+          const qObj = questions[qIdx - 1] || {
+            index: curQ.index || qIdx,
+            text: curQ.text || '',
+            options: curQ.options || ['', '', '', ''],
+            correct: state.correct || curQ.correct || 'A',
+            timeLimit: 20
+          };
+          currentStep = 'review';
+          populateStageQuestionUI(qIdx, qObj, true);
+          renderStageTop3(data.leaderboard_top3 || []);
+          showStage('review');
+          updateLiveAnswerStats();
+          updateReviewControlButtons(qIdx);
+        } else if (state.status === 'finished') {
+          currentStep = 'finished';
+          document.getElementById('currentQDisplay').innerText = qIdx;
+          showStage('finished');
+          renderGrandPodiumUI(data.leaderboard_top3 || [], false);
+        }
+      });
+    }
+
+    function toggleConfigModal(show) {
+      const modal = document.getElementById('configModal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function saveFirebaseConfig() {
+      const raw = document.getElementById('firebaseConfigTextarea').value.trim();
+      try {
+        let configObj;
+        if (raw.startsWith('{')) {
+          configObj = JSON.parse(raw);
+        } else {
+          eval('configObj = ' + raw);
+        }
+
+        if (!configObj || !configObj.databaseURL) {
+          alert('Config must include the Firebase Realtime Database databaseURL.');
+          return;
+        }
+
+        localStorage.setItem('quiz_firebase_config', JSON.stringify(configObj));
+        toggleConfigModal(false);
+        alert('Firebase settings saved! The page will now reload.');
+        location.reload();
+      } catch (e) {
+        alert('Invalid Config format: ' + e.message);
+      }
+    }
+
+    // --- Render Participants (Sorted by Score Descending) ---
+    function renderPlayerList() {
+      // Combine registered players and any players who submitted answers directly
+      const combinedIds = new Set([
+        ...Object.keys(allPlayers || {}),
+        ...collectAllAnswerPlayerIds()
+      ]);
+
+      const count = combinedIds.size;
+      document.getElementById('playerCountBadge').innerText = `${count} ${count === 1 ? 'player' : 'players'}`;
+      const totalPlayersEl = document.getElementById('hostTotalPlayersCount');
+      if (totalPlayersEl) totalPlayersEl.innerText = count;
+
+      const container = document.getElementById('playerListMini');
+      if (count === 0) {
+        container.innerHTML = '<div class="text-center text-slate-500 py-4">No participants in the room yet...</div>';
+        return;
+      }
+
+      const sortedPlayers = Array.from(combinedIds).map(pid => {
+        const p = allPlayers[pid] || {};
+        const displayName = (p.name && p.name.trim()) ? p.name.trim() : (findNameFromAnswers(pid) || 'Player');
+        return {
+          id: pid,
+          name: displayName,
+          score: Number(p.score || 0)
+        };
+      }).sort((a, b) => b.score - a.score);
+
+      container.innerHTML = sortedPlayers.map((p, idx) => `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/5">
+          <div class="flex items-center space-x-2 truncate">
+            <span class="text-[10px] font-mono text-slate-400 w-5">#${idx + 1}</span>
+            <span class="truncate font-medium text-slate-200">${escapeHtml(p.name)}</span>
+          </div>
+          <span class="font-mono text-cyan-300 shrink-0 ml-2">${p.score.toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+
+    // Helper to find name from any submitted answers if player node didn't store name
+    function findNameFromAnswers(pid) {
+      if (!currentAnswers) return null;
+      for (const qKey in currentAnswers) {
+        if (currentAnswers[qKey] && currentAnswers[qKey][pid] && currentAnswers[qKey][pid].playerName) {
+          return currentAnswers[qKey][pid].playerName;
+        }
+      }
+      return null;
+    }
+
+    // --- Live Answer Stats on Stage ---
+    function updateLiveAnswerStats() {
+      if (currentStep !== 'question' && currentStep !== 'review') return;
+      const qAns = currentAnswers[`q${currentQIndex}`] || {};
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      let totalAnswered = 0;
+
+      Object.values(qAns).forEach(ans => {
+        if (ans && counts[ans.choice] !== undefined) {
+          counts[ans.choice]++;
+          totalAnswered++;
+        }
+      });
+
+      const answeredEl = document.getElementById('hostAnsweredCount');
+      if (answeredEl) answeredEl.innerText = totalAnswered;
+
+      const totalPlayersCount = new Set([
+        ...Object.keys(allPlayers || {}),
+        ...collectAllAnswerPlayerIds()
+      ]).size;
+      const totalPlayersEl = document.getElementById('hostTotalPlayersCount');
+      if (totalPlayersEl) totalPlayersEl.innerText = Math.max(totalPlayersCount, totalAnswered);
+
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        const badge = document.getElementById(`countChoice${c}`);
+        if (badge) {
+          badge.innerText = `${counts[c]} ${counts[c] === 1 ? 'vote' : 'votes'}`;
+          badge.classList.remove('hidden');
+        }
+      });
+    }
+
+    // --- Host Game Step Progression ---
+    function handleHostNextStep() {
+      if (window.AdminAPI && typeof window.AdminAPI.touchSession === 'function') {
+        window.AdminAPI.touchSession();
+      }
+
+      if (!db) {
+        alert('Please configure Firebase before starting the game.');
+        toggleConfigModal(true);
+        return;
+      }
+
+      if (currentStep === 'lobby') {
+        if (!questions || questions.length === 0) {
+          alert('No questions loaded. Please upload a .CSV file or load the Default Template before starting.');
+          return;
+        }
+        currentQIndex = 1;
+        startQuestion(currentQIndex);
+      } else if (currentStep === 'question') {
+        reviewQuestion(currentQIndex);
+      } else if (currentStep === 'review') {
+        if (currentQIndex < questions.length) {
+          currentQIndex++;
+          startQuestion(currentQIndex);
+        } else {
+          finishGame();
+        }
+      } else if (currentStep === 'finished') {
+        resetGameToLobby();
+      }
+    }
+
+    function populateStageQuestionUI(index, q, isReview) {
+      const totalQ = questions.length || q.total || index;
+      document.getElementById('currentQDisplay').innerText = index;
+      document.getElementById('totalQDisplay').innerText = totalQ;
+      document.getElementById('stageQuestionText').innerText = q.text;
+
+      document.getElementById('stageTextA').innerText = q.options[0] ?? '';
+      document.getElementById('stageTextB').innerText = q.options[1] ?? '';
+      document.getElementById('stageTextC').innerText = q.options[2] ?? '';
+      document.getElementById('stageTextD').innerText = q.options[3] ?? '';
+
+      ['A', 'B', 'C', 'D'].forEach(c => {
+        const card = document.getElementById(`stageChoice${c}`);
+        card.classList.remove('ring-4', 'ring-emerald-400', 'bg-emerald-800', 'opacity-50');
+        const badge = document.getElementById(`countChoice${c}`);
+        if (!isReview) badge.innerText = '0 votes';
+        badge.classList.remove('hidden');
+      });
+
+      if (isReview && q.correct) {
+        ['A', 'B', 'C', 'D'].forEach(c => {
+          const card = document.getElementById(`stageChoice${c}`);
+          if (c === q.correct) {
+            card.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-800');
+          } else {
+            card.classList.add('opacity-50');
+          }
+        });
+        const timerBar = document.getElementById('hostQuestionTimerBar');
+        if (timerBar) timerBar.classList.add('hidden');
+      } else {
+        document.getElementById('gameStatusPill').innerText = `Question ${index} / ${totalQ} Active`;
+        document.getElementById('gameStatusPill').className = "text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-full animate-pulse";
+        document.getElementById('controlStatusLabel').innerText = `Accepting answers for Question ${index}`;
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+        document.getElementById('btnActionText').innerText = `🛑 Reveal Answer & Top 3 (Q${index})`;
+        document.getElementById('btnActionPrimary').className = "bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-rose-600/30 transition-all flex items-center space-x-2";
+      }
+
+      setTimeout(renderMathFormulas, 50);
+    }
+
+    // 1. Start Question
+    function startQuestion(index) {
+      currentStep = 'question';
+      const q = questions[index - 1];
+      if (!q) return;
+
+      populateStageQuestionUI(index, q, false);
+      showStage('question');
+      if (window.QuizSound) QuizSound.playQuestionStart();
+
+      const startTimestamp = getServerNow();
+      startHostTimer(q.timeLimit || 20, startTimestamp);
+      updateLiveAnswerStats();
+
+      // Sync to Firebase using server-aligned timestamp
+      const updates = {};
+      updates['live_quiz/current_question'] = {
+        index: q.index,
+        total: questions.length,
+        text: q.text,
+        options: q.options,
+        correct: null
+      };
+      updates['live_quiz/state'] = {
+        status: 'question',
+        current_question_index: index,
+        question_start_time: startTimestamp,
+        time_limit: q.timeLimit || 20,
+        correct: null
+      };
+
+      db.ref().update(updates, error => {
+        if (error) {
+          console.error("Firebase update error:", error);
+          alert("⚠️ Failed to send question: " + error.message + "\n\nPlease check your internet connection or Firebase Realtime Database Rules.");
+        }
+      });
+    }
+
+    // 2. Review Question & Calculate Top 3 (Idempotent & Self-Healing Score Engine)
+    async function reviewQuestion(index) {
+      stopHostTimer();
+      currentStep = 'review';
+      const q = questions[index - 1];
+      if (!q) return;
+
+      if (window.QuizSound) QuizSound.playReviewReveal();
+      populateStageQuestionUI(index, q, true);
+
+      // Fetch latest answers and players snapshot from Firebase to prevent race condition with last-second submissions
+      try {
+        const [ansSnap, playersSnap] = await Promise.all([
+          db.ref('live_quiz/answers').once('value'),
+          db.ref('live_quiz/players').once('value')
+        ]);
+        currentAnswers = ansSnap.val() || {};
+        allPlayers = playersSnap.val() || {};
+      } catch (e) {
+        console.warn('Fallback to cached state during review:', e);
+      }
+
+      updateLiveAnswerStats();
+
+      // Idempotent score calculation across questions 1..index
+      const allKnownPlayerIds = new Set([
+        ...Object.keys(allPlayers || {}),
+        ...collectAllAnswerPlayerIds()
+      ]);
+
+      const updates = {};
+      const computedScoresMap = {};
+      const computedTimeMap = {};
+
+      allKnownPlayerIds.forEach(pid => {
+        let totalScore = 0;
+        let totalTime = 0;
+
+        for (let qNum = 1; qNum <= index; qNum++) {
+          const qDef = questions[qNum - 1];
+          const ansObj = currentAnswers[`q${qNum}`] && currentAnswers[`q${qNum}`][pid];
+          if (ansObj && qDef) {
+            totalTime += Number(ansObj.timeTaken || 0);
+            if (ansObj.choice === qDef.correct) {
+              const pts = Math.min(1000, Math.max(500, Number(ansObj.calculatedPoints) || 500));
+              totalScore += pts;
+            }
+          }
+        }
+
+        computedScoresMap[pid] = totalScore;
+        computedTimeMap[pid] = totalTime;
+
+        const existingPlayer = allPlayers[pid] || {};
+        const resolvedName = (existingPlayer.name && existingPlayer.name.trim())
+          ? existingPlayer.name.trim()
+          : (findNameFromAnswers(pid) || 'Player');
+
+        updates[`live_quiz/players/${pid}/id`] = pid;
+        updates[`live_quiz/players/${pid}/name`] = resolvedName;
+        updates[`live_quiz/players/${pid}/score`] = totalScore;
+      });
+
+      // Build Top 3 (tie-break by faster total time taken)
+      const sortedLeaderboard = Array.from(allKnownPlayerIds).map(pid => {
+        const existingPlayer = allPlayers[pid] || {};
+        const displayName = (existingPlayer.name && existingPlayer.name.trim())
+          ? existingPlayer.name.trim()
+          : (findNameFromAnswers(pid) || 'Player');
+        return {
+          id: pid,
+          name: displayName,
+          score: computedScoresMap[pid] || 0,
+          totalTime: computedTimeMap[pid] || 0
+        };
+      }).filter(item => item.score > 0)
+        .sort((a, b) => (b.score - a.score) || (a.totalTime - b.totalTime));
+
+      const top3 = sortedLeaderboard.slice(0, 3);
+      updates['live_quiz/leaderboard_top3'] = top3;
+
+      // Update question correct choice in both current_question and state atomically
+      updates['live_quiz/current_question/correct'] = q.correct;
+      updates['live_quiz/state'] = {
+        status: 'review',
+        current_question_index: index,
+        correct: q.correct,
+        time_limit: 0
+      };
+
+      db.ref().update(updates);
+
+      // Render Stage Top 3 + Keep Question & Highlighted Answer Visible
+      renderStageTop3(top3);
+      showStage('review');
+      updateReviewControlButtons(index);
+    }
+
+    function updateReviewControlButtons(index) {
+      document.getElementById('gameStatusPill').innerText = `Answer Revealed: Q${index} / ${questions.length}`;
+      document.getElementById('gameStatusPill').className = "text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full";
+
+      if (index < questions.length) {
+        document.getElementById('controlStatusLabel').innerText = `Reviewed results for Question ${index}`;
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+        document.getElementById('btnActionText').innerText = `⏩ Next: Question ${index + 1}`;
+        document.getElementById('btnActionPrimary').className = "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all flex items-center space-x-2";
+      } else {
+        document.getElementById('controlStatusLabel').innerText = `All ${questions.length} questions completed! Ready for final results`;
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-amber-300';
+        document.getElementById('btnActionText').innerText = `👑 Announce Session Top 3`;
+        document.getElementById('btnActionPrimary').className = "bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-amber-500/30 transition-all flex items-center space-x-2";
+      }
+    }
+
+    function renderStageTop3(top3) {
+      const container = document.getElementById('stageTop3Cards');
+      const medals = ['🥇', '🥈', '🥉'];
+      const borders = ['border-amber-400 bg-amber-500/10', 'border-slate-300 bg-slate-300/10', 'border-amber-700 bg-amber-700/10'];
+
+      if (!top3 || top3.length === 0) {
+        container.innerHTML = '<div class="col-span-3 text-center text-slate-400 py-6">No participants scored on this question yet.</div>';
+        return;
+      }
+
+      container.innerHTML = top3.map((item, idx) => `
+        <div class="border ${borders[idx] || 'border-white/20'} rounded-2xl p-5 text-center space-y-2 shadow-lg">
+          <div class="text-3xl">${medals[idx]}</div>
+          <h4 class="font-bold text-base text-white truncate">${escapeHtml(item.name)}</h4>
+          <div class="text-xl font-mono font-black text-amber-300">${(item.score || 0).toLocaleString()} <span class="text-xs text-slate-400">pts</span></div>
+        </div>
+      `).join('');
+    }
+
+    // 3. Finish Game (Grand Podium)
+    function finishGame() {
+      stopHostTimer();
+      currentStep = 'finished';
+
+      db.ref('live_quiz/state').set({
+        status: 'finished',
+        current_question_index: questions.length
+      });
+
+      showStage('finished');
+
+      db.ref('live_quiz/leaderboard_top3').once('value', snap => {
+        const top3 = snap.val() || [];
+        renderGrandPodiumUI(top3, true);
+      });
+    }
+
+    function renderGrandPodiumUI(top3, playEffects) {
+      document.getElementById('gameStatusPill').innerText = 'QUIZ FINISHED (FINALE)';
+      document.getElementById('gameStatusPill').className = "text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/40 px-3 py-1 rounded-full";
+
+      document.getElementById('controlStatusLabel').innerText = `All ${questions.length || ''} questions completed!`;
+      document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-emerald-300';
+      document.getElementById('btnActionText').innerText = '🔄 Reset for New Game';
+      document.getElementById('btnActionPrimary').className = "bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg";
+
+      const container = document.getElementById('grandPodiumCards');
+      const medals = ['🥇 1st Place Champion', '🥈 2nd Place Runner-Up', '🥉 3rd Place'];
+      const styles = [
+        'border-amber-400 bg-gradient-to-b from-amber-500/20 to-amber-950/40 text-amber-300 scale-105',
+        'border-slate-300 bg-slate-400/10 text-slate-200',
+        'border-amber-700 bg-amber-700/10 text-amber-400'
+      ];
+
+      if (!top3 || top3.length === 0) {
+        container.innerHTML = '<div class="col-span-3 text-center text-slate-400 py-6">No participant score data available.</div>';
+      } else {
+        container.innerHTML = top3.map((item, idx) => `
+          <div class="border rounded-2xl p-6 text-center space-y-3 shadow-2xl ${styles[idx] || ''}">
+            <span class="text-xs font-bold tracking-wide block">${medals[idx]}</span>
+            <div class="text-3xl font-black text-white truncate">${escapeHtml(item.name)}</div>
+            <div class="text-2xl font-mono font-black text-amber-300">${(item.score || 0).toLocaleString()} <span class="text-xs font-normal">pts</span></div>
+          </div>
+        `).join('');
+      }
+
+      if (playEffects) {
+        if (window.QuizSound) {
+          QuizSound.playFinishGrandFanfare();
+        }
+        if (window.confetti) {
+          confetti({ particleCount: 150, spread: 80, origin: { y: 0.5 } });
+        }
+      }
+    }
+
+    // 4. Reset to Lobby
+    function resetGameToLobby() {
+      if (!confirm('Are you sure you want to clear all players and reset the room back to the lobby?')) return;
+
+      stopHostTimer();
+      currentStep = 'lobby';
+      currentQIndex = 0;
+      allPlayers = {};
+      currentAnswers = {};
+
+      if (db) {
+        const updates = {};
+        updates['live_quiz/players'] = null;
+        updates['live_quiz/answers'] = null;
+        updates['live_quiz/leaderboard_top3'] = null;
+        updates['live_quiz/current_question'] = null;
+        updates['live_quiz/state'] = {
+          status: 'lobby',
+          current_question_index: 0,
+          reset_id: getServerNow(),
+          time_limit: 0,
+          correct: null
+        };
+        db.ref().update(updates);
+      }
+
+      showStage('lobby');
+      renderPlayerList();
+      document.getElementById('currentQDisplay').innerText = 0;
+      document.getElementById('gameStatusPill').innerText = 'Status: Waiting to Start (Lobby)';
+      document.getElementById('gameStatusPill').className = "text-xs font-bold uppercase tracking-wider bg-slate-700 text-slate-300 px-3 py-1 rounded-full border border-white/10";
+
+      if (questions.length > 0) {
+        document.getElementById('controlStatusLabel').innerText = `Ready to launch Question 1 (${questions.length} questions total)`;
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-white';
+      } else {
+        document.getElementById('controlStatusLabel').innerText = 'No questions loaded. Please import a CSV file.';
+        document.getElementById('controlStatusLabel').className = 'text-sm font-bold text-amber-300';
+      }
+      document.getElementById('btnActionText').innerText = '🚀 Launch Question 1';
+      document.getElementById('btnActionPrimary').className = "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all flex items-center space-x-2";
+    }
+
+    // --- Host Sound Control ---
+    function updateHostSoundUI() {
+      const isMuted = window.QuizSound ? QuizSound.getMuted() : false;
+      const icon = document.getElementById('hostSoundIcon');
+      const text = document.getElementById('hostSoundText');
+      if (icon) icon.innerText = isMuted ? '🔇' : '🔊';
+      if (text) text.innerText = isMuted ? 'Muted' : 'Sound On';
+    }
+
+    function toggleHostSound() {
+      if (window.QuizSound) {
+        const isMuted = QuizSound.toggleMute();
+        updateHostSoundUI();
+        if (!isMuted) {
+          QuizSound.playSelect();
+        }
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+  </script>
+  <script src="assets/js/admin-config.js"></script>
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    // Server-level validation with AdminAPI + Automatic Session Keep-Alive during live workshop
+    (async function verifyAdminAuth() {
+      try {
+        if (!window.AdminAPI || !AdminAPI.hasActiveSession()) {
+          window.location.replace('admin.html?returnTo=quiz-host-en.html');
+          return;
+        }
+        const isValid = await AdminAPI.verify();
+        if (!isValid) {
+          window.location.replace('admin.html?returnTo=quiz-host-en.html');
+          return;
+        }
+        document.documentElement.classList.add('has-admin-session');
+        const loader = document.getElementById('adminAuthLoading');
+        if (loader) loader.style.display = 'none';
+
+        // Keep session alive while quiz-host is open so instructor isn't logged out mid-session
+        setInterval(() => {
+          if (window.AdminAPI && AdminAPI.hasActiveSession()) {
+            AdminAPI.touchSession();
+          }
+        }, 60 * 1000);
+        ['click', 'keydown'].forEach(evt => {
+          window.addEventListener(evt, () => {
+            if (window.AdminAPI && AdminAPI.hasActiveSession()) {
+              AdminAPI.touchSession();
+            }
+          }, { passive: true });
+        });
+      } catch (err) {
+        console.error('Admin Auth Error:', err);
+        window.location.replace('admin.html?returnTo=quiz-host-en.html');
+      }
+    })();
+  </script>
+</body>
+</html>
