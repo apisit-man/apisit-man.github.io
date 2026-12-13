@@ -22,7 +22,8 @@
     <meta property="og:image" content="https://apisit-man.github.io/assets/images/profile.jpg">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+<script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +51,7 @@
                             700: '#6d28d9',
                             800: '#5b21b6',
                             900: '#4c1d95',
+                            950: '#2e1065',
                         },
                     }
                 }
@@ -81,6 +83,7 @@
       }
     }
     </script>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="bg-[#fafafa] dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -88,7 +91,7 @@
     <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/60 dark:border-slate-800/60 transition-colors duration-300">
         <nav class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
             <div class="text-xl font-bold tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent hover:scale-105 transition-transform">
-                <a href="index-en.html" class="flex items-center gap-2">
+                <a href="index-en.html" class="flex items-center gap-2 whitespace-nowrap shrink-0">
                     <span class="text-2xl leading-none">🏠</span>
                     <span>Dr. Apisit Tongchai</span>
                 </a>
@@ -103,8 +106,7 @@
 
                 <!-- Language Switcher -->
                 <a href="sitemap.html" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors flex items-center gap-1" title="เปลี่ยนเป็นภาษาไทย (Switch to Thai)">
-                    <span>🇹🇭</span>
-                    <span class="hidden sm:inline">TH</span>
+                    <span>TH</span>
                 </a>
 
                 <!-- Theme Toggle Button -->
@@ -134,15 +136,16 @@
                 </div>
                 <!-- Interactive Search Filter -->
                 <div class="w-full md:w-80 relative flex-shrink-0">
-                    <input type="text" id="sitemapSearch" placeholder="🔍 Search pages or resources in sitemap..." 
-                           class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm transition-all"
+                    <input type="text" id="sitemapSearch" placeholder="Search pages or resources in sitemap..." 
+                           class="w-full px-3.5 py-2.5 pl-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm transition-all"
                            autocomplete="off">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     <button id="clearSearch" class="hidden absolute right-3 top-2.5 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Clear search">✕</button>
                 </div>
             </div>
 
             <!-- Quick Navigation Chips -->
-            <div class="flex items-center gap-2 overflow-x-auto pt-2 pb-2 text-xs no-scrollbar">
+            <div class="flex flex-wrap items-center gap-2 pt-2 pb-2 text-xs">
                 <span class="text-slate-400 whitespace-nowrap font-medium">Jump to:</span>
                 <a href="#core-pages" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950/60 hover:text-brand-600 whitespace-nowrap transition-colors">🏠 Core Pages</a>
                 <a href="#category-portals" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950/60 hover:text-brand-600 whitespace-nowrap transition-colors">🏷️ 6 Categories</a>
@@ -174,11 +177,11 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Core Portals & Profile</p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6 Items</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0 ml-2">6 Items</span>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
-                            <a href="index-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                            <a href="index.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-brand-600 dark:group-hover:text-brand-400">🏠 Homepage (Thai Version)</span>
                                 <span class="text-[11px] text-slate-400">/index.html</span>
                             </a>
@@ -204,7 +207,7 @@
                         <li>
                             <a href="research-en.html#research" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-brand-600 dark:group-hover:text-brand-400">📚 International Research Publications</span>
-                                <span class="text-[11px] text-slate-400">#publications</span>
+                                <span class="text-[11px] text-slate-400">research.html#research</span>
                             </a>
                         </li>
                         <li>
@@ -228,79 +231,79 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Category Hub Portals</p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">6 Hubs</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 whitespace-nowrap shrink-0 ml-2">6 Hubs</span>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
-                            <a href="category-games-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-rose-600 dark:group-hover:text-rose-400">🎮 3D Games &amp; Arcade</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold">7 Items</span>
+                            <a href="category-games.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-rose-600 dark:group-hover:text-rose-400">🎮 3D Games &amp; Arcade (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold whitespace-nowrap shrink-0 ml-2">7 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-games-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-rose-600 dark:group-hover:text-rose-400">🎮 3D Games & Arcade (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold">7 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold whitespace-nowrap shrink-0 ml-2">7 Items</span>
                             </a>
                         </li>
                         <li>
-                            <a href="category-gis-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">🌍 Geo-Informatics &amp; Earth Data</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold">2 Items</span>
+                            <a href="category-gis.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">🌍 Geo-Informatics &amp; Earth Data (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-gis-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">🌍 Geo-Informatics & Earth Data (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold">2 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
-                            <a href="category-science-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">⚛️ Science &amp; Medical 3D</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold">15 Items</span>
+                            <a href="category-science.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">⚛️ Science &amp; Medical 3D (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold whitespace-nowrap shrink-0 ml-2">15 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-science-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">⚛️ Science & Medical 3D (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold">15 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold whitespace-nowrap shrink-0 ml-2">15 Items</span>
                             </a>
                         </li>
                         <li>
-                            <a href="category-logic-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">🧩 Logic &amp; Coding</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold">16 Items</span>
+                            <a href="category-logic.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">🧩 Logic &amp; Coding (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap shrink-0 ml-2">16 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-logic-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">🧩 Logic & Coding (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold">16 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap shrink-0 ml-2">16 Items</span>
                             </a>
                         </li>
                         <li>
-                            <a href="category-ai-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400">🤖 Educational AI</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold">2 Items</span>
+                            <a href="category-ai.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400">🤖 Educational AI (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-ai-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400">🤖 Educational AI (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold">2 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
-                            <a href="category-tools-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
-                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400">🛠️ Teaching Tools</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">8 Items</span>
+                            <a href="category-tools.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
+                                <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400">🛠️ Teaching Tools (Thai)</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap shrink-0 ml-2">8 Items</span>
                             </a>
                         </li>
                         <li>
                             <a href="category-tools-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400">🛠️ Teaching Tools (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">8 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap shrink-0 ml-2">8 Items</span>
                             </a>
                         </li>
                     </ul>
@@ -318,7 +321,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">3D Games & Arcade</p>
                             </div>
                         </div>
-                        <a href="category-games-en.html" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">7 Items →</a>
+                        <a href="category-games-en.html" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline whitespace-nowrap shrink-0 ml-2">7 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
@@ -378,7 +381,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">GIS & Urban Earth Data</p>
                             </div>
                         </div>
-                        <a href="category-gis-en.html" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">2 Items →</a>
+                        <a href="category-gis-en.html" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 ml-2">2 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
@@ -390,7 +393,7 @@
                         <li>
                             <a href="category-gis-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">🌍 Geo-Informatics & Earth Data (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold">2 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
@@ -414,7 +417,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Science Simulations & Virtual Labs</p>
                             </div>
                         </div>
-                        <a href="category-science-en.html" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">15 Items →</a>
+                        <a href="category-science-en.html" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline whitespace-nowrap shrink-0 ml-2">15 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list max-h-96 overflow-y-auto pr-1">
                         <li>
@@ -426,7 +429,7 @@
                         <li>
                             <a href="category-science-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-cyan-600 dark:group-hover:text-cyan-400">⚛️ Science & Medical 3D (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold">15 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold whitespace-nowrap shrink-0 ml-2">15 Items</span>
                             </a>
                         </li>
                         
@@ -531,7 +534,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Logic, Algorithms & Coding</p>
                             </div>
                         </div>
-                        <a href="category-logic-en.html" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">16 Items →</a>
+                        <a href="category-logic-en.html" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0 ml-2">16 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list max-h-96 overflow-y-auto pr-1">
                         <li>
@@ -543,7 +546,7 @@
                         <li>
                             <a href="category-logic-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">🧩 Logic & Coding (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold">16 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap shrink-0 ml-2">16 Items</span>
                             </a>
                         </li>
                         <li>
@@ -651,7 +654,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Educational AI & Literacy</p>
                             </div>
                         </div>
-                        <a href="category-ai-en.html" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline">2 Items →</a>
+                        <a href="category-ai-en.html" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline whitespace-nowrap shrink-0 ml-2">2 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
@@ -663,7 +666,7 @@
                         <li>
                             <a href="category-ai-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400">🤖 Educational AI (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold">2 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap shrink-0 ml-2">2 Items</span>
                             </a>
                         </li>
                         <li>
@@ -687,7 +690,7 @@
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Classroom Teaching Tools</p>
                             </div>
                         </div>
-                        <a href="category-tools-en.html" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">8 Items →</a>
+                        <a href="category-tools-en.html" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0 ml-2">8 Items →</a>
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm mt-3 sitemap-list">
                         <li>
@@ -699,7 +702,7 @@
                         <li>
                             <a href="category-tools-en.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 group transition-colors">
                                 <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400">🛠️ Teaching Tools (English)</span>
-                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">8 Items</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap shrink-0 ml-2">8 Items</span>
                             </a>
                         </li>
                         <li>

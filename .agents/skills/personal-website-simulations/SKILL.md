@@ -412,3 +412,22 @@ When building or extending real-time classroom quiz and assessment tools for tea
 3. **ปุ่มควบคุมและการตั้งค่า (User Choice & Controls):**
    - จัดเตรียมปุ่มไอคอนลำโพง (`#btnSpeakQuiz` / "ฟังโจทย์") บนการ์ดคำถาม เพื่อให้ผู้เล่นสามารถคลิกฟังคำถามซ้ำได้ตลอดเวลา
    - มีสวิตช์เปิด/ปิด "เสียงอ่านโจทย์ (TTS)" ในหน้าตั้งค่า และบันทึกค่าลง `localStorage` ตามความต้องการของผู้เล่น
+
+---
+
+## 13. มาตรฐานความคมชัด Dark Mode, ป้ายสลับภาษาบน Windows และการซิงค์จำนวนสื่อกลาง (Dark Mode `brand-950`, Windows Flag Safety & Centralized Catalog Sync)
+
+1. **ต้องกำหนดค่าสี `950: '#2e1065'` ใน `colors.brand` ของ `tailwind.config` ทุกหน้า (หรือโหลด `assets/js/tailwind-config.js`):**
+   - เมื่อใช้คลาส `bg-brand-50 dark:bg-brand-950/30` (หรือ `/40`, `/50`, `/80`) หาก `tailwind.config` กำหนด `brand` เพียง `50..900` โดยขาด `950` ตัว Tailwind Play CDN จะไม่สร้างกฎ CSS สำหรับ `dark:bg-brand-950/*` ส่งผลให้ในโหมดมืดพื้นหลังยังคงเป็นสีสว่าง `#f5f3ff` (`bg-brand-50`) ซ้อนกับตัวอักษรสีอ่อน (`dark:text-brand-300`) จนอ่านไม่ออก
+   - ตรวจสอบให้แน่ใจว่ามี `950: '#2e1065'` ครบทุกไฟล์ที่มีบล็อก `tailwind.config` และเติม `<link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>` ใน `<head>`
+2. **ห้ามใช้อิโมจิธงชาติ (`🇬🇧`, `🇺🇸`, `🇹🇭`) ในปุ่มสลับภาษาหรือป้าย UI:**
+   - บนระบบปฏิบัติการ Windows ฟอนต์ระบบจะไม่เรนเดอร์ Regional Indicator Flag Emoji เป็นรูปธงชาติ แต่จะแสดงเป็นตัวอักษรย่อซ้ำ เช่น `GB EN` หรือ `TH TH`
+   - ให้ใช้ป้ายข้อความสะอาดตา `EN` / `TH` (หรือ `ไทย` / `English`) ในปุ่มสลับภาษาแทน และหากต้องการแสดงธงชาติประกอบเนื้อหาบทความให้ใช้ SVG จาก `flagcdn.com` เท่านั้น (ยกเว้น `<option>` เลือกสัญชาตินักแข่งภายในเกมแข่งรถ)
+3. **ห้ามใส่ `🔍` ซ้ำใน `placeholder` เมื่อช่องค้นหามีไอคอน `<svg>` อยู่แล้ว:**
+   - ช่อง `<input>` ที่วาง `<svg>` ค้นหาแบบ `absolute left-3` (`pl-9` / `pl-10`) ห้ามขึ้นต้น `placeholder` ด้วยอิโมจิ `🔍` ซ้ำ
+4. **การซิงค์จำนวนสื่อการเรียนรู้จากแหล่งข้อมูลกลาง (`window.SITE_CATALOG`):**
+   - อ้างอิงจำนวนสื่อทั้งหมดและรายหมวดหมู่จาก `window.SITE_CATALOG` ใน `assets/js/main.js` ร่วมกับแอตทริบิวต์ `[data-catalog-count]` และตรวจสอบความถูกต้องอัตโนมัติด้วย `node --test "tests/verify_category_structure.test.js"` ทุกครั้งที่เพิ่มหรือย้ายสื่อ
+   - ปุ่ม CTA การ์ดสื่อหน้าแรกต้องใช้ `whitespace-nowrap`, ใส่ `shrink-0` บนไอคอน `<svg>`, และกระชับข้อความปุ่มไม่ให้ตัดขึ้นบรรทัดใหม่
+5. **การอัปเดตซิมมูเลชันที่มีไฟล์ Bundle และป้องกัน HUD ทับซ้อน:**
+   - ซิมมูเลชันที่มีไฟล์รวมสคริปต์ เช่น `applications/human-atlas/` (`node build.js` -> `bundle.js`, `bundle-en.js`) และ `applications/roller-coaster/` (`js/track-renderer.js` + `bundle.js`, `bundle-en.js`) ต้องอัปเดตทั้งไฟล์ต้นฉบับและไฟล์ Bundle พร้อมปรับ `?v=YYYYMMDD` เพื่อล้างแคชบนเบราว์เซอร์
+   - ป้ายชี้ตำแหน่ง 3D->2D (เช่น Human Atlas callout pills) และป้ายความสูงโหนดราง (Roller Coaster node height labels) ต้องมีระบบตรวจจับการชนกันในพิกัดหน้าจอ (2D Screen-Space Collision Avoidance & Safe-Zone Clamping) เพื่อไม่ให้ซ้อนทับแผง HUD หรือตัวรถไฟ

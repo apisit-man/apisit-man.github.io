@@ -1639,7 +1639,7 @@ function jumpToRegion(regionKey) {
 // ============================================================================
 const britannicaLabels = [
   // Anterior Full-Body View (Coronal Frontal)
-  { id: 'b-frontal', text: 'Cranium (Frontal bone)', tag: 'Axial · 80', targetMesh: 'Frontal', view: 'anterior', offset2D: [-140, -12], pos: [0, 1.66, 0.08] },
+  { id: 'b-frontal', text: 'Cranium (Frontal bone)', tag: 'Axial · 80', targetMesh: 'Frontal', view: 'anterior', offset2D: [-135, 10], pos: [0, 1.66, 0.08] },
   { id: 'b-mandible', text: 'Mandible (Lower jaw)', tag: 'Axial · 80', targetMesh: 'Mandible', view: 'anterior', offset2D: [120, 0], pos: [0, 1.48, 0.09] },
   { id: 'b-clavicle', text: 'Clavicle (Collarbone)', tag: 'Appendicular · 126', targetMesh: 'Clavicle', view: 'anterior', offset2D: [-130, -8], pos: [-0.10, 1.42, 0.05] },
   { id: 'b-sternum', text: 'Sternum (Breastbone)', tag: 'Axial · 80', targetMesh: 'Sternum', view: 'anterior', offset2D: [130, -5], pos: [0, 1.28, 0.12] },
@@ -1647,15 +1647,15 @@ const britannicaLabels = [
   { id: 'b-humerus', text: 'Humerus (Arm bone)', tag: 'Appendicular · 126', targetMesh: 'Humerus', view: 'anterior', offset2D: [130, 0], pos: [0.25, 1.20, 0.02] },
   { id: 'b-vertebra', text: 'Vertebral column (Spine)', tag: 'Axial · 80', targetMesh: 'Vertebra', view: 'anterior', offset2D: [-140, 0], pos: [0, 1.05, -0.02] },
   { id: 'b-radius', text: 'Radius (Forearm)', tag: 'Appendicular · 126', targetMesh: 'Radius', view: 'anterior', offset2D: [125, -10], pos: [0.29, 0.96, 0.04] },
-  { id: 'b-ulna', text: 'Ulna (Forearm)', tag: 'Appendicular · 126', targetMesh: 'Ulna', view: 'anterior', offset2D: [-120, -5], pos: [-0.27, 0.94, -0.01] },
-  { id: 'b-pelvis', text: 'Pelvic girdle (Hip bone)', tag: 'Appendicular · 126', targetMesh: 'Hip', view: 'anterior', offset2D: [-135, 0], pos: [-0.12, 0.92, 0.06] },
+  { id: 'b-ulna', text: 'Ulna (Forearm)', tag: 'Appendicular · 126', targetMesh: 'Ulna', view: 'anterior', offset2D: [-125, -18], pos: [-0.27, 0.94, -0.01] },
+  { id: 'b-pelvis', text: 'Pelvic girdle (Hip bone)', tag: 'Appendicular · 126', targetMesh: 'Hip', view: 'anterior', offset2D: [-135, 18], pos: [-0.12, 0.92, 0.06] },
   { id: 'b-femur', text: 'Femur (Thigh bone)', tag: 'Appendicular · 126', targetMesh: 'Femur', view: 'anterior', offset2D: [125, 0], pos: [0.12, 0.68, 0.03] },
   { id: 'b-patella', text: 'Patella (Kneecap)', tag: 'Appendicular · 126', targetMesh: 'Patella', view: 'anterior', offset2D: [-120, 0], pos: [-0.10, 0.47, 0.08] },
   { id: 'b-tibia', text: 'Tibia (Shinbone)', tag: 'Appendicular · 126', targetMesh: 'Tibia', view: 'anterior', offset2D: [120, 0], pos: [0.09, 0.28, 0.04] },
   { id: 'b-fibula', text: 'Fibula (Calf bone)', tag: 'Appendicular · 126', targetMesh: 'Fibula', view: 'anterior', offset2D: [-125, 0], pos: [-0.13, 0.26, 0.01] },
 
   // Posterior View (Dorsal Back)
-  { id: 'b-parietal', text: 'Parietal & Occipital bones', tag: 'Axial · 80', targetMesh: 'Parietal', view: 'posterior', offset2D: [-145, -12], pos: [0, 1.67, -0.07] },
+  { id: 'b-parietal', text: 'Parietal & Occipital bones', tag: 'Axial · 80', targetMesh: 'Parietal', view: 'posterior', offset2D: [-140, 10], pos: [0, 1.67, -0.07] },
   { id: 'b-cervical', text: 'Cervical vertebrae (C1-C7)', tag: 'Axial · 80', targetMesh: 'Atlas', view: 'posterior', offset2D: [140, -5], pos: [0, 1.48, -0.04] },
   { id: 'b-scapula', text: 'Scapula (Shoulder blade)', tag: 'Appendicular · 126', targetMesh: 'Scapula', view: 'posterior', offset2D: [-135, 0], pos: [-0.15, 1.34, -0.09] },
   { id: 'b-thoracic-vert', text: 'Thoracic vertebrae (T1-T12)', tag: 'Axial · 80', targetMesh: 'Vertebra', view: 'posterior', offset2D: [140, 0], pos: [0, 1.25, -0.06] },
@@ -1794,6 +1794,9 @@ function updateBritannicaLabelsProjection() {
   const width = viewport.clientWidth;
   const height = viewport.clientHeight;
 
+  const leftItems = [];
+  const rightItems = [];
+
   britannicaLabels.forEach(lbl => {
     if (!lbl.element) return;
 
@@ -1834,9 +1837,53 @@ function updateBritannicaLabelsProjection() {
       return;
     }
 
-    lbl.element.style.display = 'block';
+    lbl.element.style.display = 'flex';
     lbl.element.style.left = `${screenX}px`;
     lbl.element.style.top = `${screenY}px`;
+
+    const ox = lbl.offset2D ? lbl.offset2D[0] : 0;
+    const oy = lbl.offset2D ? lbl.offset2D[1] : 0;
+    const minPillX = width > 860 ? 375 : 105;
+    const maxPillX = width > 860 ? width - 155 : width - 105;
+    const minPillY = 138;
+    const maxPillY = height - 148;
+
+    const item = {
+      lbl,
+      screenX,
+      screenY,
+      pillX: Math.max(minPillX, Math.min(maxPillX, screenX + ox)),
+      pillY: Math.max(minPillY, Math.min(maxPillY, screenY + oy))
+    };
+    if (ox < 0) leftItems.push(item);
+    else rightItems.push(item);
+  });
+
+  const minGap = 28;
+  [leftItems, rightItems].forEach(col => {
+    col.sort((a, b) => a.pillY - b.pillY);
+    for (let i = 1; i < col.length; i++) {
+      if (col[i].pillY - col[i - 1].pillY < minGap) {
+        col[i].pillY = col[i - 1].pillY + minGap;
+      }
+    }
+    const maxY = height - 148;
+    if (col.length > 0 && col[col.length - 1].pillY > maxY) {
+      col[col.length - 1].pillY = maxY;
+      for (let i = col.length - 2; i >= 0; i--) {
+        if (col[i + 1].pillY - col[i].pillY < minGap) {
+          col[i].pillY = Math.max(138, col[i + 1].pillY - minGap);
+        }
+      }
+    }
+    col.forEach(item => {
+      const pillEl = item.lbl.element.querySelector('.b-callout-pill');
+      if (pillEl) {
+        const dx = Math.round(item.pillX - item.screenX);
+        const dy = Math.round(item.pillY - item.screenY);
+        pillEl.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+    });
   });
 }
 

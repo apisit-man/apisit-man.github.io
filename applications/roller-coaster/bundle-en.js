@@ -1250,14 +1250,14 @@ class TrackRenderer {
       this.drawRailsAndTies(physics.samples);
     }
 
-    // 5. Draw Control Nodes (if in edit mode)
-    if (isEditMode && controlPoints) {
-      this.drawControlNodes(controlPoints);
-    }
-
-    // 6. Draw Coaster Train & Passengers
+    // 5. Draw Coaster Train & Passengers
     if (physics.samples && physics.samples.length > 0) {
       this.drawCoasterTrain(physics);
+    }
+
+    // 6. Draw Control Nodes (if in edit mode — drawn above train & offset away from cars)
+    if (isEditMode && controlPoints) {
+      this.drawControlNodes(controlPoints, physics);
     }
 
     // 7. Draw Canvas HUD Overlays (Energy Graph, Speedometer, G-meter)
@@ -1470,9 +1470,18 @@ class TrackRenderer {
   /**
    * Draws interactive control nodes for dragging/editing the track
    */
-  drawControlNodes(points) {
+  drawControlNodes(points, physics = null) {
     const ctx = this.ctx;
     ctx.save();
+
+    const carPositions = [];
+    if (physics && physics.samples && physics.samples.length > 0 && typeof physics.getSampleAtDistance === 'function') {
+      const carSpacingM = 2.4;
+      for (let c = 0; c < 3; c++) {
+        const s = physics.getSampleAtDistance(physics.s - (c * carSpacingM * (physics.direction || 1)));
+        if (s) carPositions.push(s);
+      }
+    }
 
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
@@ -1497,19 +1506,22 @@ class TrackRenderer {
         ctx.stroke();
       }
 
-      // Height Badge above node
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      const nearCar = carPositions.some(cs => Math.abs(cs.x - p.x) < 42 && Math.abs(cs.y - p.y) < 36);
+      const badgeTop = nearCar ? (p.y + 14) : (p.y - 30);
+
+      // Height Badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
       ctx.beginPath();
-      drawRoundedRect(ctx, p.x - 22, p.y - 28, 44, 18, 4);
+      drawRoundedRect(ctx, p.x - 22, badgeTop, 44, 18, 4);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 9px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`${heightM}m`, p.x, p.y - 16);
+      ctx.fillText(`${heightM}m`, p.x, badgeTop + 12);
     }
     ctx.restore();
   }

@@ -21,13 +21,15 @@ if (!esbuildExe) {
   process.exit(1);
 }
 
-execFileSync(esbuildExe, [
-  'app.js',
-  '--bundle',
-  '--minify',
-  '--outfile=bundle.js',
-  '--format=iife',
-  '--define:import.meta.url="https://www.gstatic.com/draco/versioned/decoders/1.5.7/"'
-], { stdio: 'inherit' });
+for (const [entry, out] of [['app.js', 'bundle.js'], ['app-en.js', 'bundle-en.js']]) {
+  execFileSync(esbuildExe, [
+    entry,
+    '--bundle',
+    '--minify',
+    `--outfile=${out}`,
+    '--format=iife',
+    '--define:import.meta.url="https://www.gstatic.com/draco/versioned/decoders/1.5.7/"'
+  ], { stdio: 'inherit' });
+}
 
 console.log('Bundle built successfully!');

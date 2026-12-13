@@ -1,3 +1,29 @@
+// Centralized Site Catalog Counts (Single Source of Truth)
+window.SITE_CATALOG = {
+    total: 50,
+    highlights: 12,
+    hubs: 6,
+    categories: {
+        games: 7,
+        gis: 2,
+        science: 15,
+        logic: 16,
+        ai: 2,
+        tools: 8
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-catalog-count]').forEach(el => {
+        const key = el.getAttribute('data-catalog-count');
+        if (key === 'total') {
+            el.textContent = `${window.SITE_CATALOG.total}+`;
+        } else if (window.SITE_CATALOG.categories[key] !== undefined) {
+            el.textContent = String(window.SITE_CATALOG.categories[key]);
+        }
+    });
+});
+
 // Mobile menu toggle
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
@@ -295,13 +321,14 @@ window.filterCategory = function(category) {
 
     if (noticeEl && noticeText && noticeLink) {
         const isEnglish = (document.documentElement.lang === 'en') || window.location.pathname.includes('-en');
-                const categoryMap = {
-            'gis': { page: 'category-gis.html', th: 'กำลังแสดง 1 ระบบเด่นในหมวดภูมิสารสนเทศและสิ่งแวดล้อม (จากทั้งหมด 2 รายการ)', en: 'Showing 1 featured Geo-Informatics dashboard (out of 2 items)', btnTh: 'เปิดดูครบทั้งหมด 2 รายการในหมวดนี้ →', btnEn: 'Explore all 2 dashboards in this category →' },
-            'science': { page: 'category-science.html', th: 'กำลังแสดง 4 ไฮไลต์เด่นในหมวดแบบจำลองวิทย์ (จากทั้งหมด 15 รายการ)', en: 'Showing 4 featured science simulations (out of 15 items)', btnTh: 'เปิดดูครบทั้งหมด 15 รายการในหมวดนี้ →', btnEn: 'Explore all 15 simulations in this category →' },
-            'logic': { page: 'category-logic.html', th: 'กำลังแสดง 2 ไฮไลต์เด่นในหมวดตรรกะ & โค้ดดิ้ง (จากทั้งหมด 16 รายการ)', en: 'Showing 2 featured logic & coding games (out of 16 items)', btnTh: 'เปิดดูครบทั้งหมด 16 รายการในหมวดนี้ →', btnEn: 'Explore all 16 games in this category →' },
-            'games': { page: 'category-games.html', pageEn: 'category-games-en.html', th: 'กำลังแสดง 1 ไฮไลต์เด่นในหมวดเกม 3D & สันทนาการ (จากทั้งหมด 7 รายการ)', en: 'Showing 1 featured 3D game & simulator (out of 7 items)', btnTh: 'เปิดดูครบทั้งหมด 7 รายการในหมวดนี้ →', btnEn: 'Explore all 7 games in this category →' },
-            'ai': { page: 'category-ai.html', th: 'กำลังแสดงครบทั้ง 2 รายการในหมวด AI เพื่อการศึกษา', en: 'Showing all 2 projects in Educational AI', btnTh: 'เปิดดูหน้ารวมหมวด AI เพื่อการศึกษา →', btnEn: 'Open Educational AI category page →' },
-            'tools': { page: 'category-tools.html', th: 'กำลังแสดง 2 ไฮไลต์เด่นในหมวดเครื่องมือช่วยสอน (จากทั้งหมด 8 รายการ)', en: 'Showing 2 featured teaching tools (out of 8 items)', btnTh: 'เปิดดูครบทั้งหมด 8 รายการในหมวดนี้ →', btnEn: 'Explore all 8 tools in this category →' }
+        const c = window.SITE_CATALOG.categories;
+        const categoryMap = {
+            'gis': { page: 'category-gis.html', pageEn: 'category-gis-en.html', th: `กำลังแสดง 1 ระบบเด่นในหมวดภูมิสารสนเทศ & สิ่งแวดล้อม (จากทั้งหมด ${c.gis} รายการ)`, en: `Showing 1 featured Geo-Informatics dashboard (out of ${c.gis} items)`, btnTh: `เปิดดูครบทั้งหมด ${c.gis} รายการในหมวดนี้ →`, btnEn: `Explore all ${c.gis} dashboards in this category →` },
+            'science': { page: 'category-science.html', pageEn: 'category-science-en.html', th: `กำลังแสดง 4 ไฮไลต์เด่นในหมวดแบบจำลองวิทย์ (จากทั้งหมด ${c.science} รายการ)`, en: `Showing 4 featured science simulations (out of ${c.science} items)`, btnTh: `เปิดดูครบทั้งหมด ${c.science} รายการในหมวดนี้ →`, btnEn: `Explore all ${c.science} simulations in this category →` },
+            'logic': { page: 'category-logic.html', pageEn: 'category-logic-en.html', th: `กำลังแสดง 2 ไฮไลต์เด่นในหมวดตรรกะ & โค้ดดิ้ง (จากทั้งหมด ${c.logic} รายการ)`, en: `Showing 2 featured logic & coding games (out of ${c.logic} items)`, btnTh: `เปิดดูครบทั้งหมด ${c.logic} รายการในหมวดนี้ →`, btnEn: `Explore all ${c.logic} games in this category →` },
+            'games': { page: 'category-games.html', pageEn: 'category-games-en.html', th: `กำลังแสดง 1 ไฮไลต์เด่นในหมวดเกม 3D & สันทนาการ (จากทั้งหมด ${c.games} รายการ)`, en: `Showing 1 featured 3D game & simulator (out of ${c.games} items)`, btnTh: `เปิดดูครบทั้งหมด ${c.games} รายการในหมวดนี้ →`, btnEn: `Explore all ${c.games} games in this category →` },
+            'ai': { page: 'category-ai.html', pageEn: 'category-ai-en.html', th: `กำลังแสดงครบทั้ง ${c.ai} รายการในหมวด AI เพื่อการศึกษา`, en: `Showing all ${c.ai} projects in Educational AI`, btnTh: 'เปิดดูหน้ารวมหมวด AI เพื่อการศึกษา →', btnEn: 'Open Educational AI category page →' },
+            'tools': { page: 'category-tools.html', pageEn: 'category-tools-en.html', th: `กำลังแสดง 2 ไฮไลต์เด่นในหมวดเครื่องมือช่วยสอน (จากทั้งหมด ${c.tools} รายการ)`, en: `Showing 2 featured teaching tools (out of ${c.tools} items)`, btnTh: `เปิดดูครบทั้งหมด ${c.tools} รายการในหมวดนี้ →`, btnEn: `Explore all ${c.tools} tools in this category →` }
         };
 
         if (category !== 'all' && categoryMap[category]) {
