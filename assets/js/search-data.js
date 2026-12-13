@@ -42,7 +42,7 @@
         },
         {
             title: "หมวดหมู่: แบบจำลองวิทยาศาสตร์ (Science Simulations 3D)",
-            description: "คลัง 13 แบบจำลองเสมือนจริง: การแทรกสอดของคลื่น 2D/3D (Wave Interference), Human Gross Anatomy 3D, Mars Hexapod 3D, ห้องทดลองโฟโตอิเล็กทริก, การเคลื่อนที่วิถีโค้ง และการแกว่งลูกตุ้ม",
+            description: "คลัง 15 แบบจำลองเสมือนจริง: การแทรกสอดของคลื่น 2D/3D (Wave Interference), Human Gross Anatomy 3D, Mars Hexapod 3D, ห้องทดลองโฟโตอิเล็กทริก, การเคลื่อนที่วิถีโค้ง และการแกว่งลูกตุ้ม",
             tags: ["หมวดหมู่", "วิทยาศาสตร์", "ฟิสิกส์", "กายวิภาค", "3d", "แบบจำลอง", "three.js", "science", "medical", "physics", "simulation", "category"],
             url: "./category-science.html",
             type: "หมวดหมู่",
@@ -58,7 +58,7 @@
         },
         {
             title: "หมวดหมู่: AI เพื่อการศึกษา (Educational AI)",
-            description: "คลัง 3 โครงการปัญญาประดิษฐ์เพื่อการเรียนรู้: AI Prompt Builder สำหรับครู, แผนที่ AI Literacy และ Concept Check AI",
+            description: "คลัง 2 โครงการปัญญาประดิษฐ์เพื่อการเรียนรู้: AI Prompt Builder สำหรับครู, แผนที่ AI Literacy และ Concept Check AI",
             tags: ["หมวดหมู่", "ai", "ปัญญาประดิษฐ์", "ai literacy", "prompt builder", "การศึกษา", "ครู", "concept check", "genai", "category"],
             url: "./category-ai.html",
             type: "หมวดหมู่",
@@ -467,6 +467,14 @@
 
         },
         {
+            title: 'บันทึกเดินทาง ฉบับไปไว เคลมไว ใน Jakarta, Indonesia (Pocketbook)',
+            description: "FIELD NOTE 01 / JAKARTA บันทึกเดินทางฉายเดี่ยว 3 วัน 10 ตอน ในกรุงจาการ์ตา จากหอสมุดแห่งชาติ Perpusnas สู่เมืองเก่า Kota Tua พร้อมเครื่องคิดเลขแปลงเงินรูเปียห์และไฟล์ PDF",
+            tags: ["travel", "jakarta", "indonesia", "pocketbook", "field note", "kota tua", "perpusnas", "จาการ์ตา", "อินโดนีเซีย", "หนังสือ", "บันทึกเดินทาง", "ท่องเที่ยว"],
+            url: "./articles/jakarta-pocketbook.html",
+            type: "Article",
+            icon: "🎒"
+        },
+        {
             title: "วินิจฉัยความเข้าใจด้วย AI (Concept Check AI)",
             description: "ระบบตรวจสอบความเข้าใจและแนวคิดคลาดเคลื่อนของผู้เรียน พร้อมเครื่องมือวิเคราะห์สรุปคำตอบสำหรับครูผู้สอน",
             tags: ["concept check", "ประเมินผล", "ตรวจสอบความเข้าใจ", "แนวคิดคลาดเคลื่อน", "misconceptions", "วัดผล", "เครื่องมือช่วยสอน", "ครู"],
@@ -542,7 +550,7 @@
             title: "บทความวิจัย: บทบาทสำคัญของ Perceived Pedagogical Value ในการบูรณาการ GenAI ของครูสะเต็ม (SEAQIS 2026)",
             description: "The central role of perceived pedagogical value: Early-career STEM teachers’ perceptions and readiness for generative AI integration ตีพิมพ์ใน SEAQIS Journal of Science Education (2026) Advance online publication",
             tags: ["seaqis", "งานวิจัย", "research", "genai", "generative ai", "stem teachers", "ครูสะเต็ม", "pedagogical value", "readiness", "ปัญญาประดิษฐ์", "งานวิชาการ", "scopus", "tongchai", "วารสารวิจัย", "2026"],
-            url: "index.html#paper-seaqis-2026",
+            url: "./research.html#paper-seaqis-2026",
             type: "Research",
             icon: "📄"
         },
@@ -550,7 +558,7 @@
             title: "บทความวิจัย: ความพร้อมและอุปสรรคของการใช้ GenAI ในการออกแบบและเทคโนโลยี (JOSSE 2026)",
             description: "Teachers’ Familiarity, Readiness, and Anticipated Benefits and Barriers of Generative AI in Design and Technology Education ตีพิมพ์ใน Journal of Social and Scientific Education (JOSSE), SCOPUS Indexed",
             tags: ["josse", "งานวิจัย", "research", "genai", "design and technology", "การออกแบบและเทคโนโลยี", "scopus", "tongchai", "ปัญญาประดิษฐ์", "งานวิชาการ", "2026"],
-            url: "index.html#paper-josse-2026",
+            url: "./research.html#paper-josse-2026",
             type: "Research",
             icon: "📄"
         },
@@ -558,7 +566,7 @@
             title: "บทความวิจัย: การรับรู้ของครูไทยต่อการผสาน GenAI ในการศึกษา K-12 (TechTrends 2025)",
             description: "Thai Teachers' Perceptions of Integrating Generative AI in K-12 Education: Opportunities and Challenges ตีพิมพ์ใน TechTrends, Springer (SCOPUS Q1)",
             tags: ["techtrends", "springer", "scopus q1", "งานวิจัย", "research", "k-12", "genai", "ครูไทย", "ai in education", "tongchai", "2025"],
-            url: "index.html#paper-techtrends-2025",
+            url: "./research.html#paper-techtrends-2025",
             type: "Research",
             icon: "📄"
         },
@@ -582,7 +590,7 @@
             title: "ช่องทางติดต่อและส่งข้อความ (Contact)",
             description: "ติดต่อ ดร.อภิสิทธิ์ ธงไชย เพื่อประสานงานการบรรยาย เวิร์กชอป สะเต็มศึกษา หรือเทคโนโลยี AI ทางการศึกษา ผ่านแบบฟอร์มหรืออีเมล a.tongchai@gmail.com",
             tags: ["ติดต่อ", "contact", "อีเมล", "แบบฟอร์มติดต่อ", "บรรยาย", "วิทยากร", "อบรมครู", "เวิร์กชอป", "email"],
-            url: "index.html#contact",
+            url: "./about.html#contact",
             type: "Page",
             icon: "📬"
         }
@@ -592,7 +600,7 @@
             title: "Spot The Difference — Visual Discrimination Puzzle Game",
             description: "Educational Spot The Difference game designed to enhance visual observation, attention to detail, and focus. Randomly selects 10 challenging puzzles per round from a 94-image pool with Web Audio procedural sound effects and a detective certificate.",
             tags: ["spot the difference", "find the difference", "visual discrimination", "puzzle game", "observation", "focus", "educational game", "classroom tool", "certificate"],
-            url: "./projects/spot-the-difference/index.html",
+            url: "./projects/spot-the-difference/index-en.html",
             type: "Game",
             icon: "🔍"
         },
@@ -600,7 +608,7 @@
             title: "STEM Tug of War — Classroom Edition",
             description: "Two-team interactive STEM battle game on a single shared screen (Smartboard/Tablet) featuring 100 curated questions across 5 STEM domains, post-round Learning Debrief, and Teacher Studio.",
             tags: ["stem tug of war", "tug of war", "stem game", "classroom game", "smartboard", "two teams", "engineering design", "simple machines", "materials", "teacher studio"],
-            url: "./projects/stem-tug-of-war/index.html",
+            url: "./projects/stem-tug-of-war/index-en.html",
             type: "Game",
             icon: "🪢"
         },
@@ -608,7 +616,7 @@
             title: "Site Map (Sitemap & Directory)",
             description: "Comprehensive site index and link directory for Dr. Apisit Tongchai: 3D interactive applications, physics simulations, STEM classroom tools, and full publication archives.",
             tags: ["sitemap", "site map", "index", "all links", "directory", "navigation", "nav"],
-            url: "./sitemap.html",
+            url: "./sitemap-en.html",
             type: "Page",
             icon: "🗺️"
         },
@@ -616,7 +624,7 @@
             title: "Category: Geo-Informatics & Earth Data",
             description: "Collection of interactive spatial data systems: Bangkok 31 Flood Watch Map (Road Watch) and Thailand Real-Time Rainfall Radar & Time-Series (Rain Watch).",
             tags: ["category", "gis", "geo-informatics", "earth data", "flood map", "rainfall radar", "weather", "bangkok", "hub"],
-            url: "./category-gis.html",
+            url: "./category-gis-en.html",
             type: "Category",
             icon: "🌍"
         },
@@ -632,7 +640,7 @@
             title: "Category: Science Simulations & Virtual Labs",
             description: "Explore 13 interactive virtual simulations: Wave Interference Lab 2D/3D, 3D Brain Atlas, Human Skeleton Anatomy, Mars Hexapod 3D, Photoelectric Effect Lab, and Projectile Physics.",
             tags: ["category", "science", "physics", "simulation", "3d", "anatomy", "brain", "three.js", "hub"],
-            url: "./category-science.html",
+            url: "./category-science-en.html",
             type: "Category",
             icon: "⚛️"
         },
@@ -640,7 +648,7 @@
             title: "Category: Logic, Algorithms & Coding Games",
             description: "Explore 17 computational puzzles and simulations: Arrow Escape, CodeQuest, Smart Maze Suite, PhotoSlide Quest, and Cyber Logic.",
             tags: ["category", "logic", "algorithms", "coding", "computational thinking", "puzzle", "game", "robotics", "hub"],
-            url: "./category-logic.html",
+            url: "./category-logic-en.html",
             type: "Category",
             icon: "🧩"
         },
@@ -648,7 +656,7 @@
             title: "Category: Educational AI & AI Literacy",
             description: "Collection of 3 educational AI projects: AI Prompt Builder for Educators, AI Literacy Interactive Map, and Concept Check AI.",
             tags: ["category", "ai", "educational ai", "ai literacy", "prompt builder", "teachers", "concept check", "hub"],
-            url: "./category-ai.html",
+            url: "./category-ai-en.html",
             type: "Category",
             icon: "🤖"
         },
@@ -656,7 +664,7 @@
             title: "Category: Classroom Teaching Tools",
             description: "Collection of 8 classroom utility tools: PDF Studio, Activity Timer, Team Spotlight Randomizer, Kahoot Clone System, Word Puzzle, and QR Code Generator.",
             tags: ["category", "teaching tools", "classroom tools", "teachers", "timer", "team randomizer", "kahoot", "pdf", "pdf studio", "education", "hub"],
-            url: "./category-tools.html",
+            url: "./category-tools-en.html",
             type: "Category",
             icon: "🛠️"
         },
@@ -664,7 +672,7 @@
             title: "Road Watch (Bangkok Interactive Map & Flood Watch)",
             description: "Interactive GIS map monitoring 31 flood-prone locations and traffic across Bangkok. Features high-res satellite layers, Chao Phraya river routes, and route status tools.",
             tags: ["road watch", "bangkok flood", "flood map", "gis", "leaflet", "bangkok traffic", "satellite", "earth data"],
-            url: "./projects/bangkokflood/index.html",
+            url: "./projects/bangkokflood/index-en.html",
             type: "Application",
             icon: "🗺️"
         },
@@ -672,7 +680,7 @@
             title: "Rain Watch (Thailand Real-Time Rainfall Monitoring & Radar)",
             description: "Real-time spatial rainfall monitoring and 15-minute time-series weather analysis for Bangkok metropolitan area. Features live radar pulse animation and station trend charts.",
             tags: ["rain watch", "rainfall radar", "weather radar", "meteorology", "precipitation", "time-series", "gis", "thailand"],
-            url: "./projects/rainthailand/index.html",
+            url: "./projects/rainthailand/index-en.html",
             type: "Application",
             icon: "🌧️"
         },
@@ -680,7 +688,7 @@
             title: "PhotoSlide Quest (15-Puzzle & Algorithmic Sliding Puzzle)",
             description: "Visual sliding tile puzzle demonstrating computational problem-solving, solvability guarantee (Inversion Parity), and A* Search heuristics (Manhattan Distance).",
             tags: ["photoslide quest", "sliding puzzle", "15 puzzle", "puzzle", "a* search", "manhattan distance", "computational thinking", "algorithm", "logic", "games", "recreation", "arcade"],
-            url: "./projects/sliding-puzzle/index.html",
+            url: "./projects/sliding-puzzle/index-en.html",
             type: "Game",
             icon: "🧩"
         },
@@ -704,7 +712,7 @@
             title: "Wave Interference Lab 2D/3D (Double-Source Wave Simulator)",
             description: "Interactive physics laboratory simulating 2D ripple tank and 3D dynamic surface wave interference using finite-difference PDE wave equations. Explore path difference (|S1P - S2P|), antinodal and nodal hyperbolic fringes, frequency, phase shift, and separation in real time.",
             tags: ["wave interference", "interference", "wave simulation", "ripple tank", "double source", "physics", "simulation", "pde", "wave equation", "antinode", "node", "path difference", "three.js", "webgl", "3d", "stem", "virtual lab", "science"],
-            url: "./applications/wave-interference/index.html",
+            url: "./applications/wave-interference/index-en.html",
             type: "Application",
             icon: "🌊"
         },
@@ -712,7 +720,7 @@
             title: "Human Atlas 3D (Gross Anatomy)",
             description: "Interactive 206-bone medical skeleton based on Encyclopaedia Britannica standards (80 axial + 126 appendicular), vertical explode view, 3D callout labels, and high-yield clinical pearls.",
             tags: ["human atlas", "atlas", "anatomy", "gross anatomy", "skeleton", "bones", "medical student", "medical", "206 bones", "britannica", "explode view", "3d model", "three.js", "webgl", "medicine", "science"],
-            url: "./applications/human-atlas/index.html",
+            url: "./applications/human-atlas/index-en.html",
             type: "Application",
             icon: "💀"
         },
@@ -728,7 +736,7 @@
             title: "Mars Hexapod 3D: Chryse Planitia (Planetary Science & Robotics)",
             description: "Interactive 6-legged ARES-6 rover simulator exploring ancient Martian outflow plains in Chryse Planitia. Features Active Chassis Leveling, Tripod & Wave Gaits, in-situ VNIR reflectance spectroscopy, CER scientific inquiry framework, and Mobile Operations Hub with Fullscreen mode.",
             tags: ["mars hexapod", "hexapod", "robotics", "robot", "inverse kinematics", "ik", "tripod gait", "wave gait", "chassis leveler", "active leveler", "mars", "chryse planitia", "vnir", "spectroscopy", "cer", "planetary science", "physics", "simulation", "three.js", "3d", "webgl", "game", "mobile mode", "fullscreen"],
-            url: "./applications/mars-hexapod/index.html",
+            url: "./applications/mars-hexapod/index-en.html",
             type: "Game",
             icon: "🪐"
         },
@@ -736,7 +744,7 @@
             title: "Mars Hexapod 3D: Mission Guide & Inquiry Manual",
             description: "Comprehensive operation guide and planetary science manual for ARES-6 hexapod. Details keyboard and touch controls, VNIR spectra interpretation, 4 geological epochs, CER report synthesis, and Mobile Mode Center.",
             tags: ["mars hexapod", "guide", "manual", "how to play", "chryse planitia", "ares-6", "robotics", "vnir", "cer", "tripod gait", "wave gait", "mobile mode", "fullscreen"],
-            url: "./applications/mars-hexapod/guide.html",
+            url: "./applications/mars-hexapod/guide-en.html",
             type: "Document",
             icon: "📖"
         },
@@ -744,7 +752,7 @@
             title: "Roller Coaster Energy Tycoon (STEM Physics Simulator)",
             description: "Interactive 2D Canvas roller coaster design and physics simulator for middle schoolers. Master Conservation of Mechanical Energy (Ep/Ek), Centripetal Force, G-Force, and Vertical Loops across 10 mission levels with Socratic AI physics coaching and procedural Web Audio.",
             tags: ["roller coaster", "energy tycoon", "conservation of energy", "mechanical energy", "potential energy", "kinetic energy", "centripetal force", "g-force", "physics simulation", "physics", "stem", "socratic ai", "google ai studio", "canvas", "educational game", "game", "tycoon"],
-            url: "./applications/roller-coaster/index.html",
+            url: "./applications/roller-coaster/index-en.html",
             type: "Game",
             icon: "🎢"
         },
@@ -752,7 +760,7 @@
             title: "Circuit Racing Grand Prix 3D (PC)",
             description: "Professional 3D circuit racing simulator on web browsers. Race Ferrari supercars against 5 intelligent AI rivals with realistic physics and engine telemetry.",
             tags: ["circuit racing", "racing", "game", "ferrari", "f1", "three.js", "webgl", "grand prix", "physics", "supercar", "logic", "coding"],
-            url: "./applications/circuit-racing/index.html",
+            url: "./applications/circuit-racing/index-en.html",
             type: "Game",
             icon: "🏁"
         },
@@ -760,7 +768,7 @@
             title: "Ferrari Circuit Racing 3D (Mobile Edition)",
             description: "Tailored mobile touch edition of the 3D Ferrari circuit racing game. Ergonomic dual-thumb steering & pedals, authentic SF90/F40/LaFerrari models, and roaring V8/V12 audio.",
             tags: ["ferrari", "circuit racing", "mobile", "touch controls", "phone racing", "supercar", "three.js", "3d", "webgl", "logic"],
-            url: "./applications/circuit-racing-mobile/index.html",
+            url: "./applications/circuit-racing-mobile/index-en.html",
             type: "Game",
             icon: "📱"
         },
@@ -768,7 +776,7 @@
             title: "2021 Ferrari SF90 Stradale 3D (PHEV Supercar)",
             description: "Interactive 3D model of the 986 HP Ferrari SF90 Stradale PHEV. Features PHEV powertrain X-Ray (V8 + 3 electric motors), active aerodynamics (Shut-off Gurney flap), and a 0-60 mph launch simulator.",
             tags: ["ferrari", "sf90", "stradale", "phev", "hybrid", "supercar", "automotive", "physics", "stem", "aerodynamics", "three.js", "3d", "webgl", "launch control", "logic"],
-            url: "./applications/ferrari-sf90/index.html",
+            url: "./applications/ferrari-sf90/index-en.html",
             type: "Application",
             icon: "🏎️"
         },
@@ -776,7 +784,7 @@
             title: "CodeQuest: Monkey Adventure",
             description: "CodeMonkey-inspired educational coding game for middle schoolers. Covers Sequences, Loops, Object methods, and Conditionals with a built-in Level Builder.",
             tags: ["codequest", "codemonkey", "coding game", "educational game", "computing science", "level builder", "algorithm", "loop", "javascript", "stem"],
-            url: "./projects/code-monkey-prototype/index.html",
+            url: "./projects/code-monkey-prototype/index-en.html",
             type: "Game",
             icon: "🐒"
         },
@@ -784,7 +792,7 @@
             title: "AI Prompt Builder",
             description: "An effective prompt writing assistant that helps organize your thoughts into clear instructions for AI.",
             tags: ["ai", "prompt", "builder", "tool", "assistant", "generator"],
-            url: "./applications/prompt-builder/index.html",
+            url: "./applications/prompt-builder/index-en.html",
             type: "Tool",
             icon: "🪄"
         },
@@ -816,7 +824,7 @@
             title: "Friction Match",
             description: "A fun vocabulary matching mini-game on Friction. Review physics concepts by drawing connecting lines.",
             tags: ["science game", "learning game", "friction", "physics", "matching", "line drawing"],
-            url: "./projects/friction matching/index.html",
+            url: "./projects/friction matching/index-en.html",
             type: "Game",
             icon: "🛹"
         },
@@ -824,7 +832,7 @@
             title: "Neon Path Puzzle",
             description: "A challenging neon-style line tracing puzzle game. Train your brain, planning, and problem-solving skills.",
             tags: ["puzzle game", "puzzle", "neon", "game", "line tracing", "educational game", "brain training", "problem solving"],
-            url: "./projects/line-tracing-puzzle/index.html",
+            url: "./projects/line-tracing-puzzle/index-en.html",
             type: "Game",
             icon: "🧩"
         },
@@ -832,7 +840,7 @@
             title: "Home Sort Game",
             description: "A cute item sorting game for young children. Look at pictures, listen to words, and sort household items into the right rooms.",
             tags: ["home sort", "sorting game", "kids game", "early childhood", "kindergarten", "vocabulary", "educational game", "logic", "categories"],
-            url: "./projects/home-sort-game/index.html",
+            url: "./projects/home-sort-game/index-en.html",
             type: "Game",
             icon: "🏠"
         },
@@ -841,7 +849,7 @@
             title: "One Stroke Adventure",
             description: "An adventurous one-stroke drawing puzzle. Trace all points without crossing the same path.",
             tags: ["line drawing", "one stroke", "single stroke", "game", "puzzle", "adventure", "brain training"],
-            url: "./projects/one-stroke-adventure/index.html",
+            url: "./projects/one-stroke-adventure/index-en.html",
             type: "Game",
             icon: "✏️"
         },
@@ -865,7 +873,7 @@
             title: "Classroom Activity Timer",
             description: "Stopwatch and countdown timer for classroom management. Supports standard countdowns, group activities, and interval training timers.",
             tags: ["timer", "teaching aid", "classroom tool", "stopwatch", "countdown", "interval", "management"],
-            url: "./projects/activity-timer/index.html",
+            url: "./projects/activity-timer/index-en.html",
             type: "Tool",
             icon: "⏱️"
         },
@@ -873,7 +881,7 @@
             title: "Projectile Simulator",
             description: "Interactive simulation for projectile motion. Adjust physical factors like air resistance, wind, launch angle, mass, and planetary gravity.",
             tags: ["physics education", "simulation", "projectile", "physics", "science", "gravity", "motion"],
-            url: "./projects/projectile-game/index.html",
+            url: "./projects/projectile-game/index-en.html",
             type: "Simulation",
             icon: "☄️"
         },
@@ -881,7 +889,7 @@
             title: "Pendulum Simulator",
             description: "Interactive pendulum simulation to learn physics principles like kinetic energy, potential energy, and tension.",
             tags: ["physics education", "simulation", "pendulum", "physics", "science", "kinetic energy", "potential energy", "tension"],
-            url: "./projects/pendulum/pendulum.html",
+            url: "./projects/pendulum/pendulum-en.html",
             type: "Simulation",
             icon: "⏳"
         },
@@ -889,7 +897,7 @@
             title: "Gravity & Orbits Simulation",
             description: "Interactive astrophysics simulation of gravitational interaction and celestial orbits (2-body and 3-body systems) using the 4th-Order Symplectic Yoshida Integrator.",
             tags: ["physics education", "simulation", "gravity", "orbits", "astrophysics", "kepler", "newton", "space", "celestial mechanics", "physics", "science"],
-            url: "./projects/gravity-and-orbits/index.html",
+            url: "./projects/gravity-and-orbits/index-en.html",
             type: "Simulation",
             icon: "🪐"
         },
@@ -897,7 +905,7 @@
             title: "Innovation Mixer",
             description: "A creative brainstorming mini-game that randomly pairs an object, a special ability, and a user group to challenge students to innovate.",
             tags: ["learning game", "creative thinking", "innovation", "brainstorming", "design", "mixer", "ideas"],
-            url: "./projects/index.html",
+            url: "./projects/index-en.html",
             type: "Game",
             icon: "🎲"
         },
@@ -905,7 +913,7 @@
             title: "QR Code Generator",
             description: "Free browser-based QR code generator. Runs entirely on your device with no external API needed. Fast and secure.",
             tags: ["utility tool", "utility", "qr code", "generator", "free tool", "browser tool"],
-            url: "./applications/qrcodegenerator/index.html",
+            url: "./applications/qrcodegenerator/index-en.html",
             type: "Utility",
             icon: "📱"
         },
@@ -913,7 +921,7 @@
             title: "PDF Studio — Free & Private PDF Tools",
             description: "10-in-1 private browser PDF suite: Merge, Split, Organize pages, Edit & Sign, Watermark & Page Numbers, Create PDF, Convert Docs/Images to PDF, and Compress PDFs locally.",
             tags: ["pdf", "pdf studio", "merge pdf", "split pdf", "edit pdf", "sign pdf", "compress pdf", "word to pdf", "image to pdf", "utility tool", "utility"],
-            url: "./applications/pdf-studio/index.html",
+            url: "./applications/pdf-studio/index-en.html",
             type: "Utility",
             icon: "📄"
         },
@@ -921,7 +929,7 @@
             title: "Human Atlas 3D",
             description: "Interactive 3D human anatomy explorer featuring multi-system layer filtering, 3D radial explode view, and real-time medical part inspection.",
             tags: ["3D", "anatomy", "medical", "biology", "organs", "skeleton", "threejs", "webgl", "human atlas"],
-            url: "./applications/human-atlas/index.html",
+            url: "./applications/human-atlas/index-en.html",
             type: "Application",
             icon: "🫀"
         },
@@ -969,7 +977,7 @@
             title: "AI in Learning: Cognitive Accelerator or Trap of Superficial Understanding?",
             description: "In-depth thought leadership article exploring the cognitive upside, Wharton/Harvard findings on Illusion of Competence, and the pragmatic 30/70 Socratic framework for deep learning in the GenAI era.",
             tags: ["ai in learning", "cognitive accelerator", "illusion of competence", "cognitive offloading", "desirable difficulties", "wharton study", "socratic dialogue", "ai in education", "thought leadership", "article"],
-            url: "./articles/ai-in-learning-accelerator-or-trap.html",
+            url: "./articles/ai-in-learning-accelerator-or-trap-en.html",
             type: "Article",
             icon: "⚡"
         },
@@ -977,7 +985,7 @@
             title: "When AI Learns Physics: Understanding Physics-Informed Neural Networks (PINN) for Teachers",
             description: "How PINNs combine data with physical laws, explained through a damped mass-spring system, with an interactive model, a spot-the-flaw classroom activity, and key limitations.",
             tags: ["pinn", "physics-informed neural network", "ai and physics", "neural network", "mass-spring", "oscillation", "damping", "physics education", "ai in education", "pytorch", "article", "teachers"],
-            url: "./articles/pinn-physics-informed-ai.html",
+            url: "./articles/pinn-physics-informed-ai-en.html",
             type: "Article",
             icon: "🧪"
         },
@@ -985,7 +993,7 @@
             title: "Transforming Video Clips into a Physics Lab: Analyzing Water Waves with Python on Google Colab",
             description: "A hands-on computational physics guide using Computer Vision, OpenCV, and FFT on Google Colab to measure water wave velocity and frequency from simple smartphone videos.",
             tags: ["physics", "water waves", "computer vision", "python", "google colab", "fft", "stem education", "computational science", "article"],
-            url: "./articles/physics-water-wave-python.html",
+            url: "./articles/physics-water-wave-python-en.html",
             type: "Article",
             icon: "🌊"
         },
@@ -993,7 +1001,7 @@
             title: "Brain First, AI Second: How to Use AI While Retaining Cognitive Agency & Deep Learning",
             description: "Analyzing MIT Media Lab's research on Cognitive Debt in LLM-assisted writing and introducing the Brain First, AI Second framework for educators and learners.",
             tags: ["brain first ai second", "cognitive debt", "mit media lab", "neuroscience", "ai in education", "pedagogy", "chatgpt", "article"],
-            url: "./articles/brain-first-ai-second.html",
+            url: "./articles/brain-first-ai-second-en.html",
             type: "Article",
             icon: "🧠"
         },
@@ -1001,7 +1009,7 @@
             title: "When AI Creators Walk Away: Lessons from Jacob Coxon for Educators",
             description: "Analyzing the warning from former Anthropic & OpenAI researcher Jacob Coxon on superintelligence risks and what it means for rethinking AI education, ethics, and human agency.",
             tags: ["ai safety", "anthropic", "jacob coxon", "superintelligence", "ai ethics", "ai in education", "educators", "alignment", "article"],
-            url: "./articles/ai-safety-educators-reflection.html",
+            url: "./articles/ai-safety-educators-reflection-en.html",
             type: "Article",
             icon: "🚨"
         },
@@ -1009,7 +1017,7 @@
             title: "When AI Can Do Homework: Moving from Cheating Detection to Authentic Assessment",
             description: "Moving past the AI detector trap towards authentic assessment that evaluates student thought processes and true competencies in the GenAI era.",
             tags: ["authentic assessment", "ai in education", "ai detector", "evaluation", "assessment", "article"],
-            url: "./articles/ai-authentic-assessment.html",
+            url: "./articles/ai-authentic-assessment-en.html",
             type: "Article",
             icon: "🎯"
         },
@@ -1017,7 +1025,7 @@
             title: "AI Literacy in Practice: 10 Ready-to-Use Classroom Activities",
             description: "10 actionable classroom activities categorized by the 4 dimensions of AILit Framework: Engage, Create, Manage, Shape.",
             tags: ["ai literacy", "classroom activities", "teaching", "lesson plans", "ai in education", "article"],
-            url: "./articles/ai-literacy-classroom-activities.html",
+            url: "./articles/ai-literacy-classroom-activities-en.html",
             type: "Article",
             icon: "🎯"
         },
@@ -1025,7 +1033,7 @@
             title: "Beyond Computer Science: Decoding the OECD Guide on Integrating AI Literacy",
             description: "Integrating AI literacy across subject disciplines through the OECD framework to foster critical understanding of AI.",
             tags: ["oecd", "ai literacy", "framework", "curriculum", "ai in education", "article"],
-            url: "./articles/ai-literacy-oecd-guide.html",
+            url: "./articles/ai-literacy-oecd-guide-en.html",
             type: "Article",
             icon: "💡"
         },
@@ -1033,7 +1041,7 @@
             title: "What is AI Literacy?",
             description: "An in-depth article exploring AI Literacy for educators and how to empower students in the AI era.",
             tags: ["ai literacy", "article", "educators", "students", "education", "ai generation", "guide"],
-            url: "./articles/ai-literacy.html",
+            url: "./articles/ai-literacy-en.html",
             type: "Article",
             icon: "📰"
 
@@ -1042,7 +1050,7 @@
             title: "Concept Check & Student Review",
             description: "Student conceptual understanding & misconception diagnostic system with teacher analytics dashboard.",
             tags: ["concept check", "assessment", "misconceptions", "evaluation", "student review", "analytics", "teaching tool", "educators"],
-            url: "./applications/concept-check/index.html",
+            url: "./applications/concept-check/index-en.html",
             type: "Tool",
             icon: "📝"
         },
@@ -1050,7 +1058,7 @@
             title: "Rocket Quiz Game",
             description: "A fun competitive air-compressed rocket quiz game to review physics principles of pressure and motion in the classroom.",
             tags: ["rocket quiz", "rocket", "physics game", "quiz", "pressure", "motion", "classroom game", "group quiz"],
-            url: "./projects/game_rocketquiz/index.html",
+            url: "./projects/game_rocketquiz/index-en.html",
             type: "Game",
             icon: "🚀"
         },
@@ -1058,7 +1066,7 @@
             title: "Physics Pilot",
             description: "Flight simulator game teaching principles of aerodynamics, lift, drag, thrust, and gravity.",
             tags: ["physics pilot", "flight simulator", "aerodynamics", "physics", "lift", "drag", "thrust", "airplane game"],
-            url: "./projects/physics-pilot/index.html",
+            url: "./projects/physics-pilot/index-en.html",
             type: "Game",
             icon: "✈️"
         },
@@ -1066,7 +1074,7 @@
             title: "Science Sort Sprint",
             description: "Fast-paced science categorization quiz challenge covering Physics, Chemistry, Biology, and Earth & Space.",
             tags: ["science sort", "sort sprint", "categorization", "science quiz", "physics", "chemistry", "biology", "astronomy", "speed quiz"],
-            url: "./projects/science-sort-sprint/sort-sprint-hub.html",
+            url: "./projects/science-sort-sprint/sort-sprint-hub-en.html",
             type: "Game",
             icon: "🧬"
         },
@@ -1082,7 +1090,7 @@
             title: "AI in Education: Updates & Trends",
             description: "In-depth insights into recent advancements, policies, and trends in AI application across global education.",
             tags: ["ai updates", "ai trends", "ai in education", "article", "educational technology", "innovation", "research"],
-            url: "./articles/ai-education-updates.html",
+            url: "./articles/ai-education-updates-en.html",
             type: "Article",
             icon: "📊"
         },
@@ -1090,7 +1098,7 @@
             title: "AI Literacy Classroom Activities",
             description: "Practical guides and classroom learning activities to build AI literacy competencies for students.",
             tags: ["ai literacy activities", "classroom activities", "lesson plans", "ai education", "teachers", "worksheets"],
-            url: "./articles/ai-literacy-classroom-activities.html",
+            url: "./articles/ai-literacy-classroom-activities-en.html",
             type: "Article",
             icon: "💡"
         },
@@ -1098,7 +1106,7 @@
             title: "OECD Guidelines on AI Literacy",
             description: "Key takeaways and framework analysis of international OECD standards for AI literacy competencies.",
             tags: ["oecd", "ai literacy guide", "international standards", "competencies", "policy", "article", "education framework"],
-            url: "./articles/ai-literacy-oecd-guide.html",
+            url: "./articles/ai-literacy-oecd-guide-en.html",
             type: "Article",
             icon: "🌐"
         },
@@ -1106,7 +1114,7 @@
             title: "Authentic Assessment in the GenAI Era",
             description: "Rethinking educational assessment: Moving beyond flawed AI detectors toward process-based, authentic competency evaluation in the AI age.",
             tags: ["authentic assessment", "ai assessment", "ai detectors", "rubrics", "educational evaluation", "genai", "article", "teachers"],
-            url: "./articles/ai-authentic-assessment.html",
+            url: "./articles/ai-authentic-assessment-en.html",
             type: "Article",
             icon: "🎯"
         },
@@ -1114,7 +1122,7 @@
             title: "Research Paper: Perceived Pedagogical Value & GenAI Integration (SEAQIS 2026)",
             description: "The central role of perceived pedagogical value: Early-career STEM teachers’ perceptions and readiness for generative AI integration. Published in SEAQIS Journal of Science Education (2026). Advance online publication.",
             tags: ["seaqis", "research", "paper", "generative ai", "genai", "stem teachers", "pedagogical value", "readiness", "advance online", "scopus", "tongchai", "2026"],
-            url: "index-en.html#paper-seaqis-2026",
+            url: "./research-en.html#paper-seaqis-2026",
             type: "Research",
             icon: "📄"
         },
@@ -1122,7 +1130,7 @@
             title: "Research Paper: Generative AI in Design & Technology Education (JOSSE 2026)",
             description: "Teachers’ Familiarity, Readiness, and Anticipated Benefits and Barriers of Generative AI in Design and Technology Education. Published in Journal of Social and Scientific Education (JOSSE), SCOPUS Indexed.",
             tags: ["josse", "research", "paper", "scopus", "generative ai", "design and technology", "stem", "readiness", "tongchai", "2026"],
-            url: "index-en.html#paper-josse-2026",
+            url: "./research-en.html#paper-josse-2026",
             type: "Research",
             icon: "📄"
         },
@@ -1130,7 +1138,7 @@
             title: "Research Paper: Thai Teachers' Perceptions of Generative AI in K-12 (TechTrends 2025)",
             description: "Thai Teachers' Perceptions of Integrating Generative AI in K-12 Education: Opportunities and Challenges. Published in TechTrends, Springer (SCOPUS Q1).",
             tags: ["techtrends", "springer", "scopus q1", "research", "paper", "k-12", "generative ai", "thai teachers", "opportunities", "tongchai", "2025"],
-            url: "index-en.html#paper-techtrends-2025",
+            url: "./research-en.html#paper-techtrends-2025",
             type: "Research",
             icon: "📄"
         },
@@ -1138,7 +1146,7 @@
             title: "Cyber Pipe Energy (Netwalk Logic Puzzle)",
             description: "Cyberpunk vector pipe rotation puzzle game. Connect circuits to the central reactor across 100+ procedural adventure stages, daily challenges, and procedural Web Audio synthesis.",
             tags: ["cyber pipe", "netwalk", "pipe puzzle", "logic", "puzzle", "vector game", "svg", "web audio", "computational thinking", "game"],
-            url: "./applications/cyber-pipe/index.html",
+            url: "./applications/cyber-pipe/index-en.html",
             type: "Game",
             icon: "⚡"
         },
@@ -1146,7 +1154,7 @@
             title: "Thai Word Puzzle: 3 Pics 1 Word (Classroom Word Game)",
             description: "60-level Thai associative vocabulary puzzle game with Teacher Studio mode, progressive hints, and curriculum-aligned word association drills for active learning.",
             tags: ["thai word puzzle", "3 pics 1 word", "word game", "vocabulary", "language learning", "teacher mode", "active learning", "puzzle"],
-            url: "./projects/thai-word-puzzle/index.html",
+            url: "./projects/thai-word-puzzle/index-en.html",
             type: "Game",
             icon: "🧩"
         },
@@ -1154,7 +1162,7 @@
             title: "Beyond Prompts to Critical Understanding (AI Critical Literacy)",
             description: "Why prompt engineering is no longer enough. Unpacking the 4 pillars of AI Critical Literacy with an interactive Socratic dialogue challenge directly in the article.",
             tags: ["ai critical literacy", "critical thinking", "socratic ai", "ai ethics", "hallucination", "algorithmic bias", "ai in education", "teachers", "article"],
-            url: "./articles/ai-critical-literacy.html",
+            url: "./articles/ai-critical-literacy-en.html",
             type: "Article",
             icon: "🧭"
         },
@@ -1162,7 +1170,7 @@
             title: "Contact & Collaboration (Dr. Apisit Tongchai)",
             description: "Get in touch with Dr. Apisit Tongchai for STEM keynote speaking, teacher training workshops, educational research, or AI integration consulting via direct form or email.",
             tags: ["contact", "email", "keynote", "speaker", "workshop", "stem consulting", "inquiry", "connect"],
-            url: "index-en.html#contact",
+            url: "./about-en.html#contact",
             type: "Page",
             icon: "📬"
         },
