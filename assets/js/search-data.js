@@ -274,6 +274,14 @@
             icon: "✨"
         },
         {
+            title: "สุ่มเทคนิคคิดสร้างสรรค์ (SCAMPER Randomizer)",
+            description: "เครื่องมือสุ่มตัวอักษร SCAMPER (1–3 ตัว) คู่กับสถานการณ์ปัญหาและตัวจับเวลาในตัว สำหรับกิจกรรม Design and Technology และ STEM Workshop",
+            tags: ["scamper", "สุ่มโจทย์", "คิดสร้างสรรค์", "เครื่องมือช่วยสอน", "design thinking", "design and technology", "classroom tool", "workshop"],
+            url: "./projects/scamper-randomizer/index.html",
+            type: "Tool",
+            icon: "💡"
+        },
+        {
             title: "จับเวลากิจกรรมห้องเรียน (Activity Timer)",
             description: "นาฬิกาจับเวลาและนับถอยหลังช่วยบริหารชั้นเรียน รองรับระบบตั้งการนับถอยหลังทั่วไป จับเวลาการทำกิจกรรมเดี่ยว หรือการทำงานกลุ่มแบบสลับรอบ (Interval)",
             tags: ["จับเวลา", "เครื่องมือช่วยสอน", "timer", "classroom tool", "นาฬิกา", "นับถอยหลัง", "บริหารชั้นเรียน"],
@@ -868,6 +876,14 @@
             url: "./projects/team-randomizer/index.html",
             type: "Tool",
             icon: "✨"
+        },
+        {
+            title: "SCAMPER Randomizer (Creative Ideation Tool)",
+            description: "Interactive SCAMPER letter (1–3 letters) and challenge randomizer with a built-in countdown timer for Design and Technology workshops.",
+            tags: ["scamper", "randomizer", "ideation", "teaching aid", "teaching tools", "classroom tool", "design thinking", "design and technology", "workshop"],
+            url: "./projects/scamper-randomizer/index-en.html",
+            type: "Tool",
+            icon: "💡"
         },
         {
             title: "Classroom Activity Timer",

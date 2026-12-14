@@ -501,7 +501,7 @@
       <div class="top-controls">
         <button class="pill-btn icon-btn" id="fullBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
         <button class="pill-btn icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
-        <button class="pill-btn" id="langBtn">EN</button>
+        <a href="index-en.html" class="pill-btn" id="langBtn">EN</a>
       </div>
     </header>
 
@@ -716,7 +716,7 @@
       }
     };
 
-    let lang = localStorage.getItem("scamper_lang") || "th";
+    let lang = "th";
     let letterCount = 1;
     let currentDeck = "all";
     let isPromptLocked = false;
@@ -767,7 +767,6 @@
     function applyLanguage() {
       const dict = I18N[lang];
       document.documentElement.lang = lang;
-      document.getElementById("langBtn").textContent = lang === "th" ? "EN" : "TH";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.innerHTML = dict[key];
@@ -778,12 +777,6 @@
       renderPrompt();
       renderCards(false);
     }
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "th" ? "en" : "th";
-      localStorage.setItem("scamper_lang", lang);
-      applyLanguage();
-    });
 
     // Letter count buttons
     document.querySelectorAll("#countGroup .seg-btn").forEach((btn) => {
