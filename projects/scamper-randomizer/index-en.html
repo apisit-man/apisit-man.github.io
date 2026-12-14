@@ -96,6 +96,44 @@
       transform: translateY(-1px);
     }
 
+    .breadcrumb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .breadcrumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .breadcrumb-link:hover {
+      color: var(--accent);
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-secondary);
+      opacity: 0.45;
+      font-weight: 700;
+      user-select: none;
+    }
+
     .icon-btn {
       width: 42px;
       padding: 0;
@@ -494,10 +532,17 @@
   <div class="wrap">
     <!-- Top Bar -->
     <header class="top-bar">
-      <a href="../../index-en.html" class="pill-btn" id="backBtn">
-        <span>←</span>
-        <span data-i18n="backHome">หน้าแรก</span>
-      </a>
+      <nav class="breadcrumb-pill" aria-label="Breadcrumb">
+        <a href="../../index-en.html" class="breadcrumb-link" id="backBtn">
+          <span aria-hidden="true">🏠</span>
+          <span data-i18n="backHome">Home</span>
+        </a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="../../category-tools-en.html" class="breadcrumb-link" id="catBtn">
+          <span aria-hidden="true">🛠️</span>
+          <span data-i18n="catTools">Teaching Tools</span>
+        </a>
+      </nav>
       <div class="top-controls">
         <button class="pill-btn icon-btn" id="fullBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
         <button class="pill-btn icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
@@ -668,6 +713,7 @@
     const I18N = {
       th: {
         backHome: "หน้าแรก",
+        catTools: "เครื่องมือช่วยสอน",
         badge: "Design and Technology Workshop",
         title: "SCAMPER Randomizer",
         subtitle: "สุ่มตัวอักษร SCAMPER คู่กับสถานการณ์ปัญหา เพื่อจุดประกายไอเดียสร้างสรรค์อย่างรวดเร็ว",
@@ -692,6 +738,7 @@
       },
       en: {
         backHome: "Home",
+        catTools: "Teaching Tools",
         badge: "Design and Technology Workshop",
         title: "SCAMPER Randomizer",
         subtitle: "Randomize SCAMPER lenses with real-world challenges for rapid creative ideation.",
