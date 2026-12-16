@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Generator - Facebook Post Graphic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 1200px;
+      height: 1200px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(124, 58, 237, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 84% 22%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 80% 82%, rgba(56, 189, 248, 0.20) 0%, transparent 45%),
+        linear-gradient(145deg, #070b14 0%, #0f172a 50%, #151432 100%);
+      font-family: 'Prompt', 'Leelawadee UI', 'Plus Jakarta Sans', sans-serif;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px 46px 32px 46px;
+      position: relative;
+    }
+
+    /* Subtle technical grid */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* --- TOP HEADER --- */
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 22px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .dot-sep {
+      color: rgba(52, 211, 153, 0.55);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 2px;
+    }
+
+    .main-title {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+
+    .main-title .accent {
+      background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tag-badge {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
+    }
+
+    .subtitle {
+      font-size: 21px;
+      color: #cbd5e1;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .subtitle strong {
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    /* --- MAIN DUAL SHOWCASE --- */
+    .showcase-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 28px;
+      align-items: stretch;
+      flex: 1;
+      margin: 22px 0 20px 0;
+    }
+
+    /* LEFT CARD: App UI Preview + Features */
+    .ui-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(139, 92, 246, 0.42);
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(124, 58, 237, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ui-card::after {
+      content: '';
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .url-bar {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+
+    /* Mock URL Input */
+    .mock-input-box {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(71, 85, 105, 0.7);
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+
+    .mock-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mock-label span.status-mini {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+    }
+
+    .mock-url-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Highlighted Center Logo Upload Box */
+    .logo-feature-box {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.10));
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-thumb-wrap {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      border: 2px solid #a78bfa;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-feature-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .logo-feature-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .logo-feature-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      margin-bottom: 7px;
+    }
+
+    .mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+
+    .mini-chip.green {
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    /* 2x2 Feature Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .feat-item {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feat-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .feat-sub {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    /* Export Action Bar Mockup */
+    .export-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .exp-btn {
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .exp-primary {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+    }
+
+    .exp-sec {
+      background: rgba(51, 65, 85, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+    }
+
+    /* RIGHT CARD: Live Scannable QR Showcase */
+    .qr-showcase-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 22px 24px 20px 24px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.62),
+        0 0 40px rgba(56, 189, 248, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      color: #0f172a;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .qr-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .qr-card-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scan-ready-pill {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #6ee7b7;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .qr-frame-outer {
+      position: relative;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    #poster-qr-canvas {
+      width: 420px;
+      height: 420px;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .logo-callout {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+      border: 1.5px solid #c4b5fd;
+      color: #5b21b6;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
+    }
+
+    .qr-scan-cta {
+      margin-top: 8px;
+      width: 100%;
+      text-align: center;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qr-scan-cta .main-cta {
+      font-size: 15px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .qr-scan-cta .url-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* --- BOTTOM FOOTER --- */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .features-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-pill {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 9999px;
+      padding: 7px 17px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .author-credit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 12px;
+    }
+
+    .author-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.7);
+      object-fit: cover;
+      background: #0f172a;
+    }
+
+    .author-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .author-line-1 {
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+
+    .author-name {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .author-line-2 {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .cta-highlight {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.42);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP HEADER -->
+  <header class="header">
+    <div class="top-pill">
+      <span>✨ ฟรี 100%</span>
+      <span class="dot-sep">&bull;</span>
+      <span>🚫 ไม่มีโฆษณารบกวน</span>
+      <span class="dot-sep">&bull;</span>
+      <span>♾️ ใช้ได้ตลอด ไม่หมดอายุ</span>
+    </div>
+
+    <div class="title-row">
+      <h1 class="main-title">สร้าง QR Code <span class="accent">ฟรี!</span></h1>
+      <span class="tag-badge">FREE UTILITY</span>
+    </div>
+
+    <p class="subtitle">
+      วางลิงก์แล้วโหลดได้เลย <strong>ใส่รูปตัวเองหรือโลโก้ตรงกลางได้</strong> • คมชัดสูง สแกนง่ายแม้อยู่ไกล
+    </p>
+  </header>
+
+  <!-- 2. DUAL SHOWCASE -->
+  <main class="showcase-grid">
+
+    <!-- Left Card: App UI & Capabilities -->
+    <section class="ui-card">
+      <div class="window-bar">
+        <div class="window-dots">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+        </div>
+        <div class="url-bar">apisit-man.github.io/applications/qrcodegenerator</div>
+      </div>
+
+      <div class="mock-input-box">
+        <div class="mock-label">
+          <span>🔗 ลิงก์ (URL) หรือข้อความ</span>
+          <span class="status-mini">✓ พร้อมใช้งานตลอดไป</span>
+        </div>
+        <div class="mock-url-text">https://apisit-man.github.io/applications/qrcodegenerator/</div>
+      </div>
+
+      <!-- Highlighted Center Logo Feature -->
+      <div class="logo-feature-box">
+        <div class="logo-thumb-wrap">
+          <img src="../../assets/images/profile-transparent.png" alt="Logo Preview">
+        </div>
+        <div class="logo-feature-info">
+          <div class="logo-feature-title">🖼️ ใส่รูปตัวเอง / โลโก้ตรงกลาง QR ได้</div>
+          <div class="logo-feature-desc">รองรับ PNG, JPG, SVG, WebP เลือกกรอบวงกลมหรือขอบมนได้ทันที</div>
+          <div class="mini-chips">
+            <span class="mini-chip green">ECC H (30%) อัตโนมัติ</span>
+            <span class="mini-chip">เคลียร์จุดใต้โลโก้สะอาด</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Benefits -->
+      <div class="feature-grid">
+        <div class="feat-item">
+          <div class="feat-head"><span>🚫</span><span>ไร้โฆษณารุงรัง</span></div>
+          <div class="feat-sub">หน้าเว็บสะอาด ไม่มีป๊อปอัป ไม่ต้องล็อกอิน</div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-head"><span>♾️</span><span>ไม่หมดอายุตลอดชีพ</span></div>
+          <div class="feat-sub">สร้างตรงในเบราว์เซอร์ ไม่ผ่านลิงก์คั่น</div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-head"><span>📐</span><span>PNG 2048px &amp; SVG</span></div>
+          <div class="feat-sub">คมกริบ ขึ้นสไลด์หรือพิมพ์ป้ายใหญ่ไม่แตก</div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-head"><span>🖥️</span><span>Projector View</span></div>
+          <div class="feat-sub">ขยายเต็มจอหน้าห้อง สแกนได้จากท้ายห้อง</div>
+        </div>
+      </div>
+
+      <!-- Export Buttons Preview -->
+      <div class="export-bar">
+        <div class="exp-btn exp-primary">⬇ ดาวน์โหลด PNG</div>
+        <div class="exp-btn exp-sec">⟨/⟩ โหลด SVG</div>
+        <div class="exp-btn exp-sec">📋 คัดลอกภาพ</div>
+      </div>
+    </section>
+
+    <!-- Right Card: Live Scannable QR Code with Author's Logo -->
+    <section class="qr-showcase-card">
+      <div class="qr-card-top">
+        <div class="qr-card-label">
+          <span>🔲</span>
+          <span>ตัวอย่าง QR Code จริง</span>
+        </div>
+        <span class="scan-ready-pill">สแกนติดง่าย 100% ✓</span>
+      </div>
+
+      <div class="qr-frame-outer">
+        <canvas id="poster-qr-canvas" width="880" height="880"></canvas>
+      </div>
+
+      <div class="logo-callout">
+        <span>✨</span>
+        <span>ตัวอย่างการใส่รูปตัวเอง / โลโก้ตรงกลาง QR</span>
+      </div>
+
+      <div class="qr-scan-cta">
+        <div class="main-cta">📱 ลองสแกนเพื่อเปิดใช้งานฟรีได้เลย!</div>
+        <div class="url-cta">apisit-man.github.io/applications/qrcodegenerator/</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. BOTTOM RIBBON & CREDITS -->
+  <footer class="footer">
+    <div class="features-ribbon">
+      <span class="ribbon-pill">🔒 ปลอดภัย ข้อมูลไม่ส่งออกนอกเครื่อง</span>
+      <span class="ribbon-pill">🏫 ใช้ในงานสอน งานขาย และส่วนตัวได้เต็มที่</span>
+      <span class="ribbon-pill">⚖️ ไม่ติดลิขสิทธิ์ ใช้ประโยชน์ได้ฟรี</span>
+    </div>
+
+    <div class="author-credit-bar">
+      <div class="author-left">
+        <img class="author-avatar" src="../../assets/images/at-logo.jpg" alt="ดร.อภิสิทธิ์ ธงไชย">
+        <div class="author-text">
+          <div class="author-line-1">
+            พัฒนาและแบ่งปันโดย <span class="author-name">ดร.อภิสิทธิ์ ธงไชย (Dr. Apisit Tongchai)</span>
+          </div>
+          <div class="author-line-2">
+            นักวิจัยและนักการศึกษา • Ph.D. วิทยาศาสตร์และเทคโนโลยีศึกษา
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-highlight">🚀 ใช้งานฟรี apisit-man.github.io</div>
+    </div>
+  </footer>
+
+  <!-- Real qrcode-generator library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script>
+    (function () {
+      const targetUrl = 'https://apisit-man.github.io/applications/qrcodegenerator/';
+      const canvas = document.getElementById('poster-qr-canvas');
+      const px = 880;
+      canvas.width = px;
+      canvas.height = px;
+      const ctx = canvas.getContext('2d');
+
+      const qr = qrcode(0, 'H');
+      qr.addData(targetUrl);
+      qr.make();
+
+      const n = qr.getModuleCount();
+      const totalModules = n + 4; // Clean 2-module quiet zone inside padded frame
+      const unit = px / totalModules;
+
+      // Center logo zone (~21% odd span)
+      let span = Math.round(n * 0.21);
+      if (span % 2 !== n % 2) span += 1;
+      span = Math.max(5, Math.min(span, Math.floor(n * 0.26)));
+      const start = Math.floor((n - span) / 2);
+      const end = start + span - 1;
+
+      function render(logoImg) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, px, px);
+
+        ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (r >= start && r <= end && c >= start && c <= end) continue;
+            if (qr.isDark(r, c)) {
+              const x0 = Math.round((c + 2) * unit);
+              const x1 = Math.round((c + 3) * unit);
+              const y0 = Math.round((r + 2) * unit);
+              const y1 = Math.round((r + 3) * unit);
+              ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+            }
+          }
+        }
+
+        if (logoImg) {
+          const boxX = Math.round((start + 2) * unit);
+          const boxY = Math.round((start + 2) * unit);
+          const boxSize = Math.round((end + 3) * unit) - boxX;
+          const cx = boxX + boxSize / 2;
+          const cy = boxY + boxSize / 2;
+
+          ctx.save();
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#c4b5fd';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, boxSize / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.clip();
+
+          const pad = Math.round(unit * 0.45);
+          const avail = boxSize - pad * 2;
+          const iw = logoImg.naturalWidth || logoImg.width;
+          const ih = logoImg.naturalHeight || logoImg.height;
+          const scale = Math.min(avail / iw, avail / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(logoImg, cx - dw / 2, cy - dh / 2, dw, dh);
+          ctx.restore();
+        }
+        window.posterReady = true;
+      }
+
+      const img = new Image();
+      img.onload = () => render(img);
+      img.onerror = () => render(null);
+      img.src = '../../assets/images/profile-transparent.png';
+    })();
+  </script>
+</body>
+</html>

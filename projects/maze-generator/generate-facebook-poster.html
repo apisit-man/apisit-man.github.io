@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Maze Suite - Facebook Post Graphic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 1200px;
+      height: 1200px;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 45%),
+                  radial-gradient(circle at 75% 25%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+                  linear-gradient(145deg, #090d16 0%, #0f172a 45%, #131b2e 100%);
+      font-family: 'Leelawadee UI', 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tahoma', sans-serif;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 42px 48px 36px 48px;
+      position: relative;
+    }
+
+    /* Ambient background grid lines */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* --- TOP HEADER (Streamlined & Clean) --- */
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 20px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .dot-sep {
+      color: rgba(52, 211, 153, 0.6);
+      font-size: 16px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .main-title {
+      font-family: 'Inter', 'Leelawadee UI', sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 40%, #93c5fd 80%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .tag-title {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.35);
+    }
+
+    .subtitle {
+      font-size: 21px;
+      color: #cbd5e1;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* --- DUAL SHOWCASE SECTION --- */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      position: relative;
+      z-index: 2;
+      margin: 10px 0;
+    }
+
+    /* CARD 1: Interactive Device */
+    .device-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.15);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-card::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-header-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .mode-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .mode-tag {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    /* Device In-Game HUD */
+    .device-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hud-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hud-blue { color: #38bdf8; }
+    .hud-green { color: #34d399; }
+    .hud-amber { color: #fbbf24; }
+
+    .canvas-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #090d16;
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px solid #334155;
+    }
+
+    canvas {
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Touch D-Pad mini banner */
+    .device-footer-hint {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #22d3ee;
+    }
+
+    /* CARD 2: Printable A4 Worksheet */
+    .worksheet-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 35px rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      color: #0f172a;
+    }
+
+    .worksheet-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+
+    .worksheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+      max-width: 275px;
+    }
+
+    /* Stamp in top corner */
+    .worksheet-stamp {
+      border: 2px dashed #059669;
+      background: rgba(16, 185, 129, 0.09);
+      color: #047857;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      transform: rotate(2deg);
+      flex-shrink: 0;
+    }
+
+    .worksheet-meta {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .worksheet-canvas-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .worksheet-footer-note {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    /* --- BOTTOM FOOTER / VALUE PROPOSITIONS --- */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* --- BOTTOM FOOTER (Streamlined Ribbon & Credits) --- */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .features-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-pill {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      padding: 7px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .author-credit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .author-info {
+      font-size: 14px;
+    }
+
+    .author-name {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .cta-highlight {
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header Section (Clean & Streamlined) -->
+  <header class="header">
+    <div class="top-pill">
+      <span>🎁 ฟรี 100%</span>
+      <span class="dot-sep">&bull;</span>
+      <span>🕹️ เล่นบนจอได้</span>
+      <span class="dot-sep">&bull;</span>
+      <span>🖨️ 1-คลิกพิมพ์ใบงาน A4 มีเฉลย</span>
+    </div>
+
+    <div class="title-row">
+      <h1 class="main-title">Smart Maze Suite</h1>
+      <span class="tag-title">เขาวงกตอัจฉริยะ</span>
+    </div>
+
+    <p class="subtitle">
+      เกมและใบงานฝึกกระบวนการคิดเชิงคำนวณ (Computational Thinking) สำหรับเด็กๆ และคุณครู
+    </p>
+  </header>
+
+  <!-- 2. Dual Showcase Section -->
+  <main class="showcase-grid">
+    
+    <!-- LEFT: Interactive Device -->
+    <div class="device-card">
+      <div class="card-header-label">
+        <div class="mode-indicator">
+          📱 <span>โหมดเล่นเกมบนจอ (Interactive)</span>
+        </div>
+        <span class="mode-tag">Touch / D-Pad</span>
+      </div>
+
+      <div class="device-hud">
+        <div class="hud-stat-item hud-blue">⭐ ด่าน 3 (20×20)</div>
+        <div class="hud-stat-item">⏱️ 00:48</div>
+        <div class="hud-stat-item hud-green">👣 42 ก้าว</div>
+        <div class="hud-stat-item hud-amber">⭐⭐⭐ 3 ดาว</div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="screen-maze-canvas" width="460" height="460"></canvas>
+      </div>
+
+      <div class="device-footer-hint">
+        🎮 ลากนิ้วบนกระดาน หรือแตะปุ่มลูกศรนำทาง • มีระบบนับก้าว & เวลา
+      </div>
+    </div>
+
+    <!-- RIGHT: Printable Worksheet -->
+    <div class="worksheet-card">
+      <div class="worksheet-header-top">
+        <div class="worksheet-title">ภารกิจผจญภัยในเขาวงกต (Maze Challenge)</div>
+        <div class="worksheet-stamp">1-CLICK A4 READY ✅</div>
+      </div>
+      <div class="worksheet-meta">
+        <div>ชื่อ-สกุล: ______________________</div>
+        <div>ชั้น: _____</div>
+        <div>วันที่: _________</div>
+      </div>
+
+      <div class="worksheet-canvas-box">
+        <canvas id="print-maze-canvas" width="460" height="460"></canvas>
+      </div>
+
+      <div class="worksheet-footer-note">
+        <span>💡 มีระบบเฉลยเส้นทาง (Solution Key) ในตัว</span>
+        <span>📄 พิมพ์ลงกระดาษ A4 ได้ทันที</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 3. Footer Section (Streamlined Ribbon) -->
+  <footer class="footer">
+    <div class="features-ribbon">
+      <div class="ribbon-pill">🔷 5 รูปทรงเรขาคณิต</div>
+      <div class="ribbon-pill">🎯 ปรับความยาก 6 ระดับ (ป.1 - ป.6)</div>
+      <div class="ribbon-pill">💡 เฉลยอัตโนมัติ (BFS)</div>
+      <div class="ribbon-pill">🌐 เล่นบนเว็บทันที ไม่ต้องโหลดแอป</div>
+    </div>
+
+    <div class="author-credit-bar">
+      <div class="author-info">
+        ออกแบบและพัฒนาเพื่อการศึกษาแบบเปิด โดย <span class="author-name">ดร.อภิสิทธิ์ ธงไชย (Dr. Apisit Tongchai)</span> &bull; นักวิจัยและนักการศึกษาอิสระ
+      </div>
+      <div class="cta-highlight">
+        🚀 เล่นฟรีที่ apisit-man.github.io
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Maze Engine and Renderer -->
+  <script src="maze-engine.js"></script>
+  <script>
+    (function () {
+      // 1. Generate Left Maze (Screen Interactive Mode - Cutout / Rectangle 16x16)
+      const dim = 16;
+      const mazeLeft = MazeEngine.generate({
+        width: dim,
+        height: dim,
+        shape: 'rectangle',
+        bias: 'random',
+        braidFactor: 0.08
+      });
+      const solutionLeft = MazeEngine.solve(mazeLeft.grid, mazeLeft.start, mazeLeft.goal);
+
+      // Render Screen Canvas (Dark Theme Neon)
+      const sCanvas = document.getElementById('screen-maze-canvas');
+      const sCtx = sCanvas.getContext('2d');
+      renderMazeToCanvas(sCtx, sCanvas.width, sCanvas.height, mazeLeft, solutionLeft, {
+        isPrint: false,
+        theme: 'dark',
+        showTrail: true
+      });
+
+      // 2. Generate Right Maze (Worksheet Mode - Rectangle 18x18 with Solution Key)
+      const pDim = 18;
+      const mazeRight = MazeEngine.generate({
+        width: pDim,
+        height: pDim,
+        shape: 'rectangle',
+        bias: 'horizontal',
+        braidFactor: 0.05
+      });
+      const solutionRight = MazeEngine.solve(mazeRight.grid, mazeRight.start, mazeRight.goal);
+
+      // Render Print Canvas (Clean White Sheet with Red Dashed Solution)
+      const pCanvas = document.getElementById('print-maze-canvas');
+      const pCtx = pCanvas.getContext('2d');
+      renderMazeToCanvas(pCtx, pCanvas.width, pCanvas.height, mazeRight, solutionRight, {
+        isPrint: true,
+        theme: 'light',
+        showSolution: true
+      });
+
+      function renderMazeToCanvas(ctx, width, height, maze, solution, opts) {
+        const grid = maze.grid;
+        const cols = grid.width;
+        const rows = grid.height;
+        const cellSize = Math.floor(width / cols);
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Background
+        ctx.fillStyle = opts.isPrint ? '#ffffff' : '#0f172a';
+        ctx.fillRect(0, 0, width, height);
+
+        // In Screen mode: Draw visited trail from start to mid-way
+        if (!opts.isPrint && opts.showTrail && solution.length > 0) {
+          const trailLength = Math.floor(solution.length * 0.62);
+          const trail = solution.slice(0, trailLength);
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = Math.max(3, cellSize * 0.26);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo((trail[0].x + 0.5) * cellSize, (trail[0].y + 0.5) * cellSize);
+          for (let i = 1; i < trail.length; i++) {
+            ctx.lineTo((trail[i].x + 0.5) * cellSize, (trail[i].y + 0.5) * cellSize);
+          }
+          ctx.stroke();
+
+          // Dots on trail
+          ctx.fillStyle = '#bae6fd';
+          trail.forEach(pt => {
+            ctx.beginPath();
+            ctx.arc((pt.x + 0.5) * cellSize, (pt.y + 0.5) * cellSize, Math.max(2, cellSize * 0.1), 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // In Print mode: Draw Red Dashed Solution Key
+        if (opts.isPrint && opts.showSolution && solution.length > 0) {
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = Math.max(2.5, cellSize * 0.22);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.setLineDash([Math.max(4, cellSize * 0.3), Math.max(3, cellSize * 0.2)]);
+          ctx.beginPath();
+          ctx.moveTo((solution[0].x + 0.5) * cellSize, (solution[0].y + 0.5) * cellSize);
+          for (let i = 1; i < solution.length; i++) {
+            ctx.lineTo((solution[i].x + 0.5) * cellSize, (solution[i].y + 0.5) * cellSize);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Draw Walls
+        ctx.strokeStyle = opts.isPrint ? '#0f172a' : '#cbd5e1';
+        ctx.lineWidth = opts.isPrint ? Math.max(2, Math.floor(cellSize * 0.12)) : Math.max(1.8, Math.floor(cellSize * 0.1));
+        ctx.beginPath();
+
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const cell = grid.getCell(x, y);
+            if (!cell || !cell.valid) continue;
+
+            const px = x * cellSize;
+            const py = y * cellSize;
+
+            if (cell.walls.top) {
+              ctx.moveTo(px, py);
+              ctx.lineTo(px + cellSize, py);
+            }
+            if (cell.walls.right) {
+              ctx.moveTo(px + cellSize, py);
+              ctx.lineTo(px + cellSize, py + cellSize);
+            }
+            if (cell.walls.bottom) {
+              ctx.moveTo(px, py + cellSize);
+              ctx.lineTo(px + cellSize, py + cellSize);
+            }
+            if (cell.walls.left) {
+              ctx.moveTo(px, py);
+              ctx.lineTo(px, py + cellSize);
+            }
+          }
+        }
+        ctx.stroke();
+
+        // Draw Start Badge (S)
+        const sx = (maze.start.x + 0.5) * cellSize;
+        const sy = (maze.start.y + 0.5) * cellSize;
+        const badgeR = cellSize * 0.38;
+
+        if (!opts.isPrint) {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
+          ctx.lineWidth = Math.max(1.5, cellSize * 0.1);
+          ctx.beginPath();
+          ctx.arc(sx, sy, cellSize * 0.46, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const gradS = ctx.createRadialGradient(sx - badgeR*0.3, sy - badgeR*0.3, badgeR*0.1, sx, sy, badgeR);
+        gradS.addColorStop(0, '#6ee7b7');
+        gradS.addColorStop(0.5, '#10b981');
+        gradS.addColorStop(1, '#047857');
+        ctx.fillStyle = opts.isPrint ? '#10b981' : gradS;
+        ctx.beginPath();
+        ctx.arc(sx, sy, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.max(10, Math.floor(cellSize * 0.48))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('S', sx, sy);
+
+        // Draw Goal Badge (G / 🏁)
+        const gx = (maze.goal.x + 0.5) * cellSize;
+        const gy = (maze.goal.y + 0.5) * cellSize;
+
+        if (!opts.isPrint) {
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.lineWidth = Math.max(1.5, cellSize * 0.1);
+          ctx.beginPath();
+          ctx.arc(gx, gy, cellSize * 0.46, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const gradG = ctx.createRadialGradient(gx - badgeR*0.3, gy - badgeR*0.3, badgeR*0.1, gx, gy, badgeR);
+        gradG.addColorStop(0, '#fef08a');
+        gradG.addColorStop(0.35, '#f59e0b');
+        gradG.addColorStop(0.8, '#ef4444');
+        gradG.addColorStop(1, '#991b1b');
+        ctx.fillStyle = opts.isPrint ? '#ef4444' : gradG;
+        ctx.beginPath();
+        ctx.arc(gx, gy, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+        ctx.stroke();
+
+        if (!opts.isPrint) {
+          ctx.font = `${Math.floor(cellSize * 0.52)}px "Segoe UI Emoji", sans-serif`;
+          ctx.fillText('🏁', gx, gy);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `900 ${Math.max(10, Math.floor(cellSize * 0.48))}px sans-serif`;
+          ctx.fillText('G', gx, gy);
+        }
+
+        // Draw Player Avatar (Screen mode at end of trail)
+        if (!opts.isPrint && opts.showTrail && solution.length > 0) {
+          const trailLength = Math.floor(solution.length * 0.62);
+          const cur = solution[trailLength - 1];
+          const px = (cur.x + 0.5) * cellSize;
+          const py = (cur.y + 0.5) * cellSize;
+
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.beginPath();
+          ctx.arc(px, py, cellSize * 0.58, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#3b82f6';
+          ctx.beginPath();
+          ctx.arc(px, py, cellSize * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+          ctx.stroke();
+        }
+      }
+
+      // Mark readiness for screenshot
+      window.isReady = true;
+    })();
+  </script>
+</body>
+</html>
