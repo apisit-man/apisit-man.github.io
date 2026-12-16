@@ -57,7 +57,7 @@
     .wrap {
       width: min(1120px, 94vw);
       margin: 0 auto;
-      padding: 20px 0 36px;
+      padding: 14px 0 32px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -66,10 +66,11 @@
     /* Top Bar */
     .top-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       gap: 12px;
+      min-height: 42px;
     }
 
     .pill-btn {
@@ -141,6 +142,10 @@
       font-size: 1.1rem;
     }
 
+    .pill-btn.muted {
+      opacity: 0.6;
+    }
+
     .top-controls {
       display: flex;
       align-items: center;
@@ -150,7 +155,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .badge {
@@ -184,21 +189,21 @@
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 28px;
-      padding: 24px 28px 28px;
+      padding: 22px 26px 22px;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
       backdrop-filter: blur(16px);
     }
 
-    /* Compact Control Bar */
+    /* Compact Utility Bar (Bottom of Stage) */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--panel-border);
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1px solid var(--panel-border);
     }
 
     .control-group {
@@ -307,12 +312,19 @@
       background: var(--panel-bg);
       border: 1.5px solid var(--panel-border);
       border-radius: 20px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .prompt-content {
@@ -324,7 +336,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
+      flex-wrap: wrap;
     }
 
     .prompt-tag {
@@ -386,8 +398,8 @@
     /* SCAMPER Cards Grid */
     .cards-grid {
       display: grid;
-      gap: 18px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .cards-grid.count-1 {
@@ -405,8 +417,9 @@
 
     .scamper-card {
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       border: 1.5px solid var(--panel-border);
+      border-top: 4px solid var(--card-accent, var(--panel-border));
       background: var(--panel-bg);
       display: flex;
       flex-direction: column;
@@ -419,12 +432,22 @@
     }
 
     .scamper-card.rolling {
-      animation: cardPop 0.22s ease infinite alternate;
+      animation: cardPop 0.16s ease infinite alternate;
+    }
+
+    .scamper-card.landed {
+      animation: cardLand 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes cardPop {
-      from { transform: translateY(0) scale(0.99); }
+      from { transform: translateY(0) scale(0.985); }
       to { transform: translateY(-4px) scale(1.01); }
+    }
+
+    @keyframes cardLand {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.02); }
+      100% { transform: scale(1); }
     }
 
     .letter-badge {
@@ -519,12 +542,17 @@
     }
 
     @media (max-width: 780px) {
-      .stage-card { padding: 18px 16px 22px; border-radius: 22px; }
+      .stage-card { padding: 18px 16px 18px; border-radius: 22px; }
       .cards-grid.count-2,
       .cards-grid.count-3 { grid-template-columns: 1fr; }
-      .prompt-banner { flex-direction: column; align-items: flex-start; }
       .controls-bar { flex-direction: column; align-items: stretch; }
       .control-group { justify-content: space-between; }
+    }
+
+    @media (max-width: 520px) {
+      .pill-btn { height: 36px; padding: 0 12px; font-size: 0.82rem; }
+      .icon-btn { width: 36px; padding: 0; }
+      .top-controls { gap: 6px; }
     }
   </style>
     <link rel="stylesheet" href="../../assets/css/breadcrumb.css">
@@ -576,7 +604,11 @@
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="top-controls">
-        <button class="pill-btn icon-btn" id="fullBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        <button class="pill-btn icon-btn" id="soundBtn" title="Sound On/Off" aria-label="Toggle Sound">🔊</button>
+        <button class="pill-btn icon-btn" id="fullBtn" title="Fullscreen" aria-label="Fullscreen">
+          <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <svg id="fullscreen-exit-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
         <button class="pill-btn icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
         <a href="index-en.html" class="pill-btn" id="langBtn">EN</a>
       </div>
@@ -591,7 +623,42 @@
 
     <!-- Main Stage -->
     <main class="stage-card">
-      <!-- Controls Bar -->
+      <!-- Situation / Object Prompt -->
+      <div class="prompt-banner">
+        <div class="prompt-top">
+          <div class="prompt-meta">
+            <span class="prompt-tag" id="promptTag">สถานการณ์ / สิ่งของ</span>
+            <select class="deck-select" id="deckSelect" aria-label="Deck">
+              <option value="all" data-i18n="deckAll">คลังโจทย์: ทั้งหมด</option>
+              <option value="school" data-i18n="deckSchool">ของใช้ในโรงเรียน</option>
+              <option value="eco" data-i18n="deckEco">โรงเรียนรักษ์โลก</option>
+              <option value="phone" data-i18n="deckPhone">สมาร์ตโฟนและการเรียน</option>
+            </select>
+          </div>
+          <div class="prompt-actions">
+            <button class="small-action-btn" id="lockPromptBtn" data-i18n="lockBtn">🔓 ล็อกโจทย์</button>
+            <button class="small-action-btn" id="customPromptBtn" data-i18n="customBtn">✏️ กำหนดเอง</button>
+          </div>
+        </div>
+        <div class="prompt-content">
+          <div class="prompt-text" id="promptText">กดปุ่ม "สุ่มโจทย์" เพื่อเริ่มต้นความท้าทาย!</div>
+          <input type="text" class="prompt-input" id="promptInput" placeholder="พิมพ์โจทย์หรือสถานการณ์ของคุณเอง..." />
+        </div>
+      </div>
+
+      <!-- SCAMPER Cards -->
+      <div class="cards-grid count-1" id="cardsGrid"></div>
+
+      <!-- Spin Button -->
+      <div class="action-row">
+        <button class="spin-btn" id="spinBtn">
+          <span>🎲</span>
+          <span data-i18n="spinBtn">สุ่มโจทย์ &amp; SCAMPER!</span>
+        </button>
+        <div class="shortcut-hint" data-i18n="shortcutHint">เคล็ดลับ: กด <kbd>Space</kbd> เพื่อสุ่มใหม่ได้ทันที</div>
+      </div>
+
+      <!-- Utility Bar: Letter Count & Classroom Timer -->
       <div class="controls-bar">
         <div class="control-group">
           <span class="control-label" data-i18n="lettersLabel">จำนวนตัวอักษร:</span>
@@ -600,13 +667,6 @@
             <button class="seg-btn" data-count="2" data-i18n="c2">2 ตัว</button>
             <button class="seg-btn" data-count="3" data-i18n="c3">3 ตัว</button>
           </div>
-
-          <select class="deck-select" id="deckSelect" aria-label="Deck">
-            <option value="all" data-i18n="deckAll">คลังโจทย์: ทั้งหมด</option>
-            <option value="school" data-i18n="deckSchool">ของใช้ในโรงเรียน</option>
-            <option value="eco" data-i18n="deckEco">โรงเรียนรักษ์โลก</option>
-            <option value="phone" data-i18n="deckPhone">สมาร์ตโฟนและการเรียน</option>
-          </select>
         </div>
 
         <!-- Timer -->
@@ -621,33 +681,6 @@
             <button class="timer-mini-btn" id="timerReset" title="Reset">↻</button>
           </div>
         </div>
-      </div>
-
-      <!-- Situation / Object Prompt -->
-      <div class="prompt-banner">
-        <div class="prompt-content">
-          <div class="prompt-meta">
-            <span class="prompt-tag" id="promptTag">สถานการณ์ / สิ่งของ</span>
-          </div>
-          <div class="prompt-text" id="promptText">กดปุ่ม "สุ่มโจทย์" เพื่อเริ่มต้นความท้าทาย!</div>
-          <input type="text" class="prompt-input" id="promptInput" placeholder="พิมพ์โจทย์หรือสถานการณ์ของคุณเอง..." />
-        </div>
-        <div class="prompt-actions">
-          <button class="small-action-btn" id="lockPromptBtn" data-i18n="lockBtn">🔓 ล็อกโจทย์</button>
-          <button class="small-action-btn" id="customPromptBtn" data-i18n="customBtn">✏️ กำหนดเอง</button>
-        </div>
-      </div>
-
-      <!-- SCAMPER Cards -->
-      <div class="cards-grid count-1" id="cardsGrid"></div>
-
-      <!-- Spin Button -->
-      <div class="action-row">
-        <button class="spin-btn" id="spinBtn">
-          <span>🎲</span>
-          <span data-i18n="spinBtn">สุ่มโจทย์ &amp; SCAMPER!</span>
-        </button>
-        <div class="shortcut-hint" data-i18n="shortcutHint">เคล็ดลับ: กด <kbd>Space</kbd> เพื่อสุ่มใหม่ได้ทันที</div>
       </div>
     </main>
 
@@ -827,20 +860,210 @@
     };
     updateThemeIcon();
 
+    // Procedural Web Audio API Engine (Singleton + Gesture Unlocker)
+    let audioCtx = null;
+    let isMuted = localStorage.getItem("scamper_muted") === "true";
+    const soundBtn = document.getElementById("soundBtn");
+
+    function getAudioContext() {
+      if (isMuted) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function unlockAudio() {
+      if (isMuted) return;
+      const ctx = getAudioContext();
+      if (ctx && ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+    }
+    window.addEventListener("click", unlockAudio, { once: true });
+    window.addEventListener("touchstart", unlockAudio, { once: true });
+    window.addEventListener("keydown", unlockAudio, { once: true });
+
+    function updateSoundUI() {
+      soundBtn.textContent = isMuted ? "🔇" : "🔊";
+      soundBtn.classList.toggle("muted", isMuted);
+    }
+    updateSoundUI();
+
+    function playUiClick(freq = 540) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.045);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch (_) {}
+    }
+
+    function playLockSound(locked) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = locked ? [520, 390] : [390, 580];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = now + i * 0.055;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.1, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.075);
+        });
+      } catch (_) {}
+    }
+
+    function playSpinTick(step, total) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const baseFreq = 340 + (step / Math.max(1, total)) * 320;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.03);
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(baseFreq * 1.4, now);
+        filter.Q.setValueAtTime(2.2, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } catch (_) {}
+    }
+
+    function playReveal() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = now + idx * 0.055;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      } catch (_) {}
+    }
+
+    function playUrgentTick() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } catch (_) {}
+    }
+
+    function playChime() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.42].forEach((offset) => {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = now + offset + idx * 0.1;
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.exponentialRampToValueAtTime(0.16, t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.4);
+          });
+        });
+      } catch (_) {}
+    }
+
+    soundBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      localStorage.setItem("scamper_muted", String(isMuted));
+      updateSoundUI();
+      if (!isMuted) playUiClick(660);
+    });
+
     document.getElementById("themeBtn").addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem("theme", isDark ? "dark" : "light");
       updateThemeIcon();
+      playUiClick(isDark ? 440 : 620);
     });
 
-    // Fullscreen
-    document.getElementById("fullBtn").addEventListener("click", () => {
+    // Fullscreen with dynamic SVG icon toggle
+    const fullBtn = document.getElementById("fullBtn");
+    const enterIcon = document.getElementById("fullscreen-enter-icon");
+    const exitIcon = document.getElementById("fullscreen-exit-icon");
+
+    function updateFullscreenIcons() {
+      const isFs = Boolean(document.fullscreenElement);
+      enterIcon.style.display = isFs ? "none" : "block";
+      exitIcon.style.display = isFs ? "block" : "none";
+    }
+
+    fullBtn.addEventListener("click", () => {
+      playUiClick(580);
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
         document.exitFullscreen().catch(() => {});
       }
     });
+    document.addEventListener("fullscreenchange", updateFullscreenIcons);
 
     // Language switch
     function applyLanguage() {
@@ -854,7 +1077,7 @@
       lockPromptBtn.textContent = isPromptLocked ? dict.lockedBtn : dict.lockBtn;
       customPromptBtn.textContent = isCustomEditing ? dict.doneCustomBtn : dict.customBtn;
       renderPrompt();
-      renderCards(false);
+      renderCards(false, false);
     }
 
     // Letter count buttons
@@ -863,6 +1086,7 @@
         document.querySelectorAll("#countGroup .seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         letterCount = Number(btn.dataset.count);
+        playUiClick(520);
         spin();
       });
     });
@@ -870,6 +1094,7 @@
     // Deck select
     document.getElementById("deckSelect").addEventListener("change", (e) => {
       currentDeck = e.target.value;
+      playUiClick(560);
       if (!isPromptLocked) spin();
     });
 
@@ -878,11 +1103,13 @@
       isPromptLocked = !isPromptLocked;
       lockPromptBtn.classList.toggle("locked", isPromptLocked);
       lockPromptBtn.textContent = isPromptLocked ? I18N[lang].lockedBtn : I18N[lang].lockBtn;
+      playLockSound(isPromptLocked);
     });
 
     // Custom prompt
     customPromptBtn.addEventListener("click", () => {
       isCustomEditing = !isCustomEditing;
+      playUiClick(isCustomEditing ? 520 : 680);
       if (isCustomEditing) {
         promptInput.value = lang === "th" ? currentPromptObj.th : currentPromptObj.en;
         promptText.style.display = "none";
@@ -927,15 +1154,16 @@
       promptText.textContent = lang === "th" ? currentPromptObj.th : currentPromptObj.en;
     }
 
-    function renderCards(rolling = false) {
+    function renderCards(rolling = false, landed = false) {
       cardsGrid.className = `cards-grid count-${currentLetters.length}`;
       cardsGrid.innerHTML = currentLetters
         .map((item) => {
           const title = lang === "th" ? item.th : item.en;
           const sub = lang === "th" ? item.en : item.th;
           const q = lang === "th" ? item.qTh : item.qEn;
+          const stateClass = rolling ? "rolling" : landed ? "landed" : "";
           return `
-            <article class="scamper-card ${rolling ? "rolling" : ""}">
+            <article class="scamper-card ${stateClass}" style="--card-accent:${item.color}">
               <div class="letter-badge" style="background:${item.color}">${item.letter}</div>
               <div class="card-title">${title}</div>
               <div class="card-en">${sub}</div>
@@ -946,32 +1174,22 @@
         .join("");
     }
 
-    // Chime sound via Web Audio API (no external files)
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.12 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.12);
-          osc.stop(now + idx * 0.12 + 0.46);
-        });
-      } catch (_) {}
-    }
-
     let spinLock = false;
-    function spin() {
+    function spin(silent = false) {
       if (spinLock) return;
+      if (silent) {
+        currentLetters = pickDistinctLetters(letterCount);
+        if (!isPromptLocked) {
+          const pool = getDeckPool();
+          currentPromptObj = pool[Math.floor(Math.random() * pool.length)];
+        }
+        renderPrompt();
+        renderCards(false, false);
+        return;
+      }
       spinLock = true;
       let ticks = 0;
+      const totalTicks = 8;
       const interval = setInterval(() => {
         currentLetters = pickDistinctLetters(letterCount);
         if (!isPromptLocked) {
@@ -979,21 +1197,23 @@
           currentPromptObj = pool[Math.floor(Math.random() * pool.length)];
         }
         renderPrompt();
-        renderCards(true);
+        renderCards(true, false);
+        playSpinTick(ticks, totalTicks);
         ticks++;
-        if (ticks >= 8) {
+        if (ticks >= totalTicks) {
           clearInterval(interval);
-          renderCards(false);
+          renderCards(false, true);
+          playReveal();
           spinLock = false;
         }
       }, 65);
     }
 
-    document.getElementById("spinBtn").addEventListener("click", spin);
+    document.getElementById("spinBtn").addEventListener("click", () => spin(false));
     document.addEventListener("keydown", (e) => {
       if (e.code === "Space" && document.activeElement !== promptInput && !isCustomEditing) {
         e.preventDefault();
-        spin();
+        spin(false);
       }
     });
 
@@ -1019,18 +1239,24 @@
         timerPreset = Number(btn.dataset.sec);
         timeLeft = timerPreset;
         updateTimerUI();
+        playUiClick(500);
       });
     });
 
     timerToggle.addEventListener("click", () => {
       if (timerInterval) {
         stopTimer();
+        playUiClick(440);
       } else {
         if (timeLeft <= 0) timeLeft = timerPreset;
+        playUiClick(620);
         timerToggle.textContent = "❚❚";
         timerInterval = setInterval(() => {
           timeLeft--;
           updateTimerUI();
+          if (timeLeft > 0 && timeLeft <= 5) {
+            playUrgentTick();
+          }
           if (timeLeft <= 0) {
             stopTimer();
             playChime();
@@ -1043,12 +1269,13 @@
       stopTimer();
       timeLeft = timerPreset;
       updateTimerUI();
+      playUiClick(480);
     });
 
     // Init
     applyLanguage();
     updateTimerUI();
-    spin();
+    spin(true);
   </script>
 </body>
 </html>
