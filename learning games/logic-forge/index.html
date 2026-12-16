@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Logic Forge - เครื่องมือจำลองและเกมไขปริศนาวงจรตรรกะ (Logic Gate Simulator)</title>
+  <meta name="description" content="สื่อการเรียนรู้และเกมปริศนาวงจรตรรกะศาสตร์ Logic Gate Simulator สำหรับนักเรียนและครู โดย ดร. อภิสิทธิ์">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" style="position:relative;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:13px;font-family:system-ui,-apple-system,sans-serif;background:rgba(15,23,42,0.75);color:#cbd5e1;backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.1);">
+        <a href="../../index.html" style="color:#93c5fd;text-decoration:none;flex-shrink:0;">หน้าแรก</a>
+        <span aria-hidden="true" style="color:#64748b;">/</span>
+        <a href="../../category-games.html" style="color:#93c5fd;text-decoration:none;flex-shrink:0;">เกมการเรียนรู้</a>
+        <span aria-hidden="true" style="color:#64748b;">/</span>
+        <span style="color:#f8fafc;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" aria-current="page">Logic Forge</span>
+    </nav>
+
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo">
+        <span>⚡ LOGIC FORGE</span>
+      </div>
+      <span id="mode-badge" class="mode-tag">แคมเปญ: ด่านที่ 1/8</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-reset" class="btn" title="รีเซ็ตวงจรในด่านปัจจุบัน">🔄 รีเซ็ต</button>
+      <button id="btn-sandbox-toggle" class="btn btn-primary">🛠️ โหมด Sandbox</button>
+      <a href="../../index.html" class="btn" style="text-decoration:none;">🏠 หน้าหลัก</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    
+    <!-- Sidebar Controls & Objectives -->
+    <aside class="sidebar">
+      
+      <div class="level-card">
+        <h2 id="level-title" class="level-title">กำลังโหลดด่าน...</h2>
+        <p id="level-desc" class="level-desc"></p>
+      </div>
+
+      <!-- Toolbox -->
+      <div>
+        <div class="section-label">กล่องชิ้นส่วนเกต (Toolbox)</div>
+        <div id="toolbox-gates" class="toolbox-grid">
+          <!-- Gate buttons populated by JS -->
+        </div>
+      </div>
+
+      <!-- Truth Table Objective -->
+      <div>
+        <div class="section-label">ตารางความจริงเป้าหมาย (Objective)</div>
+        <div class="truth-table-container">
+          <table class="truth-table">
+            <thead id="truth-table-head"></thead>
+            <tbody id="truth-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Hint -->
+      <div class="hint-text">
+        💡 <b>วิธีต่อวงจร:</b><br>
+        • แตะลากจาก <b>Pin ขาออก (ด้านขวา)</b> ไปยัง <b>Pin ขาเข้า (ด้านซ้าย)</b> เพื่อต่อสายไฟ<br>
+        • แตะที่สวิตช์อินพุตเพื่อสลับค่า <b>[0]</b> และ <b>[1]</b><br>
+        • แตะที่ Pin ขาเข้าเพื่อถอดสายไฟ<br>
+        • กด <b>Delete / Backspace</b> เพื่อลบชิปที่เลือก
+      </div>
+
+      <!-- Sandbox Extra Tools (Hidden in campaign) -->
+      <div id="sandbox-tools" style="display:none; gap:8px;">
+        <button id="btn-export" class="btn" style="flex:1;">📋 คัดลอก JSON</button>
+        <button id="btn-import" class="btn" style="flex:1;">📥 โหลด JSON</button>
+      </div>
+
+    </aside>
+
+    <!-- Canvas Simulation Area -->
+    <section class="canvas-container">
+      <canvas id="circuit-canvas"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-backdrop hidden">
+    <div class="victory-card">
+      <div class="victory-icon">🎉</div>
+      <h3 class="victory-title">ยินดีด้วย! ไขปริศนาสำเร็จ</h3>
+      <p class="victory-text">วงจรของคุณทำงานถูกต้องตรงตามตารางความจริงทุกประการ</p>
+      <div class="victory-actions">
+        <button id="btn-close-modal" class="btn">ตรวจดูวงจร</button>
+        <button id="btn-next-level" class="btn btn-success">ไปยังด่านถัดไป ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/circuit-engine.js"></script>
+  <script src="js/canvas-renderer.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
