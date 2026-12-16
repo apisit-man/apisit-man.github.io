@@ -450,7 +450,7 @@ class Game {
       this.audio.click();
       this.startRun();
     });
-    document.getElementById('btnHome').addEventListener('click', () => {
+    document.getElementById('btnHome')?.addEventListener('click', () => {
       this.audio.click();
       this.enterMenu();
     });
