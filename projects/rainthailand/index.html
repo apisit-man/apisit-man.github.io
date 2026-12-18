@@ -13,16 +13,17 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://apisit-man.github.io/projects/rainthailand/">
+  <meta property="og:url" content="https://apisit-man.github.io/projects/rainthailand/index.html">
   <meta property="og:title" content="ระบบติดตามปริมาณน้ำฝนแบบเรียลไทม์ (Rain Watch Thailand)">
   <meta property="og:description" content="ระบบติดตามปริมาณน้ำฝนและวิเคราะห์ข้อมูลสภาพอากาศเชิงพื้นที่ Time-Series ทุก 15 นาที พร้อมแผนที่จำลองสภาพฝน">
   <meta property="og:image" content="https://apisit-man.github.io/assets/images/profile.jpg">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://apisit-man.github.io/projects/rainthailand/">
+  <meta name="twitter:url" content="https://apisit-man.github.io/projects/rainthailand/index.html">
   <meta name="twitter:title" content="ระบบติดตามปริมาณน้ำฝนแบบเรียลไทม์ · ดร.อภิสิทธิ์ ธงไชย">
   <meta name="twitter:description" content="ระบบติดตามปริมาณน้ำฝนและวิเคราะห์ข้อมูลสภาพอากาศเชิงพื้นที่ Time-Series ทุก 15 นาที">
+  <meta name="twitter:image" content="https://apisit-man.github.io/assets/images/profile.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -31,7 +32,7 @@
     "@type": "WebApplication",
     "name": "ระบบติดตามปริมาณน้ำฝนแบบเรียลไทม์ (Rain Watch Thailand)",
     "description": "ระบบแสดงผลและวิเคราะห์ปริมาณน้ำฝนเชิงพื้นที่แบบ Time-Series ตรวจวัดทุก 15 นาที",
-    "url": "https://apisit-man.github.io/projects/rainthailand/",
+    "url": "https://apisit-man.github.io/projects/rainthailand/index.html",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
     "author": {
@@ -44,6 +45,7 @@
   </script>
 
   <!-- Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -74,6 +76,7 @@
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'Prompt', 'system-ui', 'sans-serif'],
             prompt: ['Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           }
         }
       }
@@ -83,7 +86,7 @@
   <!-- Google Fonts: Plus Jakarta Sans & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Leaflet CSS & JS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -175,6 +178,18 @@
     .leaflet-popup-tip {
       background: rgba(15, 23, 42, 0.96) !important;
       border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .leaflet-control-attribution {
+      background: rgba(15, 23, 42, 0.75) !important;
+      color: #94a3b8 !important;
+      font-size: 9px !important;
+      border-radius: 6px !important;
+      padding: 1px 6px !important;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .leaflet-control-attribution a {
+      color: #38bdf8 !important;
     }
 
     /* Radar Pulse Animation */
@@ -289,42 +304,31 @@
 
 
 
-  <!-- Top Navigation & Portfolio Header (Responsive Safe Area) -->
-  <nav class="w-full z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-2 text-xs shrink-0"
-       style="padding-top: max(0.4rem, env(safe-area-inset-top));">
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-      <a href="../../index.html" class="flex items-center gap-1.5 sm:gap-2 text-slate-300 hover:text-white transition-colors group shrink-0">
-        <span class="text-base group-hover:scale-110 transition-transform">🏠</span>
-        <span class="font-bold text-white text-xs sm:text-sm">หน้าแรก</span>
-      </a>
-      <span class="text-slate-600">/</span>
-      <a href="../../category-gis.html" class="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors group shrink-0">
-        <span class="text-sm group-hover:scale-110 transition-transform">🗺️</span>
-        <span class="font-bold text-slate-200 hover:text-white text-xs sm:text-sm">แผนที่และภูมิศาสตร์</span>
-      </a>
-      <span class="text-slate-700 hidden sm:inline">|</span>
-      <div class="hidden md:flex items-center gap-1.5 text-slate-400 truncate">
-        <span>เครื่องมือ:</span>
-        <span class="text-cyan-400 font-semibold truncate">ระบบติดตามน้ำฝน (Rain Watch)</span>
-      </div>
-    </div>
-
-    <!-- Quick Sibling Links -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <a href="../bangkokflood/index.html" class="hidden sm:flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-blue-950/60 border border-blue-800/60 text-blue-300 hover:bg-blue-900/60 hover:text-white transition text-[11px] font-medium" title="เปิดแผนที่และจุดเฝ้าระวังน้ำท่วมถนน">
-        <span>🗺️ ทางไหนดี</span>
-      </a>
-      <a href="../../bkk-flood-map.html" class="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/70 border border-slate-700/60 text-slate-300 hover:bg-slate-700 hover:text-white transition text-[11px] font-medium" title="แผนที่น้ำท่วม BKK Flood Alert">
-        <span>🌊 น้ำท่วม BKK</span>
-      </a>
-      <a href="https://weather.bangkok.go.th/radar/" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/60 border border-slate-700/50 text-slate-300 hover:text-white hover:bg-slate-700 transition text-[11px]">
-        <span>🌧️ เรดาร์ กทม. ↗</span>
-      </a>
-      <a href="../../about.html" class="px-2 sm:px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 hover:bg-cyan-900/60 hover:text-white transition text-[11px] font-medium truncate max-w-[125px] sm:max-w-none" title="ประวัติผู้จัดทำ ดร.อภิสิทธิ์ ธงไชย">
-        <span>ดร.อภิสิทธิ์ ธงไชย</span>
-      </a>
-    </div>
-  </nav>
+  <!-- Top-Right Floating Quick Utility Bar (Aligned with .site-bc--pill, Zero Overlap) -->
+  <div id="topUtilityBar" class="fixed z-50 flex items-center gap-1.5"
+       style="top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));">
+    <a href="https://weather.bangkok.go.th/radar/" target="_blank" rel="noopener noreferrer"
+       class="glass-panel hover:bg-slate-800/90 text-emerald-300 hover:text-white px-2.5 py-1 rounded-full text-[11px] font-medium flex items-center gap-1 transition border border-emerald-500/30"
+       title="เปิดเรดาร์ตรวจจับกลุ่มฝนสด กรุงเทพมหานคร">
+      <span>🌧️</span><span class="hidden sm:inline">เรดาร์สด กทม. ↗</span>
+    </a>
+    <a href="../bangkokflood/index.html"
+       class="hidden md:flex glass-panel hover:bg-slate-800/90 text-blue-300 hover:text-white px-2.5 py-1 rounded-full text-[11px] font-medium items-center gap-1 transition"
+       title="เปิดแผนที่และจุดเฝ้าระวังน้ำท่วมถนน">
+      <span>ทางไหนดี</span>
+    </a>
+    <a href="./index-en.html" onclick="try{localStorage.setItem('site_lang','en')}catch(e){}"
+       class="glass-panel hover:bg-slate-800/90 text-cyan-200 hover:text-white px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 transition border border-cyan-500/30"
+       title="Switch to English">
+      <span>🌐</span><span>EN</span>
+    </a>
+    <button id="btn-fullscreen" type="button" onclick="toggleFullScreen()"
+       class="glass-panel hover:bg-slate-800/90 text-slate-200 hover:text-white p-1.5 rounded-full transition"
+       title="เต็มหน้าจอ (Fullscreen)">
+      <svg id="fullscreen-enter-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      <svg id="fullscreen-exit-icon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+    </button>
+  </div>
 
   <!-- Main Map Container -->
   <div id="map" class="w-full flex-1 relative z-0"></div>
@@ -333,7 +337,7 @@
   <canvas id="rainCanvas"></canvas>
 
   <!-- Top Floating Header & Stats Bar -->
-  <header class="absolute top-11 sm:top-14 left-2 sm:left-4 right-2 sm:right-4 z-20 flex flex-col gap-2 pointer-events-none">
+  <header class="absolute top-12 sm:top-12 left-2 sm:left-4 right-2 sm:right-4 z-[35] flex flex-col gap-2 pointer-events-none">
     <div class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
       
       <!-- Logo & System Info Badge -->
@@ -476,10 +480,10 @@
   </header>
 
   <!-- Backdrop Dimmer for Mobile Sidebar -->
-  <div id="drawerBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-30 hidden transition-opacity duration-300"></div>
+  <div id="drawerBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[38] hidden transition-opacity duration-300"></div>
 
   <!-- Collapsible Side Panel (Station Explorer) -->
-  <aside id="sideDrawer" class="fixed sm:absolute top-12 sm:top-24 right-2 sm:right-4 bottom-20 sm:bottom-24 w-[calc(100vw-1rem)] sm:w-96 max-w-sm glass-panel rounded-2xl p-3.5 sm:p-4 z-40 flex flex-col transition-all duration-300 transform translate-x-[120%] shadow-2xl pointer-events-auto">
+  <aside id="sideDrawer" class="fixed sm:absolute top-12 sm:top-28 right-2 sm:right-4 bottom-20 sm:bottom-24 w-[calc(100vw-1rem)] sm:w-96 max-w-sm glass-panel rounded-2xl p-3.5 sm:p-4 z-40 lg:z-30 flex flex-col transition-all duration-300 transform translate-x-[120%] shadow-2xl pointer-events-auto">
     <div class="flex items-center justify-between pb-2.5 border-b border-slate-700/60 mb-2.5">
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-tower-broadcast text-cyan-400"></i>
@@ -765,7 +769,8 @@
         name: 'โหมดมืด (Dark Radar)',
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-        maxZoom: 16,
+        maxNativeZoom: 16,
+        maxZoom: 19,
         refUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
       }
     };
@@ -784,6 +789,7 @@
 
       // Reposition zoom controls to bottom-right (offset safely above timeline)
       L.control.zoom({ position: 'bottomright' }).addTo(map);
+      L.control.attribution({ position: 'bottomright', prefix: false }).addTo(map);
 
       // Load initial base layer (Google Street)
       setBaseMap(currentLayerKey);
@@ -825,6 +831,7 @@
       }
 
       baseTileLayer = L.tileLayer(config.url, {
+        maxNativeZoom: config.maxNativeZoom || config.maxZoom || 19,
         maxZoom: config.maxZoom || 19,
         subdomains: config.subdomains || 'abc',
         attribution: config.attribution
@@ -840,7 +847,8 @@
 
       if (config.refUrl) {
         baseReferenceLayer = L.tileLayer(config.refUrl, {
-          maxZoom: config.maxZoom || 16,
+          maxNativeZoom: config.maxNativeZoom || 16,
+          maxZoom: config.maxZoom || 19,
           pane: 'overlayPane'
         }).addTo(map);
       }
@@ -1352,20 +1360,50 @@
 
     function copyJsonToClipboard() {
       const text = JSON.stringify(rawApiPayload, null, 2);
+      const btnText = document.getElementById('copyBtnText');
+      const onDone = () => {
+        btnText.innerText = "คัดลอกสำเร็จ!";
+        setTimeout(() => { btnText.innerText = "คัดลอก JSON"; }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
       document.body.appendChild(textarea);
       textarea.select();
       try {
         document.execCommand('copy');
-        const btnText = document.getElementById('copyBtnText');
-        btnText.innerText = "คัดลอกสำเร็จ!";
-        setTimeout(() => { btnText.innerText = "คัดลอก JSON"; }, 2000);
+        onDone();
       } catch (err) {
         console.error('Copy failed:', err);
       }
       document.body.removeChild(textarea);
     }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = Boolean(document.fullscreenElement);
+      const enterIcon = document.getElementById('fullscreen-enter-icon');
+      const exitIcon = document.getElementById('fullscreen-exit-icon');
+      if (enterIcon && exitIcon) {
+        enterIcon.classList.toggle('hidden', isFs);
+        exitIcon.classList.toggle('hidden', !isFs);
+      }
+    });
 
     window.onload = function() {
       initMap();

@@ -55,13 +55,23 @@ const esriSatelliteLayer = L.tileLayer(
   }
 );
 
-// 3. CartoDB Positron / Dark Matter (For specialized UI themes)
-const cartoDarkLayer = L.tileLayer(
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+// 3. Esri Dark Gray Canvas (Watermark-free Dark Radar UI up to Zoom 19)
+// NOTE: Avoid unauthenticated basemaps.cartocdn.com/dark_all tiles, which now stamp
+// "API KEY REQUIRED carto.com/basemaps/apikey" watermarks across public static sites.
+const esriDarkBaseLayer = L.tileLayer(
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
   {
-    subdomains: 'abcd',
+    maxNativeZoom: 16,
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+  }
+);
+const esriDarkRefLayer = L.tileLayer(
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+  {
+    maxNativeZoom: 16,
+    maxZoom: 19,
+    pane: 'overlayPane'
   }
 );
 ```
