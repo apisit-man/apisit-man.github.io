@@ -258,6 +258,7 @@
       padding: 7px 12px;
       cursor: pointer;
       outline: none;
+      max-width: 100%;
     }
 
     /* Timer Widget */
@@ -373,7 +374,7 @@
     .prompt-actions {
       display: flex;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .small-action-btn {
@@ -393,6 +394,155 @@
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    /* Challenge Visual Brief & Constraints */
+    .prompt-brief[hidden] { display: none; }
+    .prompt-brief {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--panel-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 14px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .brief-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brief-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brief-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .brief-tab {
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .brief-tab.active,
+    .brief-tab:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brief-scene-img-wrap {
+      background: #ffffff;
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .brief-scene-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .brief-scene-cap {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .brief-constraints-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .constraint-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .constraint-card:hover {
+      border-color: var(--accent);
+    }
+
+    .constraint-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+    }
+
+    .constraint-img-wrap {
+      width: 52px;
+      height: 52px;
+      background: #ffffff;
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .constraint-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .constraint-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .constraint-desc {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* SCAMPER Cards Grid */
@@ -735,6 +885,7 @@
 
     @media (max-width: 780px) {
       .stage-card { padding: 18px 16px 18px; border-radius: 22px; }
+      .prompt-brief { grid-template-columns: 1fr; }
       .cards-grid.count-2,
       .cards-grid.count-3 { grid-template-columns: 1fr; }
       .controls-bar { flex-direction: column; align-items: stretch; }
@@ -826,9 +977,11 @@
               <option value="school" data-i18n="deckSchool">ของใช้ในโรงเรียน</option>
               <option value="eco" data-i18n="deckEco">โรงเรียนรักษ์โลก</option>
               <option value="phone" data-i18n="deckPhone">สมาร์ตโฟนและการเรียน</option>
+              <option value="stem" data-i18n="deckStem">STEM Lab: Solo Filming (Illustrated)</option>
             </select>
           </div>
           <div class="prompt-actions">
+            <button class="small-action-btn" id="briefToggleBtn" type="button" hidden>📷 Context &amp; Constraints</button>
             <button class="small-action-btn" id="lockPromptBtn" data-i18n="lockBtn">🔓 ล็อกโจทย์</button>
             <button class="small-action-btn" id="customPromptBtn" data-i18n="customBtn">✏️ กำหนดเอง</button>
           </div>
@@ -837,6 +990,7 @@
           <div class="prompt-text" id="promptText">กดปุ่ม "สุ่มโจทย์" เพื่อเริ่มต้นความท้าทาย!</div>
           <input type="text" class="prompt-input" id="promptInput" placeholder="Type your own challenge or situation..." />
         </div>
+        <div class="prompt-brief" id="promptBrief" hidden></div>
       </div>
 
       <!-- SCAMPER Cards -->
@@ -998,10 +1152,64 @@
       phone: [
         { th: "ที่วางสมาร์ตโฟนสำหรับดูคลิปสอนบนโต๊ะที่แคบและเมื่อยคอ", en: "Hands-free smartphone holder for cramped desks and neck comfort" },
         { th: "สายชาร์จสมาร์ตโฟนที่มักพันกันและหล่นลงพื้น", en: "Tangled smartphone charging cables slipping off the desk" },
-        { th: "การถ่ายวิดีโอสาธิตการทดลองวิทยาศาสตร์ด้วยสมาร์ตโฟนคนเดียว", en: "Recording a science experiment solo using a smartphone" },
+        { th: "การถ่ายวิดีโอสาธิตการทดลองวิทยาศาสตร์ด้วยสมาร์ตโฟนคนเดียว", en: "Recording a science experiment solo using a smartphone", challengePack: "solo-filming" },
         { th: "จุดเก็บสมาร์ตโฟนในห้องเรียนเพื่อช่วยให้นักเรียนมีสมาธิ", en: "Classroom phone parking station to boost focus" }
       ]
     };
+
+    const CHALLENGE_SCENES = [
+      {
+        id: "overhead",
+        img: "assets/challenge/03-01-Overhead.webp",
+        labelTh: "มุมมองบนโต๊ะ",
+        labelEn: "Overhead",
+        descTh: "ต้องถ่ายให้เห็นการต่อวงจรไฟฟ้า (ถ่านไฟฉายและหลอดไฟ) จากมุมด้านบนอย่างชัดเจน",
+        descEn: "Must clearly capture the top-down view of wiring the battery holder and bulb."
+      },
+      {
+        id: "workspace",
+        img: "assets/challenge/03-02-Workspace.webp",
+        labelTh: "พื้นที่ทำงาน",
+        labelEn: "Workspace",
+        descTh: "สมาร์ตโฟนวางอยู่บนโต๊ะข้างพื้นที่ทดลองขนาดกระดาษ A4 ต้องหาวิธีตั้งกล้องให้เหมาะสม",
+        descEn: "The smartphone sits beside the A4 experiment sheet and needs a smart mounting setup."
+      },
+      {
+        id: "teacher",
+        img: "assets/challenge/03-03-Teacher.webp",
+        labelTh: "มุมมองผู้สอน",
+        labelEn: "Teacher View",
+        descTh: "ผู้สอนต้องการบันทึกคลิปสาธิตคนเดียวโดยได้มุมกล้องนิ่งเหมือนมีตากล้องช่วยถ่าย",
+        descEn: "The presenter wants a steady overhead recording solo without needing a second person."
+      }
+    ];
+
+    const CHALLENGE_CONSTRAINTS = [
+      {
+        id: "stability",
+        img: "assets/challenge/04-01-Stability.webp",
+        titleTh: "มั่นคง ไม่สั่นไหว",
+        titleEn: "Stability",
+        descTh: "วางสมาร์ตโฟนได้นิ่งและปลอดภัยตลอดเวลาการถ่ายทำ",
+        descEn: "Holds the smartphone steady and secure throughout recording."
+      },
+      {
+        id: "a5-view",
+        img: "assets/challenge/04-02-A5-View.webp",
+        titleTh: "กรอบภาพพื้นที่ A5",
+        titleEn: "A5 Framing",
+        descTh: "มุมกล้องครอบคลุมพื้นที่ทดลองขนาด A5 ได้ครบถ้วน",
+        descEn: "Camera view cleanly frames at least an A5 experiment area."
+      },
+      {
+        id: "hands-free",
+        img: "assets/challenge/04-03-Hands-Free.webp",
+        titleTh: "ปล่อยมือทั้งสองข้าง",
+        titleEn: "Hands-Free",
+        descTh: "ผู้ถ่ายสามารถใช้มือทั้งสองข้างทำการทดลองได้อย่างอิสระ",
+        descEn: "Allows both hands to work freely on the experiment."
+      }
+    ];
 
     const I18N = {
       th: {
@@ -1018,7 +1226,13 @@
         deckSchool: "ของใช้ในโรงเรียน",
         deckEco: "โรงเรียนรักษ์โลก",
         deckPhone: "สมาร์ตโฟนและการเรียน",
+        deckStem: "STEM Lab: ถ่ายคลิปทดลอง (มีภาพประกอบ)",
         promptTag: "สถานการณ์ / สิ่งของ",
+        briefShowBtn: "📷 ดูบริบทและเงื่อนไข",
+        briefHideBtn: "🔽 ซ่อนบริบทโจทย์",
+        briefScenesTitle: "บริบทสถานการณ์ปัญหา",
+        briefConstraintsTitle: "เงื่อนไขการออกแบบ (คลิกเพื่อเน้น)",
+        briefPickBtn: "🎲 สุ่ม 1 เงื่อนไข",
         lockBtn: "🔓 ล็อกโจทย์",
         lockedBtn: "🔒 ล็อกอยู่",
         customBtn: "✏️ กำหนดเอง",
@@ -1048,7 +1262,13 @@
         deckSchool: "Everyday School Items",
         deckEco: "Eco-Friendly Campus",
         deckPhone: "Smartphone & Study",
+        deckStem: "STEM Lab: Solo Filming (Illustrated)",
         promptTag: "Challenge / Object",
+        briefShowBtn: "📷 Context & Constraints",
+        briefHideBtn: "🔽 Hide Context",
+        briefScenesTitle: "Problem Context",
+        briefConstraintsTitle: "Design Constraints (Click to Focus)",
+        briefPickBtn: "🎲 Pick 1",
         lockBtn: "🔓 Lock Prompt",
         lockedBtn: "🔒 Locked",
         customBtn: "✏️ Custom",
@@ -1074,6 +1294,9 @@
     let currentPromptObj = PROMPTS.phone[0];
     let currentLetters = [SCAMPER_DATA[0]];
     const expandedExamples = new Set();
+    let activeSceneId = "overhead";
+    let focusedConstraintId = null;
+    let isBriefOpen = false;
 
     // Timer state
     let timerPreset = 60;
@@ -1088,6 +1311,8 @@
     const customPromptBtn = document.getElementById("customPromptBtn");
     const timerDisplay = document.getElementById("timerDisplay");
     const timerToggle = document.getElementById("timerToggle");
+    const briefToggleBtn = document.getElementById("briefToggleBtn");
+    const promptBrief = document.getElementById("promptBrief");
     const guideModal = document.getElementById("guideModal");
     const guideGrid = document.getElementById("guideGrid");
 
@@ -1337,6 +1562,13 @@
     document.getElementById("deckSelect").addEventListener("change", (e) => {
       currentDeck = e.target.value;
       playUiClick(560);
+      if (currentDeck === "stem") {
+        isBriefOpen = true;
+        currentPromptObj = PROMPTS.phone[2];
+        renderPrompt();
+        if (!isPromptLocked) spin();
+        return;
+      }
       if (!isPromptLocked) spin();
     });
 
@@ -1380,6 +1612,9 @@
       if (currentDeck === "all") {
         return [...PROMPTS.school, ...PROMPTS.eco, ...PROMPTS.phone];
       }
+      if (currentDeck === "stem") {
+        return [PROMPTS.phone[2]];
+      }
       return PROMPTS[currentDeck] || PROMPTS.school;
     }
 
@@ -1393,8 +1628,92 @@
     }
 
     function renderPrompt() {
+      const dict = I18N[lang];
       promptText.textContent = lang === "th" ? currentPromptObj.th : currentPromptObj.en;
+      const hasBrief = currentPromptObj && currentPromptObj.challengePack === "solo-filming";
+      briefToggleBtn.hidden = !hasBrief;
+      if (!hasBrief) {
+        promptBrief.hidden = true;
+        return;
+      }
+      briefToggleBtn.textContent = isBriefOpen ? dict.briefHideBtn : dict.briefShowBtn;
+      briefToggleBtn.setAttribute("aria-expanded", String(isBriefOpen));
+      promptBrief.hidden = !isBriefOpen;
+      if (!isBriefOpen) return;
+
+      const activeScene = CHALLENGE_SCENES.find((s) => s.id === activeSceneId) || CHALLENGE_SCENES[0];
+      const sceneTabsHtml = CHALLENGE_SCENES.map((s) => {
+        const label = lang === "th" ? s.labelTh : s.labelEn;
+        return `<button class="brief-tab ${s.id === activeScene.id ? "active" : ""}" type="button" data-scene="${s.id}">${label}</button>`;
+      }).join("");
+
+      const constraintsHtml = CHALLENGE_CONSTRAINTS.map((c) => {
+        const title = lang === "th" ? c.titleTh : c.titleEn;
+        const desc = lang === "th" ? c.descTh : c.descEn;
+        const isActive = focusedConstraintId === c.id;
+        return `
+          <button class="constraint-card ${isActive ? "active" : ""}" type="button" data-constraint="${c.id}" aria-pressed="${isActive}">
+            <div class="constraint-img-wrap">
+              <img class="constraint-img" src="${c.img}" alt="${title}" loading="lazy" />
+            </div>
+            <div>
+              <div class="constraint-title">${title}</div>
+              <div class="constraint-desc">${desc}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      promptBrief.innerHTML = `
+        <div class="brief-panel">
+          <div class="brief-head">
+            <span class="brief-title">${dict.briefScenesTitle}</span>
+            <div class="brief-tabs">${sceneTabsHtml}</div>
+          </div>
+          <div class="brief-scene-img-wrap">
+            <img class="brief-scene-img" src="${activeScene.img}" alt="${lang === "th" ? activeScene.labelTh : activeScene.labelEn}" loading="lazy" />
+          </div>
+          <div class="brief-scene-cap">${lang === "th" ? activeScene.descTh : activeScene.descEn}</div>
+        </div>
+        <div class="brief-panel">
+          <div class="brief-head">
+            <span class="brief-title">${dict.briefConstraintsTitle}</span>
+            <button class="brief-tab" id="briefPickBtn" type="button">${dict.briefPickBtn}</button>
+          </div>
+          <div class="brief-constraints-list">${constraintsHtml}</div>
+        </div>
+      `;
     }
+
+    briefToggleBtn.addEventListener("click", () => {
+      isBriefOpen = !isBriefOpen;
+      playUiClick(isBriefOpen ? 600 : 460);
+      renderPrompt();
+    });
+
+    promptBrief.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-scene]");
+      if (tab) {
+        activeSceneId = tab.getAttribute("data-scene");
+        playUiClick(540);
+        renderPrompt();
+        return;
+      }
+      const cBtn = e.target.closest("[data-constraint]");
+      if (cBtn) {
+        const cid = cBtn.getAttribute("data-constraint");
+        focusedConstraintId = focusedConstraintId === cid ? null : cid;
+        playUiClick(580);
+        renderPrompt();
+        return;
+      }
+      if (e.target.closest("#briefPickBtn")) {
+        const randomC = CHALLENGE_CONSTRAINTS[Math.floor(Math.random() * CHALLENGE_CONSTRAINTS.length)];
+        focusedConstraintId = randomC.id;
+        playUiClick(640);
+        renderPrompt();
+      }
+    });
 
     function renderCards(rolling = false, landed = false) {
       const dict = I18N[lang];
