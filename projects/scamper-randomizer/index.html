@@ -488,6 +488,193 @@
       width: 100%;
     }
 
+    .card-example-btn {
+      border: 1px solid var(--panel-border);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-top: 2px;
+    }
+
+    .card-example-btn:hover,
+    .card-example-btn[aria-expanded="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .card-example {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .card-example.open {
+      display: flex;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-example-img-wrap {
+      background: #ffffff;
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .card-example-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .card-example-cap {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 7-Technique Visual Guide Modal */
+    .guide-backdrop[hidden] { display: none; }
+    .guide-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .guide-dialog {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 90vh;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .guide-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .guide-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .guide-close {
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .guide-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .guide-grid {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .guide-item {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-top: 4px solid var(--card-accent, var(--accent));
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .guide-item-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .guide-item-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .guide-item-cap {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
     /* Spin Action */
     .action-row {
       display: flex;
@@ -539,6 +726,11 @@
       margin-top: 22px;
       font-size: 0.82rem;
       color: var(--text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .wrap { padding-top: 54px; }
+      .top-controls { flex-wrap: wrap; justify-content: flex-end; }
     }
 
     @media (max-width: 780px) {
@@ -604,6 +796,7 @@
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="top-controls">
+        <button class="pill-btn" id="guideBtn" type="button" data-i18n="guideBtn">🖼️ คู่มือ 7 เทคนิค</button>
         <button class="pill-btn icon-btn" id="soundBtn" title="Sound On/Off" aria-label="Toggle Sound">🔊</button>
         <button class="pill-btn icon-btn" id="fullBtn" title="Fullscreen" aria-label="Fullscreen">
           <svg id="fullscreen-enter-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
@@ -693,6 +886,20 @@
     </footer>
   </div>
 
+  <!-- 7-Technique Visual Guide Modal -->
+  <div class="guide-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
+    <div class="guide-dialog">
+      <div class="guide-header">
+        <div>
+          <h2 class="guide-title" id="guideModalTitle" data-i18n="guideTitle">ตัวอย่างเทคนิค SCAMPER ทั้ง 7 แบบ (เก้าอี้ไม้)</h2>
+          <p class="guide-sub" data-i18n="guideSub">ภาพเปรียบเทียบการดัดแปลงสิ่งของชิ้นเดียวกันด้วยเทคนิคทั้ง 7 ตัวอักษร</p>
+        </div>
+        <button class="guide-close" id="guideCloseBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="guide-grid" id="guideGrid"></div>
+    </div>
+  </div>
+
   <script>
     const SCAMPER_DATA = [
       {
@@ -701,7 +908,10 @@
         th: "ทดแทน",
         en: "Substitute",
         qTh: "เราสามารถเปลี่ยนวัสดุ ชิ้นส่วน หรือขั้นตอนไหนเป็นสิ่งอื่นที่ดีกว่าได้บ้าง?",
-        qEn: "What material, part, or step can we swap for something better?"
+        qEn: "What material, part, or step can we swap for something better?",
+        img: "assets/techniques/01-S-Substitute.webp",
+        exTh: "เก้าอี้ไม้ → เปลี่ยนที่นั่งไม้เป็นสายรัดสานสีเทอร์ควอยซ์",
+        exEn: "Wooden seat → woven turquoise strap seat"
       },
       {
         letter: "C",
@@ -709,7 +919,10 @@
         th: "ผสมผสาน",
         en: "Combine",
         qTh: "นำสิ่งของหรือหน้าที่ 2 อย่างมารวมร่างเข้าด้วยกันได้อย่างไร?",
-        qEn: "What two objects or functions can we merge into one?"
+        qEn: "What two objects or functions can we merge into one?",
+        img: "assets/techniques/02-C-Combine.webp",
+        exTh: "เก้าอี้ → รวมร่างกับโต๊ะวางหนังสือพับข้าง",
+        exEn: "Chair → combined with fold-out side bookrest"
       },
       {
         letter: "A",
@@ -717,7 +930,10 @@
         th: "ดัดแปลง",
         en: "Adapt",
         qTh: "นำไอเดียจากธรรมชาติหรือสิ่งของอื่นมาปรับใช้กับเรื่องนี้ได้อย่างไร?",
-        qEn: "What idea from nature or another tool can we adapt here?"
+        qEn: "What idea from nature or another tool can we adapt here?",
+        img: "assets/techniques/03-A-Adapt.webp",
+        exTh: "เก้าอี้ → ดัดแปลงขาโค้งแบบเปลโยก",
+        exEn: "Chair → adapted with cradle-inspired rocking legs"
       },
       {
         letter: "M",
@@ -725,7 +941,10 @@
         th: "ปรับเปลี่ยน / ย่อขยาย",
         en: "Modify / Magnify",
         qTh: "หากเปลี่ยนรูปร่าง ขนาด สี หรือความยืดหยุ่น จะเกิดอะไรขึ้น?",
-        qEn: "What happens if we change the size, shape, or flexibility?"
+        qEn: "What happens if we change the size, shape, or flexibility?",
+        img: "assets/techniques/04-M-Modify.webp",
+        exTh: "เก้าอี้เดี่ยว → ขยายขนาดเป็นม้านั่ง 2 ที่นั่ง",
+        exEn: "Single chair → widened into a two-person bench"
       },
       {
         letter: "P",
@@ -733,7 +952,10 @@
         th: "ใช้ประโยชน์อื่น",
         en: "Put to Another Use",
         qTh: "สิ่งนี้สามารถนำไปใช้แก้ปัญหาอื่นนอกเหนือจากหน้าที่เดิมได้อย่างไร?",
-        qEn: "How else could this be used beyond its original purpose?"
+        qEn: "How else could this be used beyond its original purpose?",
+        img: "assets/techniques/05-P-Put-to-other-uses.webp",
+        exTh: "เก้าอี้ → ใช้เป็นแท่นวางกระถางต้นไม้",
+        exEn: "Chair → repurposed as an indoor plant stand"
       },
       {
         letter: "E",
@@ -741,7 +963,10 @@
         th: "ตัดทอน",
         en: "Eliminate",
         qTh: "ตัดส่วนเกิน ชิ้นส่วน หรือขั้นตอนไหนออกแล้วใช้งานง่ายขึ้นบ้าง?",
-        qEn: "What part or step can we remove completely to simplify it?"
+        qEn: "What part or step can we remove completely to simplify it?",
+        img: "assets/techniques/06-E-Eliminate.webp",
+        exTh: "เก้าอี้มีพนัก → ตัดพนักพิงออกเป็นเก้าอี้สตูล",
+        exEn: "Chair → backrest removed into a simple stool"
       },
       {
         letter: "R",
@@ -749,7 +974,10 @@
         th: "สลับ / กลับด้าน",
         en: "Reverse / Rearrange",
         qTh: "ถ้ากลับด้านบน-ล่าง หน้า-หลัง หรือสลับลำดับการใช้งานจะเป็นอย่างไร?",
-        qEn: "What if we flip the orientation or reverse the order?"
+        qEn: "What if we flip the orientation or reverse the order?",
+        img: "assets/techniques/07-R-Reverse.webp",
+        exTh: "เก้าอี้ → กลับหัวติดผนังเป็นชั้นวางและที่แขวนกระเป๋า",
+        exEn: "Chair → flipped & wall-mounted as a shelf & bag rack"
       }
     ];
 
@@ -797,6 +1025,11 @@
         doneCustomBtn: "✅ ใช้โจทย์นี้",
         spinBtn: "สุ่มโจทย์ & SCAMPER!",
         shortcutHint: 'เคล็ดลับ: กด <kbd>Space</kbd> เพื่อสุ่มใหม่ได้ทันที',
+        guideBtn: "🖼️ คู่มือ 7 เทคนิค",
+        guideTitle: "ตัวอย่างเทคนิค SCAMPER ทั้ง 7 แบบ (เก้าอี้ไม้)",
+        guideSub: "ภาพเปรียบเทียบการดัดแปลงสิ่งของชิ้นเดียวกันด้วยเทคนิคทั้ง 7 ตัวอักษร",
+        exampleBtn: "💡 ดูตัวอย่าง",
+        hideExampleBtn: "🔽 ซ่อนตัวอย่าง",
         footerCopy: '© 2026 <a href="../../index.html" style="color: inherit; text-decoration: underline; font-weight: 600;" title="กลับหน้าแรกพอร์ตโฟลิโอ อภิสิทธิ์ ธงไชย">อภิสิทธิ์ ธงไชย</a> • สื่อการเรียนรู้เชิงปฏิสัมพันธ์ (Interactive EdTech)',
         footerLinks: '<a href="../../index.html" style="color: inherit; text-decoration: underline;">หน้าแรก</a> • <a href="../../about.html" style="color: inherit; text-decoration: underline;">เกี่ยวกับผู้จัดทำ</a> • <a href="../../sitemap.html" style="color: inherit; text-decoration: underline;">แผนผังเว็บไซต์</a>',
         footerSub: 'พัฒนาเพื่อส่งเสริมการสืบเสาะและความเข้าใจมโนมติทางวิทยาศาสตร์และเทคโนโลยี'
@@ -822,6 +1055,11 @@
         doneCustomBtn: "✅ Save Prompt",
         spinBtn: "Spin Challenge & SCAMPER!",
         shortcutHint: 'Tip: Press <kbd>Space</kbd> to spin again anytime',
+        guideBtn: "🖼️ 7-Technique Guide",
+        guideTitle: "All 7 SCAMPER Techniques (Classroom Chair Example)",
+        guideSub: "Visual reference showing how one familiar object transforms with each lens.",
+        exampleBtn: "💡 Example",
+        hideExampleBtn: "🔽 Hide Example",
         footerCopy: '© 2026 <a href="../../index-en.html" style="color: inherit; text-decoration: underline; font-weight: 600;" title="Back to Apisit Tongchai Portfolio">Apisit Tongchai</a> • Interactive EdTech',
         footerLinks: '<a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap.html" style="color: inherit; text-decoration: underline;">Sitemap</a>',
         footerSub: 'Developed to promote scientific inquiry and conceptual understanding in science and technology'
@@ -835,6 +1073,7 @@
     let isCustomEditing = false;
     let currentPromptObj = PROMPTS.phone[0];
     let currentLetters = [SCAMPER_DATA[0]];
+    const expandedExamples = new Set();
 
     // Timer state
     let timerPreset = 60;
@@ -849,6 +1088,8 @@
     const customPromptBtn = document.getElementById("customPromptBtn");
     const timerDisplay = document.getElementById("timerDisplay");
     const timerToggle = document.getElementById("timerToggle");
+    const guideModal = document.getElementById("guideModal");
+    const guideGrid = document.getElementById("guideGrid");
 
     // Theme init
     const savedTheme = localStorage.getItem("theme");
@@ -1078,6 +1319,7 @@
       customPromptBtn.textContent = isCustomEditing ? dict.doneCustomBtn : dict.customBtn;
       renderPrompt();
       renderCards(false, false);
+      renderGuideModal();
     }
 
     // Letter count buttons
@@ -1155,28 +1397,95 @@
     }
 
     function renderCards(rolling = false, landed = false) {
+      const dict = I18N[lang];
       cardsGrid.className = `cards-grid count-${currentLetters.length}`;
       cardsGrid.innerHTML = currentLetters
         .map((item) => {
           const title = lang === "th" ? item.th : item.en;
           const sub = lang === "th" ? item.en : item.th;
           const q = lang === "th" ? item.qTh : item.qEn;
+          const ex = lang === "th" ? item.exTh : item.exEn;
           const stateClass = rolling ? "rolling" : landed ? "landed" : "";
+          const isOpen = !rolling && expandedExamples.has(item.letter);
           return `
             <article class="scamper-card ${stateClass}" style="--card-accent:${item.color}">
               <div class="letter-badge" style="background:${item.color}">${item.letter}</div>
               <div class="card-title">${title}</div>
               <div class="card-en">${sub}</div>
               <div class="card-question">${q}</div>
+              <button class="card-example-btn" type="button" data-letter="${item.letter}" aria-expanded="${isOpen}">${isOpen ? dict.hideExampleBtn : dict.exampleBtn}</button>
+              <div class="card-example ${isOpen ? "open" : ""}">
+                <div class="card-example-img-wrap">
+                  <img class="card-example-img" src="${item.img}" alt="${item.letter} - ${title}: ${ex}" loading="lazy" />
+                </div>
+                <div class="card-example-cap">${ex}</div>
+              </div>
             </article>
           `;
         })
         .join("");
     }
 
+    function renderGuideModal() {
+      guideGrid.innerHTML = SCAMPER_DATA.map((item) => {
+        const title = lang === "th" ? item.th : item.en;
+        const sub = lang === "th" ? item.en : item.th;
+        const ex = lang === "th" ? item.exTh : item.exEn;
+        return `
+          <div class="guide-item" style="--card-accent:${item.color}">
+            <div class="guide-item-head">
+              <div class="guide-letter" style="background:${item.color}">${item.letter}</div>
+              <div>
+                <div class="guide-item-title">${title}</div>
+                <div class="guide-item-sub">${sub}</div>
+              </div>
+            </div>
+            <div class="guide-item-img-wrap card-example-img-wrap">
+              <img class="card-example-img" src="${item.img}" alt="${item.letter} - ${title}: ${ex}" loading="lazy" />
+            </div>
+            <div class="guide-item-cap">${ex}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openGuideModal() {
+      renderGuideModal();
+      guideModal.hidden = false;
+      playUiClick(580);
+    }
+
+    function closeGuideModal() {
+      if (guideModal.hidden) return;
+      guideModal.hidden = true;
+      playUiClick(460);
+    }
+
+    cardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".card-example-btn");
+      if (!btn || spinLock) return;
+      const letter = btn.getAttribute("data-letter");
+      if (!letter) return;
+      if (expandedExamples.has(letter)) {
+        expandedExamples.delete(letter);
+        playUiClick(460);
+      } else {
+        expandedExamples.add(letter);
+        playUiClick(600);
+      }
+      renderCards(false, false);
+    });
+
+    document.getElementById("guideBtn").addEventListener("click", openGuideModal);
+    document.getElementById("guideCloseBtn").addEventListener("click", closeGuideModal);
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) closeGuideModal();
+    });
+
     let spinLock = false;
     function spin(silent = false) {
       if (spinLock) return;
+      expandedExamples.clear();
       if (silent) {
         currentLetters = pickDistinctLetters(letterCount);
         if (!isPromptLocked) {
@@ -1211,7 +1520,11 @@
 
     document.getElementById("spinBtn").addEventListener("click", () => spin(false));
     document.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && document.activeElement !== promptInput && !isCustomEditing) {
+      if (e.key === "Escape" && !guideModal.hidden) {
+        closeGuideModal();
+        return;
+      }
+      if (e.code === "Space" && document.activeElement !== promptInput && !isCustomEditing && guideModal.hidden) {
         e.preventDefault();
         spin(false);
       }
