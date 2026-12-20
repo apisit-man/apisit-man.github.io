@@ -589,6 +589,20 @@
       animation: cardLand 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .scamper-card.is-pending {
+      border-style: dashed;
+      border-top-width: 2px;
+      border-top-color: var(--panel-border);
+      opacity: 0.85;
+    }
+
+    .scamper-card.is-pending .letter-badge {
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--text-secondary);
+      border: 1.5px dashed var(--panel-border);
+      box-shadow: none;
+    }
+
     @keyframes cardPop {
       from { transform: translateY(0) scale(0.985); }
       to { transform: translateY(-4px) scale(1.01); }
@@ -855,6 +869,15 @@
     .spin-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 #312e81, 0 6px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .spin-btn.is-ready {
+      animation: readyPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes readyPulse {
+      0%, 100% { box-shadow: var(--spin-shadow); }
+      50% { box-shadow: 0 6px 0 #3730a3, 0 14px 32px rgba(99, 102, 241, 0.48); }
     }
 
     .shortcut-hint {
@@ -1239,6 +1262,10 @@
         guideSub: "ภาพเปรียบเทียบการดัดแปลงสิ่งของชิ้นเดียวกันด้วยเทคนิคทั้ง 7 ตัวอักษร",
         exampleBtn: "💡 ดูตัวอย่าง",
         hideExampleBtn: "🔽 ซ่อนตัวอย่าง",
+        readyPrompt: 'พร้อมแล้ว! กดปุ่ม "สุ่มโจทย์ & SCAMPER!" ด้านล่างเพื่อเริ่มต้น',
+        readyCardTitle: "รอการสุ่ม",
+        readyCardSub: "Ready to Spin",
+        readyCardDesc: 'คลิกปุ่ม "สุ่มโจทย์ & SCAMPER!" หรือกด Space เพื่อสุ่มตัวอักษร',
         footerCopy: '© 2026 <a href="../../index.html" style="color: inherit; text-decoration: underline; font-weight: 600;" title="กลับหน้าแรกพอร์ตโฟลิโอ อภิสิทธิ์ ธงไชย">อภิสิทธิ์ ธงไชย</a> • สื่อการเรียนรู้เชิงปฏิสัมพันธ์ (Interactive EdTech)',
         footerLinks: '<a href="../../index.html" style="color: inherit; text-decoration: underline;">หน้าแรก</a> • <a href="../../about.html" style="color: inherit; text-decoration: underline;">เกี่ยวกับผู้จัดทำ</a> • <a href="../../sitemap.html" style="color: inherit; text-decoration: underline;">แผนผังเว็บไซต์</a>',
         footerSub: 'พัฒนาเพื่อส่งเสริมการสืบเสาะและความเข้าใจมโนมติทางวิทยาศาสตร์และเทคโนโลยี'
@@ -1275,6 +1302,10 @@
         guideSub: "Visual reference showing how one familiar object transforms with each lens.",
         exampleBtn: "💡 Example",
         hideExampleBtn: "🔽 Hide Example",
+        readyPrompt: 'Ready! Click "Spin Challenge & SCAMPER!" below to start',
+        readyCardTitle: "Ready to Spin",
+        readyCardSub: "Waiting",
+        readyCardDesc: 'Click "Spin Challenge & SCAMPER!" or press Space to reveal',
         footerCopy: '© 2026 <a href="../../index-en.html" style="color: inherit; text-decoration: underline; font-weight: 600;" title="Back to Apisit Tongchai Portfolio">Apisit Tongchai</a> • Interactive EdTech',
         footerLinks: '<a href="../../index-en.html" style="color: inherit; text-decoration: underline;">Home</a> • <a href="../../about-en.html" style="color: inherit; text-decoration: underline;">About</a> • <a href="../../sitemap.html" style="color: inherit; text-decoration: underline;">Sitemap</a>',
         footerSub: 'Developed to promote scientific inquiry and conceptual understanding in science and technology'
@@ -1286,7 +1317,8 @@
     let currentDeck = "all";
     let isPromptLocked = false;
     let isCustomEditing = false;
-    let currentPromptObj = PROMPTS.phone[0];
+    let hasSpun = false;
+    let currentPromptObj = null;
     let currentLetters = [SCAMPER_DATA[0]];
     const expandedExamples = new Set();
     let activeSceneId = "overhead";
@@ -1549,7 +1581,7 @@
         btn.classList.add("active");
         letterCount = Number(btn.dataset.count);
         playUiClick(520);
-        spin();
+        renderPendingState();
       });
     });
 
@@ -1557,14 +1589,7 @@
     document.getElementById("deckSelect").addEventListener("change", (e) => {
       currentDeck = e.target.value;
       playUiClick(560);
-      if (currentDeck === "stem") {
-        isBriefOpen = true;
-        currentPromptObj = PROMPTS.phone[2];
-        renderPrompt();
-        if (!isPromptLocked) spin();
-        return;
-      }
-      if (!isPromptLocked) spin();
+      renderPendingState();
     });
 
     // Lock prompt
@@ -1580,7 +1605,7 @@
       isCustomEditing = !isCustomEditing;
       playUiClick(isCustomEditing ? 520 : 680);
       if (isCustomEditing) {
-        promptInput.value = lang === "th" ? currentPromptObj.th : currentPromptObj.en;
+        promptInput.value = currentPromptObj ? (lang === "th" ? currentPromptObj.th : currentPromptObj.en) : "";
         promptText.style.display = "none";
         promptInput.style.display = "block";
         promptInput.focus();
@@ -1624,6 +1649,12 @@
 
     function renderPrompt() {
       const dict = I18N[lang];
+      if (!currentPromptObj) {
+        promptText.textContent = dict.readyPrompt;
+        briefToggleBtn.hidden = true;
+        promptBrief.hidden = true;
+        return;
+      }
       promptText.textContent = lang === "th" ? currentPromptObj.th : currentPromptObj.en;
       const hasBrief = currentPromptObj && currentPromptObj.challengePack === "solo-filming";
       briefToggleBtn.hidden = !hasBrief;
@@ -1712,6 +1743,18 @@
 
     function renderCards(rolling = false, landed = false) {
       const dict = I18N[lang];
+      if (!hasSpun && !rolling) {
+        cardsGrid.className = `cards-grid count-${letterCount}`;
+        cardsGrid.innerHTML = Array.from({ length: letterCount }, () => `
+          <article class="scamper-card is-pending">
+            <div class="letter-badge">?</div>
+            <div class="card-title">${dict.readyCardTitle}</div>
+            <div class="card-en">${dict.readyCardSub}</div>
+            <div class="card-question">${dict.readyCardDesc}</div>
+          </article>
+        `).join("");
+        return;
+      }
       cardsGrid.className = `cards-grid count-${currentLetters.length}`;
       cardsGrid.innerHTML = currentLetters
         .map((item) => {
@@ -1796,15 +1839,31 @@
       if (e.target === guideModal) closeGuideModal();
     });
 
+    const spinBtn = document.getElementById("spinBtn");
+    function renderPendingState() {
+      hasSpun = false;
+      expandedExamples.clear();
+      isBriefOpen = false;
+      if (!isPromptLocked) {
+        currentPromptObj = null;
+      }
+      renderPrompt();
+      renderCards(false, false);
+      spinBtn.classList.add("is-ready");
+    }
+
     let spinLock = false;
     function spin(silent = false) {
       if (spinLock) return;
+      hasSpun = true;
+      spinBtn.classList.remove("is-ready");
       expandedExamples.clear();
       if (silent) {
         currentLetters = pickDistinctLetters(letterCount);
         if (!isPromptLocked) {
           const pool = getDeckPool();
           currentPromptObj = pool[Math.floor(Math.random() * pool.length)];
+          if (currentDeck === "stem") isBriefOpen = true;
         }
         renderPrompt();
         renderCards(false, false);
@@ -1825,6 +1884,10 @@
         ticks++;
         if (ticks >= totalTicks) {
           clearInterval(interval);
+          if (!isPromptLocked && currentDeck === "stem") {
+            isBriefOpen = true;
+            renderPrompt();
+          }
           renderCards(false, true);
           playReveal();
           spinLock = false;
@@ -1832,7 +1895,7 @@
       }, 65);
     }
 
-    document.getElementById("spinBtn").addEventListener("click", () => spin(false));
+    spinBtn.addEventListener("click", () => spin(false));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !guideModal.hidden) {
         closeGuideModal();
@@ -1902,7 +1965,7 @@
     // Init
     applyLanguage();
     updateTimerUI();
-    spin(true);
+    renderPendingState();
   </script>
 </body>
 </html>
