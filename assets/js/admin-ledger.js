@@ -14,6 +14,10 @@
     const fileName = document.getElementById('fileNameDisplay');
     let records = [];
     let receipt = null;
+    let currentView = 'ledger';
+    let overviewPreset = 'thisYear';
+    let monthlyChartInstance = null;
+    const FUEL_CATEGORIES = new Set(['น้ำมัน', 'แก๊ส LPG']);
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>'"]/g, char => ({
@@ -207,7 +211,9 @@
     function renderHistory() {
         const visible = filteredRecords();
         historyEmpty.classList.toggle('hidden', visible.length !== 0);
-        renderCategoryChart(visible);
+        if (!document.getElementById('overviewView')) {
+            renderCategoryChart(visible);
+        }
 
         const totalItems = visible.length;
         const effectiveSize = pageSize === 'all' ? totalItems : Number(pageSize);
@@ -251,15 +257,247 @@
         renderPagination(totalItems, totalPages, startIndex, paginated.length);
     }
 
+    function formatMonthLabel(ym) {
+        if (!ym) return '—';
+        const [y, m] = ym.split('-').map(Number);
+        if (!y || !m) return ym;
+        return new Date(y, m - 1, 1).toLocaleDateString('th-TH', { month: 'short', year: 'numeric' });
+    }
+
+    function computeMonthlyStats(list) {
+        const map = {};
+        list.filter(r => r.entryType !== 'income').forEach(r => {
+            const ym = recordMonth(r);
+            if (!ym) return;
+            if (!map[ym]) {
+                map[ym] = { month: ym, count: 0, fuel: 0, other: 0, total: 0, liters: 0, odometers: [] };
+            }
+            const amt = Number(r.amount || 0);
+            const item = map[ym];
+            item.count += 1;
+            item.total += amt;
+            if (FUEL_CATEGORIES.has(r.category)) {
+                item.fuel += amt;
+            } else {
+                item.other += amt;
+            }
+            const liters = Number(r.liters || 0);
+            if (liters > 0) item.liters += liters;
+            const odo = Number(r.odometer || 0);
+            if (odo > 0) item.odometers.push(odo);
+        });
+
+        return Object.values(map).map(item => {
+            const distance = item.odometers.length >= 2
+                ? Math.max(...item.odometers) - Math.min(...item.odometers)
+                : null;
+            const costPerKm = distance && distance > 0 ? item.total / distance : null;
+            return { ...item, distance, costPerKm };
+        });
+    }
+
+    function getOverviewRecords() {
+        const now = new Date();
+        const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const lastMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+        const yearFilter = document.getElementById('overviewYearFilter');
+        const selectedYear = yearFilter ? yearFilter.value : 'all';
+
+        return records.filter(r => {
+            const ym = recordMonth(r);
+            if (!ym) return false;
+            if (overviewPreset === 'thisMonth') return ym === thisMonth;
+            if (overviewPreset === 'lastMonth') return ym === lastMonth;
+            if (overviewPreset === 'thisYear') return ym.startsWith(`${now.getFullYear()}-`);
+            if (selectedYear !== 'all') return ym.startsWith(`${selectedYear}-`);
+            return true;
+        });
+    }
+
+    function syncYearOptions() {
+        const yearFilter = document.getElementById('overviewYearFilter');
+        if (!yearFilter) return;
+        const prevValue = yearFilter.value;
+        const years = [...new Set(records.map(r => recordMonth(r).slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        yearFilter.innerHTML = '<option value="all">ทุกปี</option>' +
+            years.map(y => `<option value="${escapeHtml(y)}">ปี ${escapeHtml(y)}</option>`).join('');
+        if (prevValue && years.includes(prevValue)) {
+            yearFilter.value = prevValue;
+        }
+    }
+
+    function updateOverviewPresetUI() {
+        document.querySelectorAll('[data-ov-preset]').forEach(btn => {
+            const active = btn.dataset.ovPreset === overviewPreset;
+            btn.className = active
+                ? 'px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition'
+                : 'px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition';
+        });
+    }
+
+    function renderMonthlyTrendChart(monthlyAsc) {
+        const canvas = document.getElementById('monthlyTrendChart');
+        const noData = document.getElementById('noMonthlyChartData');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        if (monthlyAsc.length === 0) {
+            canvas.classList.add('hidden');
+            if (noData) noData.classList.remove('hidden');
+            if (monthlyChartInstance) {
+                monthlyChartInstance.destroy();
+                monthlyChartInstance = null;
+            }
+            return;
+        }
+
+        canvas.classList.remove('hidden');
+        if (noData) noData.classList.add('hidden');
+        if (monthlyChartInstance) monthlyChartInstance.destroy();
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const tickColor = isDark ? '#94a3b8' : '#64748b';
+        const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+
+        monthlyChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: monthlyAsc.map(m => formatMonthLabel(m.month)),
+                datasets: [
+                    {
+                        label: 'เชื้อเพลิง',
+                        data: monthlyAsc.map(m => m.fuel),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'ซ่อม/ภาษี/อื่น ๆ',
+                        data: monthlyAsc.map(m => m.other),
+                        backgroundColor: '#f59e0b',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, ticks: { color: tickColor }, grid: { display: false } },
+                    y: {
+                        stacked: true,
+                        ticks: {
+                            color: tickColor,
+                            callback: val => `฿${Number(val).toLocaleString('th-TH')}`
+                        },
+                        grid: { color: gridColor }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12 } }
+                }
+            }
+        });
+    }
+
+    function renderOverview() {
+        const overviewView = document.getElementById('overviewView');
+        if (!overviewView) return;
+
+        syncYearOptions();
+        updateOverviewPresetUI();
+
+        const scoped = getOverviewRecords().filter(r => r.entryType !== 'income');
+        const monthlyAsc = computeMonthlyStats(scoped).sort((a, b) => a.month.localeCompare(b.month));
+        const monthlyDesc = [...monthlyAsc].reverse();
+
+        const totalAmount = scoped.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+        const monthCount = monthlyAsc.length || 1;
+        const avgMonthly = scoped.length ? totalAmount / monthCount : 0;
+
+        const allOdos = scoped.map(r => Number(r.odometer || 0)).filter(v => v > 0);
+        const totalDist = allOdos.length >= 2 ? Math.max(...allOdos) - Math.min(...allOdos) : null;
+        const costPerKm = totalDist && totalDist > 0 ? totalAmount / totalDist : null;
+
+        const fuelRecords = scoped.filter(r => FUEL_CATEGORIES.has(r.category));
+        const totalLiters = fuelRecords.reduce((sum, r) => sum + Number(r.liters || 0), 0);
+        const fuelCostWithLiters = fuelRecords.filter(r => Number(r.liters || 0) > 0).reduce((sum, r) => sum + Number(r.amount || 0), 0);
+        const avgPricePerLiter = totalLiters > 0 ? fuelCostWithLiters / totalLiters : null;
+
+        document.getElementById('ovTotalAmount').textContent = money(totalAmount);
+        document.getElementById('ovTotalSub').textContent = `${scoped.length} รายการ · ${monthlyAsc.length} เดือน`;
+        document.getElementById('ovMonthlyAvg').textContent = money(avgMonthly);
+        document.getElementById('ovMonthlyAvgSub').textContent = scoped.length ? `เฉลี่ยจาก ${monthlyAsc.length} เดือนที่มีข้อมูล` : 'ยังไม่มีข้อมูล';
+
+        document.getElementById('ovDistanceAndCostPerKm').textContent = totalDist !== null
+            ? `${totalDist.toLocaleString('th-TH')} km`
+            : '—';
+        document.getElementById('ovDistanceSub').textContent = costPerKm !== null
+            ? `เฉลี่ย ${costPerKm.toFixed(2)} บาท/กม.`
+            : 'ต้องมีเลขไมล์อย่างน้อย 2 ครั้ง';
+
+        document.getElementById('ovFuelSummary').textContent = totalLiters > 0
+            ? `${totalLiters.toLocaleString('th-TH', { maximumFractionDigits: 1 })} L`
+            : '—';
+        document.getElementById('ovFuelSub').textContent = avgPricePerLiter !== null
+            ? `เฉลี่ย ${avgPricePerLiter.toFixed(2)} บาท/ลิตร`
+            : 'ไม่มีข้อมูลจำนวนลิตร';
+
+        const tbody = document.getElementById('monthlySummaryBody');
+        const emptyTable = document.getElementById('monthlyTableEmpty');
+        if (tbody) {
+            emptyTable?.classList.toggle('hidden', monthlyDesc.length !== 0);
+            tbody.innerHTML = monthlyDesc.map(m => `
+                <tr data-jump-month="${escapeHtml(m.month)}" class="hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors">
+                    <td class="py-2.5 pr-3 font-semibold text-brand-600 dark:text-brand-400">${escapeHtml(formatMonthLabel(m.month))}</td>
+                    <td class="py-2.5 px-3 text-right text-slate-500">${m.count}</td>
+                    <td class="py-2.5 px-3 text-right">${money(m.fuel)}</td>
+                    <td class="py-2.5 px-3 text-right">${money(m.other)}</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-slate-900 dark:text-white">${money(m.total)}</td>
+                    <td class="py-2.5 px-3 text-right text-slate-600 dark:text-slate-300">${m.distance !== null ? `${m.distance.toLocaleString('th-TH')} km` : '—'}</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-600 dark:text-slate-300">${m.costPerKm !== null ? m.costPerKm.toFixed(2) : '—'}</td>
+                </tr>`).join('');
+        }
+
+        if (currentView === 'overview') {
+            renderMonthlyTrendChart(monthlyAsc);
+            renderCategoryChart(scoped);
+        }
+    }
+
+    function switchView(viewName) {
+        const ledgerView = document.getElementById('ledgerView');
+        const overviewView = document.getElementById('overviewView');
+        const tabLedger = document.getElementById('tabBtnLedger');
+        const tabOverview = document.getElementById('tabBtnOverview');
+        if (!ledgerView || !overviewView || !tabLedger || !tabOverview) return;
+
+        currentView = viewName;
+        const isOverview = viewName === 'overview';
+        ledgerView.classList.toggle('hidden', isOverview);
+        overviewView.classList.toggle('hidden', !isOverview);
+
+        tabLedger.setAttribute('aria-selected', String(!isOverview));
+        tabOverview.setAttribute('aria-selected', String(isOverview));
+        const activeClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition';
+        const inactiveClass = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+        tabLedger.className = isOverview ? inactiveClass : activeClass;
+        tabOverview.className = isOverview ? activeClass : inactiveClass;
+
+        if (isOverview) {
+            renderOverview();
+        }
+    }
+
     async function loadRecords() {
         historyList.innerHTML = '<p class="text-sm text-slate-500 text-center py-8">กำลังโหลดข้อมูล...</p>';
         try {
             const result = await AdminAPI.request('listExpenses', {
-                token: AdminAPI.token(), expenseType: config.expenseType, limit: 250
+                token: AdminAPI.token(), expenseType: config.expenseType, limit: 1000
             });
             records = result.records || [];
             renderSummary();
             renderHistory();
+            renderOverview();
         } catch (error) {
             showStatus(error.message, 'error');
             historyList.innerHTML = '';
@@ -337,6 +575,7 @@
             records = records.filter(record => record.id !== button.dataset.deleteId);
             renderSummary();
             renderHistory();
+            renderOverview();
         } catch (error) {
             showStatus(error.message, 'error');
             button.disabled = false;
@@ -370,10 +609,37 @@
         currentPage = 1;
         renderHistory();
     }));
+    document.getElementById('tabBtnLedger')?.addEventListener('click', () => switchView('ledger'));
+    document.getElementById('tabBtnOverview')?.addEventListener('click', () => switchView('overview'));
+    document.querySelectorAll('[data-ov-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            overviewPreset = btn.dataset.ovPreset;
+            const yearFilter = document.getElementById('overviewYearFilter');
+            if (yearFilter) {
+                yearFilter.value = overviewPreset === 'thisYear' ? String(new Date().getFullYear()) : 'all';
+            }
+            renderOverview();
+        });
+    });
+    document.getElementById('overviewYearFilter')?.addEventListener('change', event => {
+        const val = event.target.value;
+        overviewPreset = val === String(new Date().getFullYear()) ? 'thisYear' : (val === 'all' ? 'all' : 'year');
+        renderOverview();
+    });
+    document.getElementById('monthlySummaryBody')?.addEventListener('click', event => {
+        const row = event.target.closest('[data-jump-month]');
+        if (!row) return;
+        monthFilter.value = row.dataset.jumpMonth;
+        currentPage = 1;
+        switchView('ledger');
+        renderHistory();
+    });
+
     document.getElementById('logoutBtn').addEventListener('click', () => AdminAPI.logout());
     document.getElementById('theme-toggle').addEventListener('click', () => {
         document.documentElement.classList.toggle('dark');
         localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        if (currentView === 'overview') renderOverview();
     });
 
     (async function init() {

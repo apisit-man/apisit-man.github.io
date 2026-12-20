@@ -7,6 +7,7 @@
     <meta name="referrer" content="no-referrer">
     <title>ค่าใช้จ่ายรถยนต์ | Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',900:'#1e3a8a' , 950: '#2e1065' } } } } };
         if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
@@ -23,7 +24,19 @@
     <div id="pageLoading" class="min-h-[60vh] flex items-center justify-center text-slate-500">กำลังตรวจสอบสิทธิ์...</div>
 
     <main id="pageContent" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8">
-        <section class="mb-6"><p class="text-brand-600 dark:text-brand-400 text-xs font-bold tracking-wider">VEHICLE LEDGER</p><h1 class="text-2xl md:text-3xl font-bold mt-1">บันทึกค่าใช้จ่ายรถยนต์</h1><p class="text-slate-500 dark:text-slate-400 text-sm mt-1.5">เก็บประวัติค่าใช้รถ เลขไมล์ น้ำมัน และการบำรุงรักษาไว้ในที่เดียว</p></section>
+        <section class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <p class="text-brand-600 dark:text-brand-400 text-xs font-bold tracking-wider">VEHICLE LEDGER</p>
+                <h1 class="text-2xl md:text-3xl font-bold mt-1">บันทึกค่าใช้จ่ายรถยนต์</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1.5">เก็บประวัติค่าใช้รถ เลขไมล์ น้ำมัน และการบำรุงรักษาไว้ในที่เดียว</p>
+            </div>
+            <div class="inline-flex p-1 rounded-2xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 self-start sm:self-auto" role="tablist" aria-label="มุมมองค่าใช้จ่ายรถยนต์">
+                <button id="tabBtnLedger" type="button" role="tab" aria-selected="true" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition">📝 บันทึก &amp; ประวัติ</button>
+                <button id="tabBtnOverview" type="button" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">📊 สรุปภาพรวม &amp; รายเดือน</button>
+            </div>
+        </section>
+
+        <div id="ledgerView">
 
         <section class="grid sm:grid-cols-3 gap-3.5 mb-6">
             <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"><p class="text-xs sm:text-sm text-slate-500">ค่าใช้จ่ายเดือนนี้</p><strong id="summaryPrimary" class="block text-xl sm:text-2xl mt-1.5 text-rose-600 dark:text-rose-400">฿0</strong></article>
@@ -85,6 +98,101 @@
                         <button id="nextPageBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition font-medium">ถัดไป ▶</button>
                     </div>
                 </div>
+            </section>
+        </div>
+        </div>
+
+        <div id="overviewView" class="hidden space-y-6">
+            <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold flex items-center gap-2"><span>📊</span> <span>สรุปภาพรวม &amp; ผลรายเดือน</span></h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">วิเคราะห์แนวโน้มรายเดือน สัดส่วนหมวดหมู่ ระยะทางวิ่ง และอัตราสิ้นเปลือง</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+                        <button type="button" data-ov-preset="thisMonth" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">เดือนนี้</button>
+                        <button type="button" data-ov-preset="lastMonth" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">เดือนที่แล้ว</button>
+                        <button type="button" data-ov-preset="thisYear" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition">ปีนี้</button>
+                        <button type="button" data-ov-preset="all" class="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">ทั้งหมด</button>
+                    </div>
+                    <select id="overviewYearFilter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                        <option value="all">ทุกปี</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <p class="text-xs text-slate-500">ยอดรวมช่วงที่เลือก</p>
+                    <strong id="ovTotalAmount" class="block text-xl sm:text-2xl mt-1.5 text-rose-600 dark:text-rose-400">฿0</strong>
+                    <p id="ovTotalSub" class="text-[11px] text-slate-400 mt-1">0 รายการ</p>
+                </article>
+                <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <p class="text-xs text-slate-500">เฉลี่ยต่อเดือน</p>
+                    <strong id="ovMonthlyAvg" class="block text-xl sm:text-2xl mt-1.5 text-brand-600 dark:text-brand-400">฿0</strong>
+                    <p id="ovMonthlyAvgSub" class="text-[11px] text-slate-400 mt-1">คำนวณจากเดือนที่มีรายการ</p>
+                </article>
+                <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <p class="text-xs text-slate-500">ระยะทางวิ่ง &amp; ต้นทุน/กม.</p>
+                    <strong id="ovDistanceAndCostPerKm" class="block text-xl sm:text-2xl mt-1.5 text-emerald-600 dark:text-emerald-400">—</strong>
+                    <p id="ovDistanceSub" class="text-[11px] text-slate-400 mt-1">อ้างอิงจากเลขไมล์ที่บันทึก</p>
+                </article>
+                <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <p class="text-xs text-slate-500">เชื้อเพลิงรวม (ลิตร)</p>
+                    <strong id="ovFuelSummary" class="block text-xl sm:text-2xl mt-1.5 text-amber-600 dark:text-amber-400">—</strong>
+                    <p id="ovFuelSub" class="text-[11px] text-slate-400 mt-1">ราคาเฉลี่ยต่อลิตร</p>
+                </article>
+            </section>
+
+            <section class="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6">
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-bold flex items-center gap-2"><span>📈</span> <span>แนวโน้มค่าใช้จ่ายรายเดือน</span></h3>
+                        <span class="text-[11px] text-slate-400">เชื้อเพลิง vs อื่น ๆ</span>
+                    </div>
+                    <div class="relative h-64 flex items-center justify-center">
+                        <canvas id="monthlyTrendChart"></canvas>
+                        <p id="noMonthlyChartData" class="hidden text-sm text-slate-400">ไม่มีข้อมูลสำหรับแสดงกราฟรายเดือน</p>
+                    </div>
+                </article>
+                <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-bold flex items-center gap-2"><span>🥧</span> <span>สัดส่วนตามหมวดหมู่</span></h3>
+                        <span class="text-[11px] text-slate-400">ช่วงที่เลือก</span>
+                    </div>
+                    <div class="relative h-64 flex items-center justify-center">
+                        <div class="w-full max-w-[240px] h-full flex items-center justify-center">
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                        <p id="noChartData" class="hidden text-sm text-slate-400">ไม่มีข้อมูลสำหรับแสดงกราฟ</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold">ตารางสรุปผลรายเดือน</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">คลิกที่แถวของเดือนใด ๆ เพื่อเปิดดูรายการละเอียดในแท็บประวัติ</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th class="py-2.5 pr-3 font-semibold">เดือน</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">รายการ</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">เชื้อเพลิง</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">ซ่อม/ภาษี/อื่น ๆ</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">รวมทั้งหมด</th>
+                                <th class="py-2.5 px-3 font-semibold text-right">ระยะทาง</th>
+                                <th class="py-2.5 pl-3 font-semibold text-right">บาท/กม.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlySummaryBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+                    </table>
+                </div>
+                <p id="monthlyTableEmpty" class="hidden text-center py-8 text-sm text-slate-400">ไม่พบข้อมูลรายเดือนในช่วงที่เลือก</p>
             </section>
         </div>
     </main>
