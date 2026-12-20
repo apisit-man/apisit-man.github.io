@@ -2,7 +2,7 @@
    BANGKOK ROAD WATCH - APPLICATION LOGIC (ENGLISH)
    Vanilla JavaScript - Zero external dependencies, pure DOM & Leaflet
    OpenStreetMap & Esri World Imagery (100% Free, Zero API Keys, No Watermarks)
-   Author: Dr. Apisit Tongchai
+   Author: Apisit Tongchai
    ========================================================================== */
 
 (() => {

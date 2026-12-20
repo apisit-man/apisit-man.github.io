@@ -1,6 +1,6 @@
 /**
  * audio.js - Procedural Web Audio API Sound Synthesizer for Roller Coaster
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * 
  * Synthesizes:
  * 1. Ratchet Lift Hill Chain (คลิก-แก็ก-แก็ก)

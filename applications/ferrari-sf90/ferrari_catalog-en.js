@@ -1,7 +1,7 @@
 /**
  * ==========================================================================
  * Ferrari 10 Iconic Models Catalog & Engineering Specifications
- * Developed for Dr. Apisit Tongchai's STEM Education Portfolio
+ * Developed for Apisit Tongchai's STEM Education Portfolio
  * ==========================================================================
  */
 

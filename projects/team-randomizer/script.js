@@ -6,7 +6,7 @@
   // Bilingual Localization Dictionary (i18n)
   const translations = {
     th: {
-      docTitle: "Team Spotlight | สุ่มลำดับทีมนำเสนอสำหรับชั้นเรียน — ดร.อภิสิทธิ์ ธงไชย",
+      docTitle: "Team Spotlight | สุ่มลำดับทีมนำเสนอสำหรับชั้นเรียน — อภิสิทธิ์ ธงไชย",
       nav: {
         home: "หน้าแรก",
         library: "คลังสื่อนวัตกรรม"
@@ -133,7 +133,7 @@
       }
     },
     en: {
-      docTitle: "Team Spotlight | Classroom Presentation Order Randomizer — Dr. Apisit Tongchai",
+      docTitle: "Team Spotlight | Classroom Presentation Order Randomizer — Apisit Tongchai",
       nav: {
         home: "Home",
         library: "Innovations"

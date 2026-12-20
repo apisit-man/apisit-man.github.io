@@ -1,6 +1,6 @@
 /**
  * physics.js - Roller Coaster Energy Tycoon Physics Engine
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * 
  * Implements:
  * 1. Catmull-Rom Track Spline Arc-Length Parameterization

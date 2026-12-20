@@ -1,6 +1,6 @@
 /**
  * MazeEngine - Core procedural maze generation and pathfinding engine
- * Developed for Dr. Apisit Tongchai's Personal Learning Platform (apisit-man.github.io)
+ * Developed for Apisit Tongchai's Personal Learning Platform (apisit-man.github.io)
  * Supports multiple topological masks, directional biases, and BFS shortest-path solving.
  */
 (function (root, factory) {

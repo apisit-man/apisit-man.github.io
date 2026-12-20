@@ -2,7 +2,7 @@
  * ==========================================================================
  * Ferrari SF90 Stradale 3D Showcase - Application Logic
  * Powered by Three.js & Web Audio API
- * Developed for Dr. Apisit Tongchai's Educational Portfolio
+ * Developed for Apisit Tongchai's Educational Portfolio
  * ==========================================================================
  */
 
@@ -3579,7 +3579,7 @@ function switchFerrariModel(modelId) {
   }
 
   // Dynamic Browser Tab Title Reflecting Selected Ferrari Model
-  document.title = `${model.name} (${model.year}) | Ferrari 10 Iconic Models 3D Showcase - Dr. Apisit Tongchai`;
+  document.title = `${model.name} (${model.year}) | Ferrari 10 Iconic Models 3D Showcase - Apisit Tongchai`;
 
   audio.playUiClick(1200);
   console.log(`Switching Ferrari Model to: ${model.name} (${model.year})...`);

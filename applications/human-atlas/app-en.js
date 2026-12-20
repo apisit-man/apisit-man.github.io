@@ -2568,7 +2568,7 @@ function loadModelPreset(presetKey) {
     // Default: full-body-skeleton (Britannica Standard 206 Bones)
     glbPath = './models/skeletal_male.glb';
     presetTitle = 'STANDARD 206 BONES OF HUMAN SKELETON (BRITANNICA)';
-    modelSub = '206 Standard Bones (80 Axial + 126 Appendicular) · Biology & Medical Learning Media by Dr. Apisit Tongchai';
+    modelSub = '206 Standard Bones (80 Axial + 126 Appendicular) · Biology & Medical Learning Media by Apisit Tongchai';
     targetCam = [0, 0.95, 2.7];
     targetLook = [0, 0.92, 0];
   }

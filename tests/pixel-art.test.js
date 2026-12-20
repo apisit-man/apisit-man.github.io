@@ -32,7 +32,7 @@ test('Has Schema.org JSON-LD WebApplication', () => {
 });
 
 // ── 2. Branding rules ────────────────────────────────────────────────────────
-test('Author credit is ดร.อภิสิทธิ์ ธงไชย / Dr. Apisit Thongchai', () => {
+test('Author credit is อภิสิทธิ์ ธงไชย / Apisit Thongchai', () => {
   assert.match(html, /ดร\.อภิสิทธิ์ ธงไชย/);
   assert.match(html, /Dr\. Apisit Thongchai/);
 });

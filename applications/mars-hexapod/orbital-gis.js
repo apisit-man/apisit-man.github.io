@@ -1,7 +1,7 @@
 /**
  * Orbital Reconnaissance GIS (MRO / HiRISE) & Topographic Transect Engine
  * Inspired by GeoLibre / OpenGeos Cloud-Native Planetary GIS Architecture
- * Developed by Dr. Apisit Tongchai - Mars Hexapod Engineering
+ * Developed by Apisit Tongchai - Mars Hexapod Engineering
  * 
  * Provides:
  * 1. Multi-Layer Orbital GIS Raster Visualization (True-Color RGB, DEM Hypsometric Tint, Slope Hazard, Paleochannels, CRISM)
@@ -891,7 +891,7 @@ export class OrbitalGIS {
         theater: 'Mars Chryse Planitia Lowlands',
         totalPoints: trajectoryCoords.length,
         exportTimestamp: new Date().toISOString(),
-        institutionCredit: 'Dr. Apisit Tongchai - Independent STEM Educational Project'
+        institutionCredit: 'Apisit Tongchai - Independent STEM Educational Project'
       }
     });
 

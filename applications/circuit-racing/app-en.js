@@ -2,7 +2,7 @@
  * ==========================================================================
  * Professional Circuit Racing - Main Application Controller
  * Powered by Three.js & Web Audio API
- * Developed for Dr. Apisit Tongchai's Educational Portfolio
+ * Developed for Apisit Tongchai's Educational Portfolio
  * ==========================================================================
  */
 
@@ -89,7 +89,7 @@ class GrandPrixGame {
     
     // Player Configuration (from Lobby)
     this.playerConfig = {
-      driverName: 'Dr. Apisit',
+      driverName: 'Apisit',
       nationality: '🇹🇭',
       modelId: 'sf90_gt',
       trackId: 'monza',

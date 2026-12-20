@@ -1,6 +1,6 @@
 /**
  * socratic-ai.js - Socratic AI Physics Tutor using Google AI Studio (Gemini API)
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * Implements Posner's Conceptual Change & Socratic Scaffolding (edtech-socratic-ai)
  */
 

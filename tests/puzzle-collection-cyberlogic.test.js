@@ -8,7 +8,7 @@ const html = fs.readFileSync(htmlPath, "utf8");
 
 test("Cyber Logic Platform: HTML structure, SEO, and Author Branding", () => {
   assert.ok(html.includes("CYBER LOGIC"), "Should contain title CYBER LOGIC");
-  assert.ok(html.includes("ดร.อภิสิทธิ์ ธงไชย"), "Should contain author credit ดร.อภิสิทธิ์ ธงไชย");
+  assert.ok(html.includes("อภิสิทธิ์ ธงไชย"), "Should contain author credit อภิสิทธิ์ ธงไชย");
   assert.ok(!html.includes("สสวท"), "Must not contain forbidden keyword 'สสวท'");
   assert.ok(!html.includes("IPST"), "Must not contain forbidden keyword 'IPST'");
   assert.ok(html.includes('schema.org'), "Should include Schema.org JSON-LD");

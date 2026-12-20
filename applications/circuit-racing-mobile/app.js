@@ -3,7 +3,7 @@
  * Ferrari Circuit Racing 3D - Mobile Edition
  * Main Application Controller (Optimized for Mobile Viewports & Touch Driving)
  * Powered by Three.js & Web Audio API
- * Developed for Dr. Apisit Tongchai's Educational Portfolio
+ * Developed for Apisit Tongchai's Educational Portfolio
  * ==========================================================================
  */
 
@@ -90,7 +90,7 @@ class GrandPrixMobileGame {
     
     // Player Configuration (from Lobby)
     this.playerConfig = {
-      driverName: 'Dr. Apisit',
+      driverName: 'Apisit',
       nationality: '🇹🇭',
       modelId: 'sf90_gt',
       trackId: 'monza',

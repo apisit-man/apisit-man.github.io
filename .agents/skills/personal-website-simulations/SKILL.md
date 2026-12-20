@@ -2,7 +2,7 @@
 name: personal-website-simulations
 description: |
   Standard design system, visual identity, layout architecture, and physics visualization guidelines for
-  Dr. Apisit Tongchai's personal website and portfolio (apisit-man.github.io).
+  Apisit Tongchai's personal website and portfolio (apisit-man.github.io).
   Activate this skill whenever:
   - Creating, developing, refining, or designing new web applications, interactive simulations, STEM tools, or 2D/3D games for the user's personal website.
   - The user asks to "match with my personal web/site/portfolio", "add to my personal website", or mentions apisit-man.github.io.
@@ -12,7 +12,7 @@ description: |
 
 # Personal Website Simulation & Web App Skill (apisit-man.github.io)
 
-คู่มือและมาตรฐานการออกแบบ สร้าง และปรับแต่งเว็บแอปพลิเคชัน สื่อการเรียนรู้จำลองเชิงโต้ตอบ (Interactive Simulations) และเกม 3D สำหรับ **เว็บไซต์ส่วนตัวและพอร์ตโฟลิโอ ดร.อภิสิทธิ์ ธงไชย (apisit-man.github.io)**
+คู่มือและมาตรฐานการออกแบบ สร้าง และปรับแต่งเว็บแอปพลิเคชัน สื่อการเรียนรู้จำลองเชิงโต้ตอบ (Interactive Simulations) และเกม 3D สำหรับ **เว็บไซต์ส่วนตัวและพอร์ตโฟลิโอ อภิสิทธิ์ ธงไชย (apisit-man.github.io)**
 
 ---
 
@@ -20,9 +20,9 @@ description: |
 
 > [!IMPORTANT]
 > **การปฏิบัติตาม `.geminirules` อย่างเคร่งครัด 100%:**
-> 1. เว็บไซต์นี้เป็น **พอร์ตโฟลิโอและห้องทดลองวิจัยอิสระส่วนตัว** ของ **ดร.อภิสิทธิ์ ธงไชย (Dr. Apisit Tongchai)**
+> 1. เว็บไซต์นี้เป็น **พอร์ตโฟลิโอและห้องทดลองวิจัยอิสระส่วนตัว** ของ **อภิสิทธิ์ ธงไชย (Apisit Tongchai)**
 > 2. **ห้ามใส่ตราสัญลักษณ์ ข้อความ หรือแอบอ้าง** ว่าเป็นผลงานหรือสื่อทางการขององค์กร/สถาบันใดๆ เช่น "สสวท.", "IPST" หรือหน่วยงานต้นสังกัด
-> 3. ตำแหน่งทางการที่ใช้ระบุตัวตน: `"ดร.อภิสิทธิ์ ธงไชย"`, `"นักวิจัยและนักการศึกษา"`, หรือ `"Independent Educator & Researcher"`
+> 3. ตำแหน่งทางการที่ใช้ระบุตัวตน: `"อภิสิทธิ์ ธงไชย"`, `"นักวิจัยและนักการศึกษา"`, หรือ `"Independent Educator & Researcher"`
 
 ---
 
@@ -104,7 +104,7 @@ function toggleTheme() {
    - ใช้รูปแบบ **2-Step Breadcrumb Pill** เดียวกันทุกหน้าแอปพลิเคชัน/เกม เรียงจาก **ใหญ่ → ย่อย**: `🏠 หน้าแรก / {ไอคอน + ชื่อหมวดหมู่}` (`../../index.html` → `../../category-*.html`) และเวอร์ชันภาษาอังกฤษ `🏠 Home / {Icon + Category}` (`../../index-en.html` → `../../category-*-en.html`)
    - ไม่ต้องใส่ขั้นที่ 3 (ชื่อแอป) ใน Breadcrumb เพื่อไม่ให้ยาวเกินบนมือถือและซ้ำกับหัวข้อใน Hero
    - หมวดหมู่มาตรฐานทั้ง 6 หมวด: `🛠️ เครื่องมือช่วยสอน` (`category-tools`), `🔬 แบบจำลองวิทย์` (`category-science`), `🎮 เกมการศึกษา` (`category-games`), `🗺️ แผนที่และภูมิศาสตร์` (`category-gis`), `🤖 AI และข้อมูล` (`category-ai`), `🧩 ตรรกะและโค้ดดิง` (`category-logic`)
-   - **ห้ามใส่ชื่อผู้จัดทำหรือตำแหน่ง (`ดร.อภิสิทธิ์ ธงไชย · นักวิจัยและนักการศึกษา`) ในส่วนหัว (Header / Topbar) ของแอปพลิเคชันหรือเกมเด็ดขาด** เพื่อไม่ให้ดูโอ้อวดหรือรกสายตา (ให้แสดงเครดิตผู้จัดทำเฉพาะในส่วนท้ายหน้า `Footer` และ `<meta>` / Schema.org เท่านั้น)
+   - **ห้ามใส่ชื่อผู้จัดทำหรือตำแหน่ง (`อภิสิทธิ์ ธงไชย · นักวิจัยและนักการศึกษา`) ในส่วนหัว (Header / Topbar) ของแอปพลิเคชันหรือเกมเด็ดขาด** เพื่อไม่ให้ดูโอ้อวดหรือรกสายตา (ให้แสดงเครดิตผู้จัดทำเฉพาะในส่วนท้ายหน้า `Footer` และ `<meta>` / Schema.org เท่านั้น)
    - ปุ่มสลับโหมดมุมมอง (เช่น 2D / 3D) และปุ่มสลับธีม Dark/Light (Sun/Moon icon) / ภาษา (`TH/EN`) วางด้านขวาของ Header
 2. **Breadcrumb & Hero Section:** 
    - เส้นทางนำทาง `หน้าแรก / แบบจำลองวิทย์ / [ชื่อแอป]`
@@ -129,7 +129,7 @@ function toggleTheme() {
 >    - จัดเตรียมปุ่ม `🖥️ โหมดพอดีจอ` / `🔍 โหมดขยายภาพ` เพื่อให้ผู้ใช้สามารถเลือกดูภาพขนาดเต็ม (Expanded View) ที่เลื่อนจอได้ หากต้องการส่องดูรายละเอียดเล็กๆ เพิ่มเติม
 > 4. **ตำแหน่งส่วนท้ายเว็บและเครดิตผู้จัดทำ (Global Centered Footer Placement Rule):**
 >    - **ห้ามใส่ข้อความลิขสิทธิ์/เครดิตผู้จัดทำ (Footer) ไว้ในการ์ดด้านข้าง (Sidebar Panel / Dashboard Card) เด็ดขาด** เพราะจะทำให้แผงควบคุมดูอึดอัด ปุ่มคำสั่งถูกบีบ และขัดแย้งกับแบบแผนของทั้งเว็บไซต์
->    - **ต้องวาง `<footer class="site-footer">` ไว้ด้านนอกแผงควบคุมหลัก (`</main>`) บริเวณตรงกลางล่างสุดของหน้าเพจเสมอ** โดยให้ข้อความจัดกึ่งกลางแนวนอน (`text-align: center; margin: 0 auto;`) คล้ายกับหน้าอื่นๆ ของเว็บไซต์ ดร.อภิสิทธิ์ ทั้งหมด
+>    - **ต้องวาง `<footer class="site-footer">` ไว้ด้านนอกแผงควบคุมหลัก (`</main>`) บริเวณตรงกลางล่างสุดของหน้าเพจเสมอ** โดยให้ข้อความจัดกึ่งกลางแนวนอน (`text-align: center; margin: 0 auto;`) คล้ายกับหน้าอื่นๆ ของเว็บไซต์ อภิสิทธิ์ ทั้งหมด
 
 ### 3.2 เมนูบทเรียนและการนำทางแบบหลายแถวคงที่ (Fixed Multi-Row Lesson Navigation vs Horizontal Sliders)
 
@@ -144,7 +144,7 @@ function toggleTheme() {
 ทุกเกมและการจำลองเชิงโต้ตอบในโฟลเดอร์ `projects/` และ `learning games/` ต้องปฏิบัติตามมาตรฐานปุ่มบนแถบนำทางดังนี้:
 
 1. **ปุ่มย้อนกลับหน้าหลัก (Home Navigation Link):**
-   - ต้องใช้ข้อความระบุการกระทำชัดเจนว่า **"กลับหน้าหลัก"** หรือ **"หน้าหลัก"** (ห้ามใส่ชื่อผู้จัดทำ "ดร.อภิสิทธิ์ ธงไชย" ในปุ่มนำทางเพื่อป้องกันผู้ใช้สับสนว่าเป็นป้ายชื่อ)
+   - ต้องใช้ข้อความระบุการกระทำชัดเจนว่า **"กลับหน้าหลัก"** หรือ **"หน้าหลัก"** (ห้ามใส่ชื่อผู้จัดทำ "อภิสิทธิ์ ธงไชย" ในปุ่มนำทางเพื่อป้องกันผู้ใช้สับสนว่าเป็นป้ายชื่อ)
    - ใช้ไอคอนบ้าน (SVG Home Icon คมชัด หรือ `🏠`) พร้อมกำหนดแอตทริบิวต์ `title="กลับหน้าหลัก"` และลิงก์ไปยัง `../../index.html` (หรือสัมพัทธ์ตามระดับโฟลเดอร์)
    - ตัวอย่างมาตรฐาน:
      ```html
@@ -233,7 +233,7 @@ if (window.renderMathInElement) {
 - **การทำงานอัตโนมัติของ `site-footer.js`:**
   - ตรวจจับภาษา (`th` / `en`) จาก `<html lang="...">` หรือชื่อไฟล์ `-en.html` และคำนวณ Relative Path (`../`) กลับสู่หน้าหลักโดยอัตโนมัติ
   - รองรับทั้งหน้าเว็บที่ใช้ Tailwind CSS และหน้าที่ไม่ใช้ Tailwind (มี Scoped CSS ในตัว รองรับ Dark/Light Mode)
-  - แสดงผลครบ 5 ส่วนมาตรฐาน: ไอคอน Social (LinkedIn, Facebook, YouTube, GitHub), ผู้พัฒนา (`ดร.อภิสิทธิ์ ธงไชย · นักวิจัยและนักการศึกษา`), ลิขสิทธิ์, ลิงก์นำทางมาตรฐาน (`หน้าแรก • เกี่ยวกับผู้จัดทำ • แผนผังเว็บไซต์` / `Home • About • Sitemap`) และ Tagline มาตรฐานเดียวทั้งเว็บ
+  - แสดงผลครบ 5 ส่วนมาตรฐาน: ไอคอน Social (LinkedIn, Facebook, YouTube, GitHub), ผู้พัฒนา (`อภิสิทธิ์ ธงไชย · นักวิจัยและนักการศึกษา`), ลิขสิทธิ์, ลิงก์นำทางมาตรฐาน (`หน้าแรก • เกี่ยวกับผู้จัดทำ • แผนผังเว็บไซต์` / `Home • About • Sitemap`) และ Tagline มาตรฐานเดียวทั้งเว็บ
 
 ---
 
@@ -348,7 +348,7 @@ When building or extending real-time classroom quiz and assessment tools for tea
    - เมื่อภาพในรอบปัจจุบันโหลดครบแล้ว ให้เรียก `ensureNextRunPrewarmed()` เพื่อสุ่มชุดโจทย์ 10 ภาพของรอบถัดไปรอไว้ล่วงหน้า (`prewarmedNextRun`) และสั่ง Preload ภาพแรกๆ ของรอบถัดไปทันที เพื่อให้การกดปุ่ม `"🔀 สุ่มเล่นรอบใหม่"` สลับภาพได้ทันทีแบบ 0ms
    - บีบอัดภาพโจทย์ทั้งหมดเป็น **Progressive JPEG (`800×1200 px`, `quality=84, optimize=True, progressive=True`)** เพื่อลดขนาดไฟล์ลง ~50% โดยคงความคมชัดและพิกัด `%` เดิม 100%
 7. **ตราประทับเกียรติบัตรด้วย Photo Logo ประจำตัวผู้พัฒนา (Author Photo Logo Certificate Badge)**:
-   - บนเกียรติบัตร Canvas ให้ใช้ภาพ Photo Logo ประจำตัวของ ดร.อภิสิทธิ์ (`assets/images/author-logo.png` ความละเอียดสูง 1024×1024 px) วาดภายในกรอบวงกลมสีทอง (`ctx.clip()`) พร้อมตั้งค่า `ctx.imageSmoothingEnabled = true` และ `ctx.imageSmoothingQuality = 'high'` แทนอิโมจิ เพื่อให้มีความคมชัดและสมดุลกับหน้าเกียรติบัตร
+   - บนเกียรติบัตร Canvas ให้ใช้ภาพ Photo Logo ประจำตัวของ อภิสิทธิ์ (`assets/images/author-logo.png` ความละเอียดสูง 1024×1024 px) วาดภายในกรอบวงกลมสีทอง (`ctx.clip()`) พร้อมตั้งค่า `ctx.imageSmoothingEnabled = true` และ `ctx.imageSmoothingQuality = 'high'` แทนอิโมจิ เพื่อให้มีความคมชัดและสมดุลกับหน้าเกียรติบัตร
 
 ---
 

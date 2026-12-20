@@ -13,7 +13,7 @@ import { createMarsEnvironmentMap } from './materials.js';
 
 /**
  * Mars Hexapod Explorer - Main Application Controller
- * Dr. Apisit Tongchai - STEM Educational Robotics WebGL Simulation
+ * Apisit Tongchai - STEM Educational Robotics WebGL Simulation
  */
 class MarsGameApp {
   constructor() {
@@ -2313,7 +2313,7 @@ class MarsGameApp {
         report += `- **${s.thaiName} (${s.code}):** Earned ${res.earnedPoints} pts (${res.attempts} attempt(s))\n`;
       });
     }
-    report += `\n---\n*AI Literacy & AI Ethics Interactive Simulation by Dr. Apisit Tongchai*\n`;
+    report += `\n---\n*AI Literacy & AI Ethics Interactive Simulation by Apisit Tongchai*\n`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(report).then(() => {

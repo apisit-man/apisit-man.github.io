@@ -596,7 +596,7 @@
         },
         {
             title: "ช่องทางติดต่อและส่งข้อความ (Contact)",
-            description: "ติดต่อ ดร.อภิสิทธิ์ ธงไชย เพื่อประสานงานการบรรยาย เวิร์กชอป สะเต็มศึกษา หรือเทคโนโลยี AI ทางการศึกษา ผ่านแบบฟอร์มหรืออีเมล a.tongchai@gmail.com",
+            description: "ติดต่อ อภิสิทธิ์ ธงไชย เพื่อประสานงานการบรรยาย เวิร์กชอป สะเต็มศึกษา หรือเทคโนโลยี AI ทางการศึกษา ผ่านแบบฟอร์มหรืออีเมล a.tongchai@gmail.com",
             tags: ["ติดต่อ", "contact", "อีเมล", "แบบฟอร์มติดต่อ", "บรรยาย", "วิทยากร", "อบรมครู", "เวิร์กชอป", "email"],
             url: "./about.html#contact",
             type: "Page",
@@ -622,7 +622,7 @@
         },
         {
             title: "Site Map (Sitemap & Directory)",
-            description: "Comprehensive site index and link directory for Dr. Apisit Tongchai: 3D interactive applications, physics simulations, STEM classroom tools, and full publication archives.",
+            description: "Comprehensive site index and link directory for Apisit Tongchai: 3D interactive applications, physics simulations, STEM classroom tools, and full publication archives.",
             tags: ["sitemap", "site map", "index", "all links", "directory", "navigation", "nav"],
             url: "./sitemap-en.html",
             type: "Page",
@@ -951,7 +951,7 @@
         },
         {
             title: "About Me",
-            description: "Career path, education, and expertise of Dr. Apisit Tongchai.",
+            description: "Career path, education, and expertise of Apisit Tongchai.",
             tags: ["about", "profile", "cv", "resume", "contact", "apisit tongchai", "education", "experience", "ipst"],
             url: "about.html",
             type: "Page",
@@ -1183,8 +1183,8 @@
             icon: "🧭"
         },
         {
-            title: "Contact & Collaboration (Dr. Apisit Tongchai)",
-            description: "Get in touch with Dr. Apisit Tongchai for STEM keynote speaking, teacher training workshops, educational research, or AI integration consulting via direct form or email.",
+            title: "Contact & Collaboration (Apisit Tongchai)",
+            description: "Get in touch with Apisit Tongchai for STEM keynote speaking, teacher training workshops, educational research, or AI integration consulting via direct form or email.",
             tags: ["contact", "email", "keynote", "speaker", "workshop", "stem consulting", "inquiry", "connect"],
             url: "./about-en.html#contact",
             type: "Page",

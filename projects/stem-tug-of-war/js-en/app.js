@@ -1,5 +1,5 @@
 /* STEM Tug of War — Browser UI for apisit-man.github.io.
-   Designed for Dr. Apisit Tongchai's Personal Learning & Research Website.
+   Designed for Apisit Tongchai's Personal Learning & Research Website.
    Supports Tailwind CSS, Dark/Light Themes, Lucide Icons, and Web Audio.
 */
 (function () {

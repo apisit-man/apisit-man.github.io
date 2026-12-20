@@ -618,7 +618,7 @@
         text += `ปีงบประมาณ: ${selectedFiscalYear}\n`;
         text += `รอบการประเมิน: ${cycleName}\n`;
         text += `จำนวนผลงานทั้งหมด: ${filtered.length} รายการ\n`;
-        text += `ผู้รายงาน: ดร.อภิสิทธิ์ ธงไชย\n`;
+        text += `ผู้รายงาน: อภิสิทธิ์ ธงไชย\n`;
         text += `วันที่จัดทำรายงาน: ${formatThaiDate(new Date().toISOString().split('T')[0])}\n`;
         text += `====================================================\n\n`;
 

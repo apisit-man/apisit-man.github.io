@@ -1,6 +1,6 @@
 /**
  * Roller Coaster Energy Tycoon - All-in-One Standalone Bundle
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * Works 100% offline via file:// and online via GitHub Pages
  */
 
@@ -25,7 +25,7 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 // 1. Socratic AI Module (Google AI Studio)
 /**
  * socratic-ai.js - Socratic AI Physics Tutor using Google AI Studio (Gemini API)
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * Implements Posner's Conceptual Change & Socratic Scaffolding (edtech-socratic-ai)
  */
 
@@ -164,7 +164,7 @@ const socraticCoach = new SocraticAITutor();
 // 2. Procedural Web Audio Engine
 /**
  * audio.js - Procedural Web Audio API Sound Synthesizer for Roller Coaster
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * 
  * Synthesizes:
  * 1. Ratchet Lift Hill Chain (click-clack-clack)
@@ -421,7 +421,7 @@ const soundManager = new CoasterAudio();
 // 3. Campaign Levels
 /**
  * levels.js - 10 Progressive STEM Campaign Levels for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 const CAMPAIGN_LEVELS = [
@@ -767,7 +767,7 @@ const CAMPAIGN_LEVELS = [
 // 4. Physics Engine
 /**
  * physics.js - Roller Coaster Energy Tycoon Physics Engine
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  * 
  * Implements:
  * 1. Catmull-Rom Track Spline Arc-Length Parameterization
@@ -1179,7 +1179,7 @@ class CoasterPhysics {
 // 5. Track Renderer
 /**
  * track-renderer.js - High-DPI 2D Canvas Renderer for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 class TrackRenderer {
@@ -1774,7 +1774,7 @@ class TrackRenderer {
 // 6. Application Controller
 /**
  * app.js - Main Application Controller for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 

@@ -1,6 +1,6 @@
 /**
  * Interactive Martian Water Phase Diagram (P-T Thermodynamic Simulator)
- * Dr. Apisit Tongchai - STEM Educational Robotics & Planetary Science
+ * Apisit Tongchai - STEM Educational Robotics & Planetary Science
  * 
  * Simulates pure H2O phase equilibria (Sublimation, Melting, Boiling curves, Triple Point)
  * versus Chryse Planitia atmospheric pressure (0.63 kPa) and Noachian paleoclimate (120 kPa).

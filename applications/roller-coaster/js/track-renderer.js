@@ -1,6 +1,6 @@
 /**
  * track-renderer.js - High-DPI 2D Canvas Renderer for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 export class TrackRenderer {

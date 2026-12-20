@@ -5,7 +5,7 @@ import * as THREE from 'three';
  * Computes support plane orientation from grounded foot contacts
  * and applies damped pitch, roll, and elevation compensation to the body.
  * 
- * Based on Dr. Apisit Tongchai's terrain-adaptive hexapod robotics kinematics.
+ * Based on Apisit Tongchai's terrain-adaptive hexapod robotics kinematics.
  */
 export class BodyLeveler {
   constructor(robot) {

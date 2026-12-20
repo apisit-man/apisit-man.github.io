@@ -8,7 +8,7 @@ description: >-
 
 # GitHub Pages & Vercel Pipeline Architecture Guide
 
-This skill governs deployment rules, repository remotes, CORS policies, and SEO indexing for Dr. Apisit's personal web portfolio (`apisit-man.github.io`).
+This skill governs deployment rules, repository remotes, CORS policies, and SEO indexing for Apisit's personal web portfolio (`apisit-man.github.io`).
 
 ---
 

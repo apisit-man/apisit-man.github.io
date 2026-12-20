@@ -1,6 +1,6 @@
 /**
  * app.js - Main Application Controller for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 import { CoasterPhysics } from './physics.js';

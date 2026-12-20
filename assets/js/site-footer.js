@@ -191,7 +191,7 @@
 
         var copy = isEn
             ? {
-                  author: 'Developed & Published by Dr. Apisit Tongchai · Independent Educator & Researcher',
+                  author: 'Developed & Published by Apisit Tongchai · Independent Educator & Researcher',
                   copyright: '© 2026 Apisit Tongchai. All Rights Reserved · ',
                   home: 'Home',
                   about: 'About',
@@ -199,7 +199,7 @@
                   tagline: 'Empowering learning through Science, STEM, and AI for Education'
               }
             : {
-                  author: 'พัฒนาและเผยแพร่โดย ดร.อภิสิทธิ์ ธงไชย (Dr. Apisit Tongchai) · นักวิจัยและนักการศึกษา',
+                  author: 'พัฒนาและเผยแพร่โดย อภิสิทธิ์ ธงไชย (Apisit Tongchai) · นักวิจัยและนักการศึกษา',
                   copyright: '© 2026 อภิสิทธิ์ ธงไชย. สงวนลิขสิทธิ์ทั้งหมด (All Rights Reserved) · ',
                   home: 'หน้าแรก',
                   about: 'เกี่ยวกับผู้จัดทำ',

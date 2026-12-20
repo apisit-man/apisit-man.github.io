@@ -1,6 +1,6 @@
 /**
  * levels.js - 10 Progressive STEM Campaign Levels for Roller Coaster Energy Tycoon
- * Developed by Dr. Apisit Tongchai (Independent Educator & Researcher)
+ * Developed by Apisit Tongchai (Independent Educator & Researcher)
  */
 
 export const CAMPAIGN_LEVELS = [

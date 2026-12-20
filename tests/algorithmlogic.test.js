@@ -38,7 +38,7 @@ test("Cyber Rover HTML: direct gameplay, structure, SEO, and branding", () => {
 
   // SEO & Branding
   assert.ok(html.includes("schema.org"), "Should include Schema.org JSON-LD");
-  assert.ok(html.includes("ดร.อภิสิทธิ์ ธงไชย"), "Should contain author credit ดร.อภิสิทธิ์ ธงไชย");
+  assert.ok(html.includes("อภิสิทธิ์ ธงไชย"), "Should contain author credit อภิสิทธิ์ ธงไชย");
   assert.ok(!html.includes("สสวท"), "Must strictly not contain 'สสวท'");
   assert.ok(!html.includes("IPST"), "Must strictly not contain 'IPST'");
 });

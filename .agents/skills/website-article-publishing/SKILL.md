@@ -1,7 +1,7 @@
 ---
 name: website-article-publishing
 description: >-
-  Create, format, style, and publish scholarly and pedagogical articles or research publications for Dr. Apisit's personal website
+  Create, format, style, and publish scholarly and pedagogical articles or research publications for Apisit's personal website
   (apisit-man.github.io) and synchronize new publications with the master Google Doc CV and GitHub PDF (`assets/docs/apisit_cv.pdf`).
   Follows the signature design template of pinn-physics-informed-ai.html: Tailwind CSS, dark mode support, reading progress bar,
   KaTeX math typesetting, interactive Canvas simulations, code snippets, pedagogical classroom activities, social sharing, and strict independent author branding.
@@ -9,7 +9,7 @@ description: >-
 
 # Website Article Publishing Skill
 
-This skill provides comprehensive guidelines, structural blueprints, and component templates for authoring and publishing articles on **Dr. Apisit Tongchai's personal website** (`apisit-man.github.io/articles/`).
+This skill provides comprehensive guidelines, structural blueprints, and component templates for authoring and publishing articles on **Apisit Tongchai's personal website** (`apisit-man.github.io/articles/`).
 
 It encodes the exact design system, styling, layout hierarchy, and features pioneered in [`articles/pinn-physics-informed-ai.html`](file:///articles/pinn-physics-informed-ai.html).
 
@@ -33,7 +33,7 @@ It encodes the exact design system, styling, layout hierarchy, and features pion
   * Social Sharing buttons (LINE, Facebook, X, and Instant Clipboard Copy).
 * **Strict Author Branding**:
   * Follow [`author-branding-rules`](file:///.agents/skills/author-branding-rules/SKILL.md) strictly.
-  * Independent scholarly persona: `ดร.อภิสิทธิ์ ธงไชย` (Dr. Apisit Tongchai), `นักวิจัยและนักการศึกษา`.
+  * Independent scholarly persona: `อภิสิทธิ์ ธงไชย` (Apisit Tongchai), `นักวิจัยและนักการศึกษา`.
   * **Zero institutional affiliation branding** (no employer logos or institutional titles).
 
 ---
@@ -88,18 +88,18 @@ Save new articles inside the `articles/` directory (e.g. `articles/your-topic-sl
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{TITLE_TH}} - ดร.อภิสิทธิ์ ธงไชย</title>
+    <title>{{TITLE_TH}} - อภิสิทธิ์ ธงไชย</title>
 
     <!-- SEO & Metadata -->
     <meta name="description" content="{{DESCRIPTION}}">
-    <meta name="keywords" content="{{KEYWORDS}}, ดร.อภิสิทธิ์ ธงไชย">
-    <meta name="author" content="ดร.อภิสิทธิ์ ธงไชย">
+    <meta name="keywords" content="{{KEYWORDS}}, อภิสิทธิ์ ธงไชย">
+    <meta name="author" content="อภิสิทธิ์ ธงไชย">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://apisit-man.github.io/articles/{{SLUG}}.html">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{{TITLE_TH}} - ดร.อภิสิทธิ์ ธงไชย">
+    <meta property="og:title" content="{{TITLE_TH}} - อภิสิทธิ์ ธงไชย">
     <meta property="og:description" content="{{DESCRIPTION}}">
     <meta property="og:image" content="https://apisit-man.github.io/assets/images/profile.jpg">
     <meta property="og:url" content="https://apisit-man.github.io/articles/{{SLUG}}.html">
@@ -118,14 +118,14 @@ Save new articles inside the `articles/` directory (e.g. `articles/your-topic-sl
       "headline": "{{TITLE_TH}}",
       "author": {
         "@type": "Person",
-        "name": "ดร.อภิสิทธิ์ ธงไชย",
+        "name": "อภิสิทธิ์ ธงไชย",
         "jobTitle": "นักวิชาการและนักวิจัยด้านการศึกษา (Educator & Researcher)",
         "url": "https://apisit-man.github.io/about.html"
       },
       "datePublished": "{{DATE_ISO}}",
       "dateModified": "{{DATE_ISO}}",
       "description": "{{DESCRIPTION}}",
-      "publisher": { "@type": "Person", "name": "ดร.อภิสิทธิ์ ธงไชย" },
+      "publisher": { "@type": "Person", "name": "อภิสิทธิ์ ธงไชย" },
       "mainEntityOfPage": "https://apisit-man.github.io/articles/{{SLUG}}.html"
     }
     </script>
@@ -223,10 +223,10 @@ Save new articles inside the `articles/` directory (e.g. `articles/your-topic-sl
 
                 <!-- Author Profile Card -->
                 <div class="flex items-center gap-4 pt-4 border-b border-slate-200/60 dark:border-slate-800/60 pb-6">
-                    <img src="../assets/images/profile-transparent.png" alt="ดร.อภิสิทธิ์ ธงไชย" class="w-12 h-12 object-contain drop-shadow-md">
+                    <img src="../assets/images/profile-transparent.png" alt="อภิสิทธิ์ ธงไชย" class="w-12 h-12 object-contain drop-shadow-md">
                     <div>
                         <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span>ดร.อภิสิทธิ์ ธงไชย</span>
+                            <span>อภิสิทธิ์ ธงไชย</span>
                             <span class="text-brand-600 dark:text-brand-400 text-xs px-1.5 py-0.5 rounded bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800">นักวิจัยและนักการศึกษา</span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ph.D. วิทยาศาสตร์และเทคโนโลยีศึกษา • ผู้เชี่ยวชาญการจัดการเรียนรู้ด้านวิทยาศาสตร์และ AI</p>
@@ -395,7 +395,7 @@ Save new articles inside the `articles/` directory (e.g. `articles/your-topic-sl
 
     <!-- Footer -->
     <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200/50 dark:border-slate-800/50 text-slate-500 dark:text-slate-400 text-center py-10 space-y-2">
-        <p class="text-sm font-medium">© 2026 ดร.อภิสิทธิ์ ธงไชย. All Rights Reserved.</p>
+        <p class="text-sm font-medium">© 2026 อภิสิทธิ์ ธงไชย. All Rights Reserved.</p>
         <p class="text-xs"><a href="../index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">หน้าแรก</a> • <a href="../about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">เกี่ยวกับผู้จัดทำ</a> • <a href="../sitemap.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">แผนผังเว็บไซต์</a></p>
     </footer>
 
@@ -436,7 +436,7 @@ Save new articles inside the `articles/` directory (e.g. `articles/your-topic-sl
 
 When generating an article with this skill:
 
-1. **Brand Independence Check**: Ensure author is named `ดร.อภิสิทธิ์ ธงไชย`, with role `นักวิจัยและนักการศึกษา` or `ผู้เชี่ยวชาญด้านการจัดการเรียนรู้วิทยาศาสตร์และ AI`. No institutional affiliations in badges or headers.
+1. **Brand Independence Check**: Ensure author is named `อภิสิทธิ์ ธงไชย`, with role `นักวิจัยและนักการศึกษา` or `ผู้เชี่ยวชาญด้านการจัดการเรียนรู้วิทยาศาสตร์และ AI`. No institutional affiliations in badges or headers.
 2. **Reading Progress Bar**: Verify `#reading-progress` element is positioned fixed at `top-0 left-0`.
 3. **KaTeX Inclusions**: If math formulas exist, include KaTeX CSS & JS and format equations with `$$...$$` or `$...$`.
 4. **Summary Card**: Include the "สรุปสั้น ๆ" callout block right under the author card.
@@ -448,7 +448,7 @@ When generating an article with this skill:
 
 ## 5. Academic Publication & CV Synchronization Workflow
 
-Whenever Dr. Apisit publishes a new research paper or national academic article (such as in *IPST Magazine* / *นิตยสาร สสวท.*) and asks to add it to the website and CV:
+Whenever Apisit publishes a new research paper or national academic article (such as in *IPST Magazine* / *นิตยสาร สสวท.*) and asks to add it to the website and CV:
 
 ### Step 1: Update Bilingual Research Grid & Search Index
 1. **Thai Research Page (`research.html`)**:

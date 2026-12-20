@@ -1,6 +1,6 @@
 /**
  * STEM Robotics Kinematics Inspector & 3-DOF Interactive IK Laboratory
- * Dr. Apisit Tongchai - Mars Hexapod Engineering
+ * Apisit Tongchai - Mars Hexapod Engineering
  * 
  * Provides live 6-leg telemetry (Coxa, Femur, Tibia joint angles),
  * an interactive 2D sagittal plane Inverse Kinematics solver canvas with singularity detection,

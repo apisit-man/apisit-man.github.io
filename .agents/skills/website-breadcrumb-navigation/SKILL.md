@@ -1,11 +1,11 @@
 ---
 name: website-breadcrumb-navigation
-description: Standardize, implement, and verify hierarchical bilingual (TH/EN) Breadcrumb Navigation, BreadcrumbList Schema.org JSON-LD, and IA taxonomy across Dr. Apisit's personal website (apisit-man.github.io) using the manifest-driven 3-archetype system and automated QA gate.
+description: Standardize, implement, and verify hierarchical bilingual (TH/EN) Breadcrumb Navigation, BreadcrumbList Schema.org JSON-LD, and IA taxonomy across Apisit's personal website (apisit-man.github.io) using the manifest-driven 3-archetype system and automated QA gate.
 ---
 
 # Website Breadcrumb Navigation & IA Standard (`apisit-man.github.io`)
 
-Use this skill whenever adding, refactoring, or auditing **Hierarchical Breadcrumb Navigation**, **IA taxonomy**, or **BreadcrumbList Schema.org metadata** on any page of Dr. Apisit's personal website.
+Use this skill whenever adding, refactoring, or auditing **Hierarchical Breadcrumb Navigation**, **IA taxonomy**, or **BreadcrumbList Schema.org metadata** on any page of Apisit's personal website.
 
 ---
 
@@ -56,7 +56,7 @@ All breadcrumb links **must** use these exact labels and targets from `scripts/s
 
 ### Clean Title Rule (`title_short`)
 - Use concise, human-readable titles (~55 chars max).
-- **Never** bake literal `...` ellipses or author suffixes (`- ดร.อภิสิทธิ์ ธงไชย`, `| Dr. Apisit Tongchai`) into `aria-current="page"`. Let CSS `text-overflow: ellipsis` handle narrow viewports.
+- **Never** bake literal `...` ellipses or author suffixes (`- อภิสิทธิ์ ธงไชย`, `| Apisit Tongchai`) into `aria-current="page"`. Let CSS `text-overflow: ellipsis` handle narrow viewports.
 
 ---
 

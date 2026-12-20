@@ -20,7 +20,7 @@ test("Pixel Decoder HTML: structure, SEO, and branding checks", () => {
   assert.ok(html.includes('id="telem-ratio"'), "Should contain compression ratio display");
   assert.ok(html.includes('id="telem-saved"'), "Should contain space saved display");
   assert.ok(html.includes('schema.org'), "Should include Schema.org JSON-LD");
-  assert.ok(html.includes("ดร.อภิสิทธิ์ ธงไชย"), "Should contain author credit ดร.อภิสิทธิ์ ธงไชย");
+  assert.ok(html.includes("อภิสิทธิ์ ธงไชย"), "Should contain author credit อภิสิทธิ์ ธงไชย");
   assert.ok(!html.includes("สสวท"), "Must not contain 'สสวท'");
   assert.ok(!html.includes("IPST"), "Must not contain 'IPST'");
 });

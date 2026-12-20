@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * Dynamic Support Polygon & Static Stability Margin Visualizer
- * Dr. Apisit Tongchai - STEM Educational Robotics Kinematics
+ * Apisit Tongchai - STEM Educational Robotics Kinematics
  * 
  * In legged robotics, the Support Polygon is the convex hull of all foot contact points
  * on the ground. The Static Stability Margin (S) is the shortest horizontal distance
