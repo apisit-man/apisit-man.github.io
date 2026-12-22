@@ -1860,7 +1860,7 @@
       expandedExamples.clear();
       if (silent) {
         currentLetters = pickDistinctLetters(letterCount);
-        if (!isPromptLocked) {
+        if (!isPromptLocked || !currentPromptObj) {
           const pool = getDeckPool();
           currentPromptObj = pool[Math.floor(Math.random() * pool.length)];
           if (currentDeck === "stem") isBriefOpen = true;
@@ -1871,12 +1871,14 @@
       }
       spinLock = true;
       let ticks = 0;
+      let pickedPrompt = false;
       const totalTicks = 8;
       const interval = setInterval(() => {
         currentLetters = pickDistinctLetters(letterCount);
-        if (!isPromptLocked) {
+        if (!isPromptLocked || !currentPromptObj) {
           const pool = getDeckPool();
           currentPromptObj = pool[Math.floor(Math.random() * pool.length)];
+          pickedPrompt = true;
         }
         renderPrompt();
         renderCards(true, false);
@@ -1884,7 +1886,7 @@
         ticks++;
         if (ticks >= totalTicks) {
           clearInterval(interval);
-          if (!isPromptLocked && currentDeck === "stem") {
+          if (pickedPrompt && currentDeck === "stem" && currentPromptObj?.challengePack === "solo-filming") {
             isBriefOpen = true;
             renderPrompt();
           }
