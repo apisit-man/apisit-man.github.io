@@ -62,7 +62,7 @@ All breadcrumb links **must** use these exact labels and targets from `scripts/s
 
 ## 4. The 3-Archetype Visual System (`assets/css/breadcrumb.css`)
 
-One layout does not fit editorial articles, split-pane dashboards, and 3D WebGL games. Use the shared zero-dependency stylesheet **`assets/css/breadcrumb.css`** (strictly `.site-bc*`-scoped so it never conflicts with app CSS) for Archetypes B and C:
+One layout does not fit editorial articles, split-pane dashboards, and 3D WebGL games. Use the shared zero-dependency stylesheet **`assets/css/breadcrumb.css`** (strictly `.site-bc*`-scoped so it never conflicts with app CSS) for Archetypes B and C. It also renders a crisp, theme-matched **Home icon** via CSS `mask` (`::before` on `.site-bc > .site-bc__link:first-child`) using `currentColor`, keeping HTML and `BreadcrumbList` JSON-LD text free of emojis or extra icon markup.
 
 | Archetype | Applies To | Placement & Layout Contract | Theme & Mobile Behavior |
 | :--- | :--- | :--- | :--- |
