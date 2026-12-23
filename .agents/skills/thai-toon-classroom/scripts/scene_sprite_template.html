@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<title>Thai Stick Classroom - Hybrid 2D Studio Sprite Engine</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #f2e5b2;
+    font-family: "Leelawadee UI", "Tahoma", sans-serif;
+  }
+  svg {
+    display: block;
+    width: 1080px;
+    height: 1920px;
+  }
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a2216" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#2a2216" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="vignetteGrad" cx="50%" cy="46%" r="65%">
+      <stop offset="42%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0c0e16" stop-opacity="0.58" />
+    </radialGradient>
+    <linearGradient id="sweatGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#e8fbff" />
+      <stop offset="55%" stop-color="#8cdbff" />
+      <stop offset="100%" stop-color="#45b2e8" />
+    </linearGradient>
+    <filter id="charShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1e1810" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g id="cameraRoot">
+    <g id="bgLayer"></g>
+    <g id="boardTextLayer"></g>
+    <g id="actorsLayer"></g>
+    <g id="fxLayer"></g>
+  </g>
+  <g id="outroOverlay" opacity="0"></g>
+</svg>
+
+<script>
+const ASSET_BASE = "../assets";
+
+const TEACHER_SPRITES = {
+  hands_on_hips: { file: `${ASSET_BASE}/teacher/teacher_hips.png`,    w: 256, h: 673, nativeFace: 1,
+    mouth: { x: 160, y: 117, rx: 16, ry: 8,  skin: "#ecb58c", builtInOpen: false } },
+  point_scold:   { file: `${ASSET_BASE}/teacher/teacher_point.png`,   w: 343, h: 659, nativeFace: 1,
+    mouth: { x: 164, y: 114, rx: 18, ry: 11, skin: "#ebbb97", builtInOpen: true } },
+  shocked_lean:  { file: `${ASSET_BASE}/teacher/teacher_shocked.png`, w: 391, h: 668, nativeFace: -1,
+    mouth: { x: 193, y: 118, rx: 20, ry: 15, skin: "#ecb68a", builtInOpen: true } },
+  idle:          { file: `${ASSET_BASE}/teacher/teacher_hips.png`,    w: 256, h: 673, nativeFace: 1,
+    mouth: { x: 160, y: 117, rx: 16, ry: 8,  skin: "#ecb58c", builtInOpen: false } },
+  explain:       { file: `${ASSET_BASE}/teacher/teacher_point.png`,   w: 343, h: 659, nativeFace: 1,
+    mouth: { x: 164, y: 114, rx: 18, ry: 11, skin: "#ebbb97", builtInOpen: true } },
+  facepalm:      { file: `${ASSET_BASE}/teacher/teacher_shocked.png`, w: 391, h: 668, nativeFace: -1,
+    mouth: { x: 193, y: 118, rx: 20, ry: 15, skin: "#ecb68a", builtInOpen: true } },
+};
+
+const STUDENT_SPRITES = {
+  sit_idle:      { file: `${ASSET_BASE}/student/student_idle.png`,    w: 209, h: 636, nativeFace: -1,
+    mouth: { x: 72,  y: 165, rx: 23, ry: 11, skin: "#f5c9a2", builtInOpen: false } },
+  sit_nervous:   { file: `${ASSET_BASE}/student/student_nervous.png`, w: 220, h: 630, nativeFace: -1,
+    mouth: { x: 80,  y: 173, rx: 23, ry: 11, skin: "#f5c9a2", builtInOpen: false } },
+  point_explain: { file: `${ASSET_BASE}/student/student_explain.png`, w: 269, h: 635, nativeFace: -1,
+    mouth: { x: 120, y: 170, rx: 24, ry: 16, skin: "#f5c9a2", builtInOpen: true } },
+  shrug:         { file: `${ASSET_BASE}/student/student_shrug.png`,   w: 334, h: 636, nativeFace: -1,
+    mouth: { x: 160, y: 171, rx: 19, ry: 9,  skin: "#f5c9a2", builtInOpen: false } },
+  hand_raise:    { file: `${ASSET_BASE}/student/student_explain.png`, w: 269, h: 635, nativeFace: -1,
+    mouth: { x: 120, y: 170, rx: 24, ry: 16, skin: "#f5c9a2", builtInOpen: true } },
+  head_desk:     { file: `${ASSET_BASE}/student/student_nervous.png`, w: 220, h: 630, nativeFace: -1,
+    mouth: { x: 80,  y: 173, rx: 23, ry: 11, skin: "#f5c9a2", builtInOpen: false } },
+};
+
+let TIMELINE = null;
+let BOARD_TEXT = "";
+
+function el(id) { return document.getElementById(id); }
+
+function getSpeechLevel(t, speaking) {
+  if (!speaking) return 0;
+  const levels = (TIMELINE && TIMELINE.speech_levels) || [];
+  if (levels.length) {
+    const fps = Number((TIMELINE && TIMELINE.fps) || 30);
+    const idx = Math.max(0, Math.min(levels.length - 1, Math.round(t * fps)));
+    return Number(levels[idx] || 0);
+  }
+  // Fallback smooth oscillation if speech_levels was not precomputed
+  return Math.max(0, Math.sin(t * 17) * 0.55 + Math.sin(t * 9.3) * 0.35 + 0.15);
+}
+
+function drawMouthOverlay(cfg, scale, speaking, level) {
+  const m = cfg.mouth;
+  if (!m) return "";
+  // Determine 3-state mouth: "closed" | "mid" | "open"
+  const state = (!speaking || level < 0.14) ? "closed" : (level < 0.42 ? "mid" : "open");
+
+  // Keep native sprite artwork untouched when its mouth already matches the state
+  if (state === "closed" && !m.builtInOpen) return "";
+  if (state === "open" && m.builtInOpen) return "";
+
+  // Convert sprite pixel coords -> local group coords (origin at bottom-center feet)
+  const mx = (m.x - cfg.w / 2) * scale;
+  const my = (m.y - cfg.h) * scale;
+  const rx = m.rx * scale;
+  const ry = m.ry * scale;
+  const sw = Math.max(2.2, 2.5 * scale);
+
+  // Soft skin-matched patch covers baked-in mouth cleanly inside the face contour
+  let inner = `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${(rx * 1.16).toFixed(1)}" ry="${(ry * 1.18).toFixed(1)}" fill="${m.skin}"/>`;
+
+  if (state === "closed") {
+    // Clean relaxed closed mouth line (used when builtInOpen sprites stop speaking!)
+    inner += `<path d="M ${(mx - rx * 0.65).toFixed(1)},${(my + ry * 0.08).toFixed(1)} Q ${mx.toFixed(1)},${(my + ry * 0.30).toFixed(1)} ${(mx + rx * 0.65).toFixed(1)},${(my + ry * 0.05).toFixed(1)}" fill="none" stroke="#1e1d24" stroke-width="${sw.toFixed(1)}" stroke-linecap="round"/>`;
+  } else if (state === "mid") {
+    const mw = rx * 0.72;
+    const mh = ry * 0.62;
+    inner += `
+      <ellipse cx="${mx.toFixed(1)}" cy="${(my + ry * 0.06).toFixed(1)}" rx="${mw.toFixed(1)}" ry="${mh.toFixed(1)}" fill="#6e1e26" stroke="#1e1d24" stroke-width="${sw.toFixed(1)}"/>
+      <ellipse cx="${mx.toFixed(1)}" cy="${(my + ry * 0.32).toFixed(1)}" rx="${(mw * 0.56).toFixed(1)}" ry="${(mh * 0.42).toFixed(1)}" fill="#e86c7a"/>
+    `;
+  } else {
+    // "open" state (for sprites whose baked-in mouth is closed!)
+    const mw = rx * 0.80;
+    const mh = ry * 0.96;
+    inner += `
+      <path d="M ${(mx - mw).toFixed(1)},${(my - mh * 0.38).toFixed(1)} Q ${mx.toFixed(1)},${(my - mh * 0.52).toFixed(1)} ${(mx + mw).toFixed(1)},${(my - mh * 0.38).toFixed(1)} Q ${(mx + mw * 0.92).toFixed(1)},${(my + mh * 1.05).toFixed(1)} ${mx.toFixed(1)},${(my + mh * 1.08).toFixed(1)} Q ${(mx - mw * 0.92).toFixed(1)},${(my + mh * 1.05).toFixed(1)} ${(mx - mw).toFixed(1)},${(my - mh * 0.38).toFixed(1)} Z" fill="#6e1e26" stroke="#1e1d24" stroke-width="${sw.toFixed(1)}" stroke-linejoin="round"/>
+      <path d="M ${(mx - mw * 0.72).toFixed(1)},${(my - mh * 0.36).toFixed(1)} Q ${mx.toFixed(1)},${(my - mh * 0.46).toFixed(1)} ${(mx + mw * 0.72).toFixed(1)},${(my - mh * 0.36).toFixed(1)} L ${(mx + mw * 0.64).toFixed(1)},${(my - mh * 0.08).toFixed(1)} Q ${mx.toFixed(1)},${(my - mh * 0.02).toFixed(1)} ${(mx - mw * 0.64).toFixed(1)},${(my - mh * 0.08).toFixed(1)} Z" fill="#ffffff"/>
+      <ellipse cx="${mx.toFixed(1)}" cy="${(my + mh * 0.58).toFixed(1)}" rx="${(mw * 0.58).toFixed(1)}" ry="${(mh * 0.36).toFixed(1)}" fill="#e86c7a"/>
+    `;
+  }
+  return inner;
+}
+
+function drawSpriteChar(cfg, opts) {
+  const { footX, footY, targetH, desiredFace, speaking, t, isTeacher } = opts;
+  const scale = targetH / cfg.h;
+  const drawW = cfg.w * scale;
+  const drawH = cfg.h * scale;
+  const flipX = (desiredFace === cfg.nativeFace) ? 1 : -1;
+  const level = getSpeechLevel(t, speaking);
+
+  // Lively speaking bounce + subtle squash-and-stretch
+  const bounce = speaking ? Math.abs(Math.sin(t * 14)) * (isTeacher ? -9 : -11) : 0;
+  const sy = speaking ? (1 + Math.sin(t * 14) * 0.016) : 1;
+  const sx = speaking ? (1 - Math.sin(t * 14) * 0.011) : 1;
+
+  // Ground contact shadow ellipse anchored at feet
+  const shadowRx = isTeacher ? 132 : 108;
+  const shadowRy = isTeacher ? 24 : 20;
+
+  return `
+    <g>
+      <ellipse cx="${footX}" cy="${footY - 6}" rx="${shadowRx}" ry="${shadowRy}" fill="url(#floorShadow)"/>
+      <g transform="translate(${footX}, ${footY + bounce}) scale(${flipX * sx}, ${sy})">
+        <image href="${cfg.file}" x="${-drawW / 2}" y="${-drawH}" width="${drawW}" height="${drawH}"
+               preserveAspectRatio="xMidYMax meet" filter="url(#charShadow)"/>
+        ${drawMouthOverlay(cfg, scale, speaking, level)}
+      </g>
+    </g>
+  `;
+}
+
+function drawBoardText(boardText, flipped) {
+  const safe = (boardText || "").replace(/[<>&"]/g, "");
+  const lines = safe.split(/\n|  /).filter(Boolean).slice(0, 2);
+  if (!lines.length) return "";
+  // Aligned precisely to the blank green chalkboard in classroom_2d.jpg
+  const bx = flipped ? 825 : 255;
+  const by = 785;
+  const rot = flipped ? -10 : 10;
+  const skew = flipped ? -10 : 10;
+  return lines.map((line, i) => `
+    <text x="${bx}" y="${by + i * 68}" text-anchor="middle"
+      font-family="Leelawadee UI, Tahoma, sans-serif" font-weight="700"
+      font-size="${i === 0 ? 58 : 44}" fill="#f1f7ef" opacity="0.88"
+      transform="rotate(${rot} ${bx} ${by + i * 68})">${line}</text>
+  `).join("");
+}
+
+function drawFX(fxStr, t, camera, studentPose) {
+  if (!fxStr || fxStr === "none") return "";
+  const list = fxStr.split(",").map(s => s.trim());
+  let out = "";
+  const wobble = Math.sin(t * 14) * 5;
+
+  // student_nervous sprite already has a cute painted sweat drop on temple!
+  if (list.includes("sweat_drop") && studentPose !== "sit_nervous") {
+    const sx = camera === "two_shot_right" ? 395 : camera === "student_closeup" ? 865 : 855;
+    const sy = (camera === "student_closeup" ? 1165 : 1145) + ((t * 22) % 14);
+    out += `
+      <g transform="translate(${sx},${sy})">
+        <path d="M0,-24 C14,0 20,22 0,29 C-20,22 -14,0 0,-24 Z" fill="url(#sweatGrad)" stroke="#1e1d24" stroke-width="3"/>
+        <ellipse cx="-4.5" cy="6.5" rx="3.5" ry="7" fill="#ffffff" opacity="0.86"/>
+      </g>
+    `;
+  }
+  if (list.includes("question_marks")) {
+    const qx = camera === "student_closeup" ? 640 : (camera === "two_shot_right" ? 500 : 620);
+    const qy = 855 + wobble;
+    out += `
+      <text x="${qx}" y="${qy}" font-size="88" font-weight="900" fill="#ffdf40" stroke="#1e1d24" stroke-width="4.5">?</text>
+      <text x="${qx + 68}" y="${qy + 28}" font-size="64" font-weight="900" fill="#ff6b6b" stroke="#1e1d24" stroke-width="3.8">?</text>
+    `;
+  }
+  if (list.includes("shock_lines")) {
+    for (let i = 0; i < 18; i++) {
+      const ang = (i * 20 + Math.floor(t * 12) * 3) * Math.PI / 180;
+      const x1 = 300 + Math.cos(ang) * 240, y1 = 1040 + Math.sin(ang) * 300;
+      const x2 = 300 + Math.cos(ang) * 980, y2 = 1040 + Math.sin(ang) * 1180;
+      out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e1d24" stroke-width="5" opacity="0.22"/>`;
+    }
+  }
+  return out;
+}
+
+let OUT_W = 1080;
+let OUT_H = 1920;
+
+window.initScene = function(timeline) {
+  TIMELINE = timeline;
+  BOARD_TEXT = timeline.board_text || "";
+  OUT_W = Number(timeline.width || 1080);
+  OUT_H = Number(timeline.height || 1920);
+  const svg = el("scene");
+  svg.setAttribute("viewBox", `0 0 ${OUT_W} ${OUT_H}`);
+  svg.setAttribute("width", String(OUT_W));
+  svg.setAttribute("height", String(OUT_H));
+  svg.style.width = `${OUT_W}px`;
+  svg.style.height = `${OUT_H}px`;
+  document.documentElement.style.width = `${OUT_W}px`;
+  document.documentElement.style.height = `${OUT_H}px`;
+  document.body.style.width = `${OUT_W}px`;
+  document.body.style.height = `${OUT_H}px`;
+  window.setFrame(0);
+};
+
+window.setFrame = function(t) {
+  if (!TIMELINE) return;
+  const beats = TIMELINE.beats || [];
+  const outro = TIMELINE.outro || { type: "none", start: TIMELINE.duration, end: TIMELINE.duration };
+
+  const inOutro = outro.type === "zoom_freeze" && t >= outro.start;
+  let active = beats[beats.length - 1];
+  for (const b of beats) {
+    if (t >= b.start && t < b.pause_end) { active = b; break; }
+  }
+  if (!active) return;
+
+  const cam = active.camera || "two_shot_right";
+  const isRightLayout = cam === "two_shot_right"; // Teacher RIGHT pointing LEFT, Student LEFT facing RIGHT
+  const speaking = !inOutro && t >= active.speech_start && t <= active.speech_end;
+  const teacherSpeaking = speaking && active.speaker === "teacher";
+  const studentSpeaking = speaking && active.speaker !== "teacher";
+
+  const tCfg = TEACHER_SPRITES[active.teacher_pose] || TEACHER_SPRITES.hands_on_hips;
+  const sCfg = STUDENT_SPRITES[active.student_pose] || STUDENT_SPRITES.sit_idle;
+
+  // Background classroom image (horizontally flipped for two_shot_right!)
+  el("bgLayer").innerHTML = `
+    <g transform="${isRightLayout ? 'translate(1080,0) scale(-1,1)' : ''}">
+      <image href="${ASSET_BASE}/bg/classroom_2d.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  `;
+  el("boardTextLayer").innerHTML = drawBoardText(BOARD_TEXT, isRightLayout);
+
+  // Actors grounded on foreground tiled floor
+  let actors = "";
+  if (isRightLayout) {
+    actors += drawSpriteChar(sCfg, { footX: 300, footY: 1650, targetH: 640, desiredFace: 1, speaking: studentSpeaking, t, isTeacher: false });
+    actors += drawSpriteChar(tCfg, { footX: 775, footY: 1665, targetH: 910, desiredFace: -1, speaking: teacherSpeaking, t, isTeacher: true });
+  } else {
+    actors += drawSpriteChar(tCfg, { footX: 295, footY: 1665, targetH: 910, desiredFace: 1, speaking: teacherSpeaking, t, isTeacher: true });
+    actors += drawSpriteChar(sCfg, { footX: 775, footY: 1650, targetH: 640, desiredFace: -1, speaking: studentSpeaking, t, isTeacher: false });
+  }
+  el("actorsLayer").innerHTML = actors;
+  el("fxLayer").innerHTML = drawFX(active.fx, t, cam, active.student_pose);
+
+  // Dynamic Camera Transform (supports native 9:16 and 16:9 framing without empty borders)
+  const isLandscape = OUT_W > OUT_H;
+  const baseScale = Math.max(OUT_W / 1080, OUT_H / 1920);
+  let zoom = baseScale, cx = 540, cy = isLandscape ? 1160 : 960, rot = 0;
+  const beatDur = Math.max(0.2, active.pause_end - active.start);
+  const p = Math.min(1, Math.max(0, (t - active.start) / beatDur));
+
+  if (cam === "two_shot_right" || cam === "two_shot_left") {
+    zoom = baseScale * (1.0 + p * 0.03);
+    cx = 540;
+    cy = isLandscape ? 1045 : 980;
+  } else if (cam === "wide_class") {
+    zoom = baseScale;
+    cx = 540;
+    cy = isLandscape ? 1035 : 960;
+  } else if (cam === "student_closeup") {
+    zoom = baseScale * (isLandscape ? 1.18 : 1.56) + p * 0.06;
+    cx = 755;
+    cy = isLandscape ? 1200 : 1280;
+  } else if (cam === "teacher_shock_zoom") {
+    zoom = baseScale * (isLandscape ? 1.2 : 1.58) + p * 0.12;
+    cx = 315;
+    cy = isLandscape ? 1020 : 1090;
+    rot = Math.sin(t * 26) * 0.4;
+  }
+
+  // Zoom Freeze-frame Outro
+  const overlay = el("outroOverlay");
+  if (inOutro) {
+    const op = Math.min(1, (t - outro.start) / Math.max(0.3, outro.duration_sec));
+    const ease = 1 - Math.pow(1 - op, 3);
+    cx = outro.target === "student" ? 755 : 315;
+    cy = outro.target === "student" ? (isLandscape ? 1230 : 1270) : (isLandscape ? 1050 : 1085);
+    zoom = baseScale * (isLandscape ? 1.32 : 1.66) + ease * 0.30;
+    rot = -2.2 * ease;
+    overlay.setAttribute("opacity", "1");
+    let lines = "";
+    const ocx = OUT_W / 2;
+    const ocy = OUT_H / 2;
+    for (let i = 0; i < 20; i++) {
+      const a = (i * 18) * Math.PI / 180;
+      lines += `<line x1="${(ocx + Math.cos(a)*(OUT_W*0.24)).toFixed(1)}" y1="${(ocy + Math.sin(a)*(OUT_H*0.22)).toFixed(1)}" x2="${(ocx + Math.cos(a)*(OUT_W*1.1)).toFixed(1)}" y2="${(ocy + Math.sin(a)*(OUT_H*1.1)).toFixed(1)}" stroke="#ffffff" stroke-width="${i % 2 === 0 ? 7 : 3}" opacity="0.28"/>`;
+    }
+    overlay.innerHTML = `<rect width="${OUT_W}" height="${OUT_H}" fill="url(#vignetteGrad)"/>${lines}`;
+  } else {
+    overlay.setAttribute("opacity", "0");
+    overlay.innerHTML = "";
+  }
+
+  // Clamp camera focus so background NEVER reveals an empty cream border
+  const halfW = (OUT_W / 2) / zoom;
+  const halfH = (OUT_H / 2) / zoom;
+  cx = Math.min(1080 - halfW, Math.max(halfW, cx));
+  cy = Math.min(1920 - halfH, Math.max(halfH, cy));
+
+  const tx = (OUT_W / 2) - cx * zoom;
+  const ty = (OUT_H / 2) - cy * zoom;
+  el("cameraRoot").setAttribute(
+    "transform",
+    `rotate(${rot.toFixed(2)} ${OUT_W / 2} ${OUT_H / 2}) translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${zoom.toFixed(4)})`
+  );
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<title>Thai Stick Classroom - Studio SVG Rig v2</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #f5ecbe;
+    font-family: "Leelawadee UI", "Tahoma", sans-serif;
+  }
+  svg {
+    display: block;
+    width: 1080px;
+    height: 1920px;
+  }
+  .ink {
+    stroke: #1e1d24;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ink-soft {
+    stroke: #2c2934;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Classroom Gradients -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9f2cb" />
+      <stop offset="70%" stop-color="#f2e6b0" />
+      <stop offset="100%" stop-color="#e8d99a" />
+    </linearGradient>
+    <linearGradient id="wallSideGrad" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#e1d392" />
+      <stop offset="100%" stop-color="#f0e4ad" />
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8d5c2" />
+      <stop offset="100%" stop-color="#c4c0a8" />
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#457d5a" />
+      <stop offset="55%" stop-color="#346647" />
+      <stop offset="100%" stop-color="#285138" />
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ecff7" />
+      <stop offset="65%" stop-color="#c6e9fc" />
+      <stop offset="100%" stop-color="#eff9ff" />
+    </linearGradient>
+    <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#fffbe0" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="deskTopGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6c496" />
+      <stop offset="100%" stop-color="#ca9d66" />
+    </linearGradient>
+    <linearGradient id="deskFrontGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4945e" />
+      <stop offset="100%" stop-color="#a87947" />
+    </linearGradient>
+
+    <!-- Character Gradients -->
+    <linearGradient id="skinGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f2c9a6" />
+      <stop offset="100%" stop-color="#e2ac84" />
+    </linearGradient>
+    <linearGradient id="hairDarkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c313d" />
+      <stop offset="100%" stop-color="#191b22" />
+    </linearGradient>
+    <linearGradient id="headWhiteGrad" x1="0.2" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="76%" stop-color="#f7f9fc" />
+      <stop offset="100%" stop-color="#dce4f0" />
+    </linearGradient>
+    <linearGradient id="backpackGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f05a5e" />
+      <stop offset="100%" stop-color="#c9383d" />
+    </linearGradient>
+    <linearGradient id="chinoGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbb28f" />
+      <stop offset="100%" stop-color="#a98e6b" />
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+      <stop offset="48%" stop-color="#dff2ff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#b8dfff" stop-opacity="0.26" />
+    </linearGradient>
+    <linearGradient id="sweatGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#e6f9ff" />
+      <stop offset="55%" stop-color="#8edcff" />
+      <stop offset="100%" stop-color="#4bb7eb" />
+    </linearGradient>
+    <radialGradient id="vignetteGrad" cx="50%" cy="46%" r="65%">
+      <stop offset="44%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d0f17" stop-opacity="0.56" />
+    </radialGradient>
+    <radialGradient id="floorShadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2c2418" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#2c2418" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="cameraRoot">
+    <g id="roomLayer"></g>
+    <g id="actorsLayer"></g>
+    <g id="fxLayer"></g>
+  </g>
+  <g id="outroOverlay" opacity="0"></g>
+</svg>
+
+<script>
+let TIMELINE = null;
+let TEACHER_SHIRT = "#3E6299";
+let BOARD_TEXT = "";
+
+function shadeHex(hex, percent) {
+  const num = parseInt(hex.replace("#", ""), 16);
+  const r = Math.min(255, Math.max(0, (num >> 16) + Math.round(2.55 * percent)));
+  const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + Math.round(2.55 * percent)));
+  const b = Math.min(255, Math.max(0, (num & 0x0000FF) + Math.round(2.55 * percent)));
+  return `#${(1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1)}`;
+}
+
+function el(id) { return document.getElementById(id); }
+
+function buildRoomSVG(layout, boardText) {
+  const flipped = layout === "right";
+  const safeText = (boardText || "").replace(/[<>&"]/g, "");
+  const lines = safeText.split(/\n|  /).filter(Boolean).slice(0, 2);
+
+  let floorLines = "";
+  for (let i = 0; i < 9; i++) {
+    const xTop = -120 + i * 180;
+    const xBot = -320 + i * 240;
+    floorLines += `<line x1="${xTop}" y1="1080" x2="${xBot}" y2="1980" stroke="#b9b59e" stroke-width="1.8" opacity="0.5"/>`;
+  }
+  for (let j = 1; j <= 5; j++) {
+    const y = 1080 + j * 168;
+    floorLines += `<line x1="-180" y1="${y}" x2="1260" y2="${y}" stroke="#b9b59e" stroke-width="1.8" opacity="0.42"/>`;
+  }
+
+  const room = `
+    <!-- Upper wall -->
+    <rect x="-260" y="-260" width="1600" height="1400" fill="url(#wallGrad)"/>
+    <!-- Soft floor -->
+    <polygon points="-260,1080 1340,1080 1340,2180 -260,2180" fill="url(#floorGrad)"/>
+    ${floorLines}
+
+    <!-- Left angled wall -->
+    <polygon points="-220,-120 430,220 430,1080 -220,1210" fill="url(#wallSideGrad)" stroke="#232028" stroke-width="2.5"/>
+    <!-- Warm wainscoting baseboard -->
+    <polygon points="-220,1176 430,1050 430,1080 -220,1210" fill="#d8c393" stroke="#232028" stroke-width="2"/>
+    <rect x="430" y="1050" width="900" height="30" fill="#d8c393" stroke="#232028" stroke-width="2"/>
+
+    <!-- Green Chalkboard -->
+    <g>
+      <polygon points="-80,210 392,338 392,792 -80,838" fill="#815d3d" stroke="#232028" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="-58,238 368,354 368,762 -58,802" fill="url(#boardGrad)" stroke="#232028" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Soft chalk dust smudge -->
+      <ellipse cx="145" cy="520" rx="155" ry="125" fill="#eaf7ee" opacity="0.06"/>
+      <ellipse cx="235" cy="635" rx="95" ry="56" fill="#eaf7ee" opacity="0.05"/>
+      <!-- Chalk tray & accessories -->
+      <polygon points="-90,834 402,788 412,810 -78,858" fill="#9c734e" stroke="#232028" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="206" y="791" width="46" height="11" rx="5" fill="#f7f7f0" stroke="#232028" stroke-width="1.8" transform="rotate(-5 206 791)"/>
+      <rect x="272" y="782" width="40" height="17" rx="4" fill="#4f6d8f" stroke="#232028" stroke-width="1.8" transform="rotate(-5 272 782)"/>
+    </g>
+
+    <!-- Bright open classroom window -->
+    <g transform="translate(650, 290)">
+      <rect x="-8" y="-8" width="346" height="466" rx="6" fill="#dce1e6" stroke="#232028" stroke-width="2.6"/>
+      <rect x="14" y="14" width="302" height="422" rx="3" fill="url(#skyGrad)" stroke="#232028" stroke-width="2.2"/>
+      <!-- Soft clouds -->
+      <ellipse cx="78" cy="110" rx="42" ry="18" fill="#ffffff" opacity="0.72"/>
+      <ellipse cx="242" cy="148" rx="48" ry="16" fill="#ffffff" opacity="0.64"/>
+      <circle cx="272" cy="70" r="52" fill="#fff7c2" opacity="0.58"/>
+      <!-- Tree outside -->
+      <path d="M132 436 Q138 335 126 286 Q108 256 140 264 Q152 298 166 248 Q182 260 162 315 Q172 372 178 436 Z" fill="#9c7e62"/>
+      <ellipse cx="152" cy="240" rx="94" ry="72" fill="#81b976" opacity="0.92"/>
+      <ellipse cx="108" cy="256" rx="56" ry="44" fill="#94c888" opacity="0.88"/>
+      <ellipse cx="196" cy="254" rx="54" ry="44" fill="#73a968" opacity="0.88"/>
+      <!-- Window vertical frame -->
+      <line x1="165" y1="14" x2="165" y2="436" stroke="#859099" stroke-width="9"/>
+      <line x1="165" y1="14" x2="165" y2="436" stroke="#232028" stroke-width="2.2"/>
+      <!-- Open hinged glass sash -->
+      <polygon points="14,14 140,46 140,404 14,436" fill="#f0f9ff" fill-opacity="0.34" stroke="#232028" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="14,14 140,46 140,58 14,28" fill="#e6ebef" stroke="#232028" stroke-width="2"/>
+      <polygon points="14,422 140,390 140,404 14,436" fill="#e6ebef" stroke="#232028" stroke-width="2"/>
+      <rect x="120" y="218" width="11" height="34" rx="5" fill="#6b737b" stroke="#232028" stroke-width="1.8"/>
+    </g>
+
+    <!-- Soft ambient sunbeam across the room -->
+    <polygon points="665,305 965,305 820,1620 260,1620" fill="url(#sunBeamGrad)" pointer-events="none"/>
+
+    <!-- Corner wall lines -->
+    <line x1="430" y1="220" x2="430" y2="1080" stroke="#232028" stroke-width="2.5"/>
+    <line x1="430" y1="220" x2="1320" y2="155" stroke="#232028" stroke-width="2.2"/>
+  `;
+
+  let boardTextSVG = "";
+  if (lines.length > 0) {
+    const bx = flipped ? 865 : 155;
+    const rot = flipped ? -14 : 14;
+    boardTextSVG = lines.map((line, i) => `
+      <text x="${bx}" y="${500 + i * 72}" text-anchor="middle"
+        font-family="Leelawadee UI, Tahoma, sans-serif" font-weight="700" font-size="${i === 0 ? 54 : 42}"
+        fill="#f2f6ef" opacity="0.9"
+        transform="rotate(${rot} ${bx} ${500 + i * 72})">${line}</text>
+    `).join("");
+  }
+
+  return `
+    <g transform="${flipped ? 'translate(1080,0) scale(-1,1)' : ''}">${room}</g>
+    ${boardTextSVG}
+  `;
+}
+
+function drawSmallDesk(x, y, scale = 1) {
+  return `
+    <g transform="translate(${x},${y}) scale(${scale})">
+      <ellipse cx="0" cy="142" rx="92" ry="18" fill="url(#floorShadowGrad)"/>
+      <rect x="-56" y="24" width="13" height="122" rx="2" fill="#a87b4c" class="ink-soft" stroke-width="3"/>
+      <rect x="43" y="24" width="13" height="122" rx="2" fill="#a87b4c" class="ink-soft" stroke-width="3"/>
+      <rect x="-80" y="10" width="13" height="122" rx="2" fill="#8f663d" class="ink-soft" stroke-width="3"/>
+      <polygon points="-80,22 56,34 56,84 -80,72" fill="url(#deskFrontGrad)" class="ink-soft" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="-96,0 44,-14 102,16 -42,34" fill="url(#deskTopGrad)" class="ink-soft" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-64,6 L38,-4" stroke="#f0d7b4" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+      <polygon points="-96,0 -42,34 -42,48 -96,14" fill="#a87b4c" class="ink-soft" stroke-width="2.8" stroke-linejoin="round"/>
+      <polygon points="-42,34 102,16 102,30 -42,48" fill="#c0915c" class="ink-soft" stroke-width="2.8" stroke-linejoin="round"/>
+    </g>
+  `;
+}
+
+function drawClassmate(opts) {
+  const { x, y, scale = 0.72, hair = "tuft", skin = "#FFFFFF", hairColor = "#23222a", reaction = "look", facing = -1, blink = false } = opts;
+  const f = facing;
+  const headFill = skin === "#FFFFFF" ? "url(#headWhiteGrad)" : skin;
+
+  let hairBack = "";
+  let hairFront = "";
+  if (hair === "tuft") {
+    hairFront = `
+      <path d="M-10,-63 Q-18,-86 -28,-81" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1,-64 Q4,-91 -6,-94" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>
+      <path d="M10,-62 Q23,-84 30,-77" fill="none" stroke="#1e1d24" stroke-width="3.6" stroke-linecap="round"/>
+    `;
+  } else if (hair === "buzz") {
+    for (let a = -68; a <= 68; a += 19) {
+      const rad = (a - 90) * Math.PI / 180;
+      hairFront += `<line x1="${(Math.cos(rad)*61).toFixed(1)}" y1="${(Math.sin(rad)*61-4).toFixed(1)}" x2="${(Math.cos(rad)*73).toFixed(1)}" y2="${(Math.sin(rad)*73-4).toFixed(1)}" stroke="#1e1d24" stroke-width="3.2" stroke-linecap="round"/>`;
+    }
+  } else if (hair === "bob") {
+    hairBack = `<path d="M-67,-8 C-78,12 -74,48 -50,58 L50,58 C74,48 78,12 67,-8 Z" fill="${hairColor}" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>`;
+    hairFront = `
+      <path d="M-67,-10 C-74,-82 74,-82 67,-10 C56,-26 42,-28 28,-22 C16,-30 -16,-30 -28,-22 C-42,-28 -56,-26 -67,-10 Z"
+            fill="${hairColor}" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M-28,-50 Q0,-60 32,-48" fill="none" stroke="#4f4d5c" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    `;
+  } else if (hair === "curly") {
+    hairFront = `
+      <path d="M-62,-10 C-74,-42 -50,-72 -24,-64 C-4,-82 26,-78 44,-60 C72,-54 74,-22 60,-6 C42,-22 22,-30 0,-28 C-22,-30 -44,-20 -62,-10 Z"
+            fill="${hairColor}" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M-26,-52 Q6,-64 36,-48" fill="none" stroke="#ab8257" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+    `;
+  }
+
+  let mouthSVG = `<path d="M${-9*f},24 Q0,24 ${9*f},24" fill="none" stroke="#1e1d24" stroke-width="3.6" stroke-linecap="round"/>`;
+  let eyeR = 13;
+  let pupilX = 3.5 * f;
+  if (reaction === "shocked") {
+    mouthSVG = `<ellipse cx="${5*f}" cy="26" rx="8.5" ry="11.5" fill="#70242a" stroke="#1e1d24" stroke-width="3.4"/>`;
+    eyeR = 14.5;
+  } else if (reaction === "confused") {
+    mouthSVG = `<path d="M${-9*f},26 Q${1*f},19 ${11*f},26" fill="none" stroke="#1e1d24" stroke-width="3.6" stroke-linecap="round"/>`;
+  } else if (reaction === "laugh") {
+    mouthSVG = `<path d="M${-14*f},20 Q${4*f},42 ${18*f},20 Z" fill="#8f282e" stroke="#1e1d24" stroke-width="3.2"/>`;
+  }
+
+  const eyesSVG = blink
+    ? `<line x1="-25" y1="-6" x2="-9" y2="-6" stroke="#1e1d24" stroke-width="3.8" stroke-linecap="round"/>
+       <line x1="9" y1="-6" x2="25" y2="-6" stroke="#1e1d24" stroke-width="3.8" stroke-linecap="round"/>`
+    : `<circle cx="-17" cy="-6" r="${eyeR}" fill="#ffffff" stroke="#1e1d24" stroke-width="3.2"/>
+       <circle cx="${-17 + pupilX}" cy="-6" r="5" fill="#1e1d24"/>
+       <circle cx="${-19 + pupilX}" cy="-8" r="1.8" fill="#ffffff"/>
+       <circle cx="17" cy="-6" r="${eyeR}" fill="#ffffff" stroke="#1e1d24" stroke-width="3.2"/>
+       <circle cx="${17 + pupilX}" cy="-6" r="5" fill="#1e1d24"/>
+       <circle cx="${15 + pupilX}" cy="-8" r="1.8" fill="#ffffff"/>`;
+
+  return `
+    <g transform="translate(${x},${y}) scale(${scale})">
+      <path d="M-40,68 Q0,54 40,68 L48,160 L-48,160 Z" fill="#ffffff" stroke="#1e1d24" stroke-width="3.8" stroke-linejoin="round"/>
+      <polygon points="-24,62 0,88 24,62 0,72" fill="#edf1f6" stroke="#1e1d24" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-36,88 Q-60,122 -52,144 L-26,152" fill="none" stroke="#1e1d24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36,88 Q60,122 52,144 L26,152" fill="none" stroke="#1e1d24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      ${hairBack}
+      <circle cx="0" cy="-4" r="64" fill="${headFill}" stroke="#1e1d24" stroke-width="4"/>
+      ${hair === "bob" ? `<ellipse cx="-30" cy="14" rx="10" ry="5.5" fill="#f3a6a6" opacity="0.35"/><ellipse cx="30" cy="14" rx="10" ry="5.5" fill="#f3a6a6" opacity="0.35"/>` : ""}
+      ${hairFront}
+      ${eyesSVG}
+      ${mouthSVG}
+    </g>
+    ${drawSmallDesk(x + 8 * facing, y + 115 * scale, scale * 1.15)}
+  `;
+}
+
+function drawHeroStudent(opts) {
+  const {
+    x, y, scale = 1.0, facing = 1,
+    pose = "sit_idle", expr = "innocent",
+    speaking = false, mouthPhase = 0, blink = false, bobY = 0
+  } = opts;
+  const f = facing;
+
+  // Arms with smooth rounded cartoon mitten hands & curved elbows
+  let leftArm = `
+    <path d="M-36,118 Q-58,158 -42,192 L-16,200" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-12" cy="200" rx="17" ry="11" fill="#1e1d24"/>
+  `;
+  let rightArm = `
+    <path d="M36,118 Q58,158 44,192 L18,200" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="14" cy="200" rx="17" ry="11" fill="#1e1d24"/>
+  `;
+
+  if (pose === "point_explain") {
+    rightArm = `
+      <path d="M40,118 Q98,158 118,122 L126,82" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(126,74)">
+        <ellipse cx="0" cy="0" rx="16" ry="15" fill="#1e1d24"/>
+        <ellipse cx="-12" cy="-2" rx="8" ry="6" fill="#1e1d24" transform="rotate(-32 -12 -2)"/>
+        <path d="M2,-10 L6,-42" stroke="#1e1d24" stroke-width="11" stroke-linecap="round"/>
+      </g>
+    `;
+  } else if (pose === "shrug") {
+    leftArm = `
+      <path d="M-38,118 Q-92,150 -106,96" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round"/>
+      <ellipse cx="-109" cy="88" rx="16" ry="13" fill="#1e1d24" transform="rotate(-18 -109 88)"/>
+    `;
+    rightArm = `
+      <path d="M38,118 Q92,150 106,96" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round"/>
+      <ellipse cx="109" cy="88" rx="16" ry="13" fill="#1e1d24" transform="rotate(18 109 88)"/>
+    `;
+  } else if (pose === "hand_raise") {
+    rightArm = `
+      <path d="M38,116 Q84,54 78,-42" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round"/>
+      <ellipse cx="78" cy="-56" rx="14" ry="19" fill="#1e1d24"/>
+    `;
+  } else if (pose === "sit_nervous") {
+    leftArm = `
+      <path d="M-36,118 Q-58,158 -36,184 L-12,190" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-8" cy="192" rx="16" ry="10.5" fill="#1e1d24"/>
+    `;
+    rightArm = `
+      <path d="M36,118 Q36,162 8,186 L-12,192" fill="none" stroke="#1e1d24" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-14" cy="194" rx="16" ry="10.5" fill="#1e1d24"/>
+    `;
+  }
+
+  let browsSVG = "";
+  let eyesSVG = "";
+  let blush = "";
+  if (blink) {
+    eyesSVG = `
+      <path d="M-60,-10 Q-38,-2 -16,-10" fill="none" stroke="#1e1d24" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M16,-10 Q38,-2 60,-10" fill="none" stroke="#1e1d24" stroke-width="5.5" stroke-linecap="round"/>
+    `;
+  } else if (expr === "side_eye" || expr === "squint_tired") {
+    browsSVG = `
+      <path d="M-66,-40 Q-42,-52 -18,-34" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+      <path d="M18,-34 Q42,-52 66,-40" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+    `;
+    eyesSVG = `
+      <rect x="-62" y="-20" width="46" height="29" rx="14" fill="#ffffff" stroke="#1e1d24" stroke-width="4.5"/>
+      <rect x="16" y="-20" width="46" height="29" rx="14" fill="#ffffff" stroke="#1e1d24" stroke-width="4.5"/>
+      <circle cx="-30" cy="-6" r="7.5" fill="#1e1d24"/>
+      <circle cx="48" cy="-6" r="7.5" fill="#1e1d24"/>
+      <path d="M-64,-12 Q-38,-18 -14,-10" fill="none" stroke="#1e1d24" stroke-width="4.5"/>
+      <path d="M14,-10 Q38,-18 64,-12" fill="none" stroke="#1e1d24" stroke-width="4.5"/>
+    `;
+  } else if (expr === "nervous_sweat" || expr === "sad") {
+    browsSVG = `
+      <path d="M-66,-38 Q-44,-44 -22,-60" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+      <path d="M22,-60 Q44,-44 66,-38" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+    `;
+    eyesSVG = `
+      <ellipse cx="-38" cy="-12" rx="27" ry="29" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <ellipse cx="38" cy="-12" rx="27" ry="29" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <circle cx="-44" cy="-14" r="10.5" fill="#1e1d24"/>
+      <circle cx="-48" cy="-19" r="3.8" fill="#ffffff"/>
+      <circle cx="-40" cy="-10" r="1.8" fill="#ffffff"/>
+      <circle cx="32" cy="-14" r="10.5" fill="#1e1d24"/>
+      <circle cx="28" cy="-19" r="3.8" fill="#ffffff"/>
+      <circle cx="36" cy="-10" r="1.8" fill="#ffffff"/>
+    `;
+    blush = `<ellipse cx="-66" cy="24" rx="14" ry="7" fill="#f5a3a8" opacity="0.38"/><ellipse cx="66" cy="24" rx="14" ry="7" fill="#f5a3a8" opacity="0.38"/>`;
+  } else if (expr === "shocked") {
+    browsSVG = `
+      <path d="M-62,-68 Q-38,-84 -14,-64" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+      <path d="M14,-64 Q38,-84 62,-68" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+    `;
+    eyesSVG = `
+      <circle cx="-38" cy="-14" r="31" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <circle cx="38" cy="-14" r="31" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <circle cx="-38" cy="-14" r="7.5" fill="#1e1d24"/>
+      <circle cx="38" cy="-14" r="7.5" fill="#1e1d24"/>
+    `;
+  } else {
+    eyesSVG = `
+      <ellipse cx="-38" cy="-14" rx="27" ry="29" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <ellipse cx="38" cy="-14" rx="27" ry="29" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6"/>
+      <circle cx="-30" cy="-18" r="11" fill="#1e1d24"/>
+      <circle cx="-34" cy="-23" r="4" fill="#ffffff"/>
+      <circle cx="-27" cy="-14" r="1.8" fill="#ffffff"/>
+      <circle cx="46" cy="-18" r="11" fill="#1e1d24"/>
+      <circle cx="42" cy="-23" r="4" fill="#ffffff"/>
+      <circle cx="49" cy="-14" r="1.8" fill="#ffffff"/>
+    `;
+    blush = `<ellipse cx="-68" cy="22" rx="14" ry="7.5" fill="#f7a8ad" opacity="0.4"/><ellipse cx="68" cy="22" rx="14" ry="7.5" fill="#f7a8ad" opacity="0.4"/>`;
+  }
+
+  const openAmt = speaking ? Math.abs(Math.sin(mouthPhase * Math.PI * 1.15)) : 0;
+  let mouthSVG = "";
+  if (speaking && openAmt > 0.25) {
+    const ry = 9 + openAmt * 17;
+    const rx = expr === "shocked" ? 20 : 27;
+    mouthSVG = `
+      <ellipse cx="0" cy="48" rx="${rx}" ry="${ry.toFixed(1)}" fill="#701f26" stroke="#1e1d24" stroke-width="4.5"/>
+      <path d="M-${(rx-7).toFixed(1)},${(48 - ry*0.48).toFixed(1)} Q0,${(48 - ry*0.25).toFixed(1)} ${(rx-7).toFixed(1)},${(48 - ry*0.48).toFixed(1)}" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="${(48 + ry*0.52).toFixed(1)}" rx="${(rx*0.55).toFixed(1)}" ry="${(ry*0.32).toFixed(1)}" fill="#e6737c"/>
+    `;
+  } else if (expr === "smile" || expr === "innocent" || expr === "happy") {
+    mouthSVG = `<path d="M-28,42 Q0,64 28,42" fill="none" stroke="#1e1d24" stroke-width="5.2" stroke-linecap="round"/>`;
+  } else if (expr === "nervous_sweat") {
+    mouthSVG = `
+      <path d="M-32,54 Q0,38 32,54 Q28,66 -28,64 Z" fill="#ffffff" stroke="#1e1d24" stroke-width="4.2" stroke-linejoin="round"/>
+      <line x1="-26" y1="53" x2="26" y2="53" stroke="#1e1d24" stroke-width="3"/>
+    `;
+  } else if (expr === "sad") {
+    mouthSVG = `<path d="M-26,58 Q0,38 26,58" fill="none" stroke="#1e1d24" stroke-width="5.2" stroke-linecap="round"/>`;
+  } else if (expr === "shocked") {
+    mouthSVG = `<ellipse cx="0" cy="52" rx="18" ry="23" fill="#701f26" stroke="#1e1d24" stroke-width="4.6"/>`;
+  } else {
+    mouthSVG = `<line x1="-22" y1="50" x2="22" y2="50" stroke="#1e1d24" stroke-width="5" stroke-linecap="round"/>`;
+  }
+
+  return `
+    <g transform="translate(${x},${y + bobY}) scale(${scale})">
+      <!-- Ground contact shadow -->
+      <ellipse cx="-12" cy="458" rx="160" ry="26" fill="url(#floorShadowGrad)"/>
+
+      <!-- Chair -->
+      <rect x="64" y="130" width="21" height="188" rx="4" fill="#be905c" class="ink-soft" stroke-width="4"/>
+      <polygon points="48,266 130,256 146,276 64,288" fill="#d1a46e" class="ink-soft" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="48" y="280" width="15" height="165" rx="3" fill="#a27646" class="ink-soft" stroke-width="3.6"/>
+      <rect x="116" y="268" width="15" height="165" rx="3" fill="#a27646" class="ink-soft" stroke-width="3.6"/>
+
+      <!-- Tapered stick legs & rounded shoes -->
+      <path d="M-12,262 Q-70,298 -86,356 L-88,430" fill="none" stroke="#1e1d24" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22,262 Q-28,308 -42,366 L-44,442" fill="none" stroke="#1e1d24" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-116" cy="436" rx="44" ry="18" fill="#1e1d24" transform="rotate(-10 -116 436)"/>
+      <ellipse cx="-72" cy="448" rx="46" ry="19" fill="#1e1d24" transform="rotate(-8 -72 448)"/>
+
+      <!-- Rounded Red Backpack -->
+      <g transform="translate(20,98)">
+        <path d="M22,0 Q42,-16 54,0" fill="none" stroke="#b83238" stroke-width="8" stroke-linecap="round"/>
+        <rect x="8" y="-2" width="70" height="150" rx="30" fill="url(#backpackGrad)" stroke="#1e1d24" stroke-width="4.6"/>
+        <path d="M24,14 C58,14 66,46 66,118" fill="none" stroke="#ff8e91" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+        <rect x="28" y="64" width="44" height="58" rx="14" fill="#d3373c" stroke="#1e1d24" stroke-width="3.8"/>
+        <line x1="36" y1="80" x2="62" y2="80" stroke="#1e1d24" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Thai School Uniform: Navy Shorts & White Collared Shirt -->
+      <rect x="-46" y="216" width="96" height="58" rx="12" fill="#1e3154" stroke="#1e1d24" stroke-width="4.6"/>
+      <rect x="-46" y="216" width="96" height="17" fill="#3a2b20" stroke="#1e1d24" stroke-width="3.8"/>
+      <rect x="-12" y="215" width="24" height="19" rx="4" fill="#cfd4db" stroke="#1e1d24" stroke-width="3.2"/>
+
+      <path d="M-46,98 Q0,84 46,98 Q56,158 54,220 L-54,220 Q-56,158 -46,98 Z" fill="#ffffff" stroke="#1e1d24" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M-12,106 L-12,218" stroke="#dce2ea" stroke-width="3"/>
+      <rect x="-42" y="138" width="29" height="29" rx="4" fill="none" stroke="#c3cbd6" stroke-width="2.5"/>
+      <text x="-27.5" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="#2b4c8c">ส.น.</text>
+      <polygon points="-32,88 0,126 32,88 0,104" fill="#edf2f7" stroke="#1e1d24" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- Curved Backpack Strap -->
+      <path d="M22,94 C38,124 38,170 34,218" fill="none" stroke="#e5484d" stroke-width="15" stroke-linecap="round"/>
+      <path d="M22,94 C38,124 38,170 34,218" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Short Sleeves -->
+      <path d="M-44,98 Q-68,118 -72,138 L-44,154 Q-30,136 -28,120 Z" fill="#ffffff" stroke="#1e1d24" stroke-width="4.4" stroke-linejoin="round"/>
+      <path d="M44,98 Q70,118 74,138 L46,154 Q32,136 30,120 Z" fill="#f1f5f9" stroke="#1e1d24" stroke-width="4.4" stroke-linejoin="round"/>
+
+      ${leftArm}
+      ${rightArm}
+
+      <!-- Smooth Big Round Sticku Head -->
+      <g transform="translate(0, -14)">
+        <path d="M-12,-106 Q-22,-136 -38,-128" fill="none" stroke="#1e1d24" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M4,-108 Q6,-142 -6,-148" fill="none" stroke="#1e1d24" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M18,-104 Q38,-132 48,-122" fill="none" stroke="#1e1d24" stroke-width="4.8" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="108" fill="url(#headWhiteGrad)" stroke="#1e1d24" stroke-width="5.2"/>
+        <g transform="translate(${f === -1 ? -6 : 6}, 0) scale(${f === -1 ? 1 : -1}, 1)">
+          ${blush}
+          ${browsSVG}
+          ${eyesSVG}
+          ${mouthSVG}
+        </g>
+      </g>
+
+      <!-- Foreground Wooden Student Desk -->
+      <g transform="translate(-148, 198)">
+        <rect x="-12" y="40" width="21" height="248" rx="3" fill="#a87b4c" class="ink-soft" stroke-width="4"/>
+        <rect x="234" y="28" width="21" height="248" rx="3" fill="#a87b4c" class="ink-soft" stroke-width="4"/>
+        <polygon points="-24,18 272,6 272,118 -24,132" fill="url(#deskFrontGrad)" class="ink-soft" stroke-width="4.2" stroke-linejoin="round"/>
+        <polygon points="-58,-4 220,-28 292,8 -10,36" fill="url(#deskTopGrad)" class="ink-soft" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M-10,-2 L180,-18" stroke="#f5dfbe" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+        <polygon points="-58,-4 -10,36 -10,56 -58,18" fill="#9c7042" class="ink-soft" stroke-width="3.8" stroke-linejoin="round"/>
+        <polygon points="-10,36 292,8 292,26 -10,56" fill="#b88854" class="ink-soft" stroke-width="3.8" stroke-linejoin="round"/>
+      </g>
+    </g>
+  `;
+}
+
+function drawThaiTeacher(opts) {
+  const {
+    x, y, scale = 1.0, facing = 1,
+    shirt = TEACHER_SHIRT,
+    pose = "hands_on_hips", expr = "stern",
+    speaking = false, mouthPhase = 0, blink = false, bobY = 0
+  } = opts;
+  const shirtDark = shadeHex(shirt, -18);
+  const shirtMid = shadeHex(shirt, -8);
+  const shirtLight = shadeHex(shirt, 18);
+  const flipX = facing < 0 ? -1 : 1;
+
+  // Stylized-realistic 5.1-head anatomy: natural shoulders, wrists, 5-finger hands
+  let backArm = "";
+  let frontArm = "";
+
+  if (pose === "point_scold") {
+    // Back arm tucked naturally behind hip
+    backArm = `
+      <path d="M-58,154 C-90,178 -106,222 -96,262 C-90,282 -76,298 -62,306 L-44,288 C-56,278 -64,264 -66,248 C-70,224 -60,200 -42,184 Z"
+            fill="${shirtDark}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <!-- Subtle rolled cuff -->
+      <path d="M-98,242 C-88,248 -72,250 -62,246 L-60,264 C-72,268 -88,266 -98,260 Z"
+            fill="${shirtMid}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Back hand peeking at hip with fingers -->
+      <path d="M-64,296 C-56,292 -42,296 -38,308 C-34,320 -42,332 -54,332 C-66,332 -74,322 -72,310 C-72,304 -68,298 -64,296 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2"/>
+    `;
+    // Front arm raised with rolled cuff, tapered forearm, pointing index & 3 curled fingers
+    frontArm = `
+      <path d="M62,150 C96,162 118,180 130,204 L94,228 C82,208 68,196 50,188 Z"
+            fill="${shirt}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <!-- Cuff fold -->
+      <path d="M84,214 L128,186 C136,194 142,206 140,216 L96,240 C88,234 82,224 84,214 Z"
+            fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Forearm tapering smoothly to wrist -->
+      <path d="M126,204 C162,194 196,188 220,188 L222,212 C198,216 164,224 120,232 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Natural pointing hand (index extended, thumb up/tucked, 3 curled fingers) -->
+      <g transform="translate(218,196)">
+        <!-- Palm base -->
+        <path d="M-2,-10 C12,-14 24,-14 34,-12 C48,-12 72,-16 74,-8 C76,-1 54,2 38,3 C44,6 42,14 30,15 C36,18 32,26 22,26 C26,30 20,36 10,35 C0,34 -8,28 -10,18 C-12,8 -8,-6 -2,-10 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Thumb -->
+        <path d="M2,-10 C8,-20 20,-18 22,-8 C18,-2 8,-2 2,-10 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Finger crease lines -->
+        <path d="M16,4 L34,4 M14,14 L28,14 M12,24 L22,24" stroke="#b57d58" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    `;
+  } else if (pose === "hands_on_hips") {
+    // Back arm angled outward resting on rear hip
+    backArm = `
+      <path d="M-56,154 C-94,174 -118,208 -126,244 L-94,254 C-86,226 -70,204 -46,190 Z"
+            fill="${shirtDark}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-126,244 C-126,278 -102,316 -70,340 L-52,320 C-78,298 -90,276 -94,254 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-130,234 L-88,244 L-92,262 L-132,252 Z"
+            fill="${shirtMid}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Curled fingers resting on hip -->
+      <path d="M-74,322 C-62,316 -46,320 -42,332 C-38,342 -48,354 -62,354 C-74,354 -82,344 -80,334 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-66,332 L-48,334 M-68,341 L-50,343" stroke="#b57d58" stroke-width="2.2" stroke-linecap="round"/>
+    `;
+    // Front arm akimbo with thumb tucked behind and 4 curled fingers gripping waist
+    frontArm = `
+      <path d="M62,150 C108,174 134,210 144,248 L108,258 C98,228 80,206 52,190 Z"
+            fill="${shirt}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M144,248 C142,286 116,320 78,344 L60,322 C88,300 104,278 108,258 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M100,248 L146,236 L150,254 L104,266 Z"
+            fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Real hand wrapping waist -->
+      <g transform="translate(64,332)">
+        <path d="M22,-10 C12,-14 -4,-10 -12,-4 C-22,2 -22,10 -14,12 C-20,16 -18,24 -8,24 C-12,28 -6,34 6,32 C16,30 26,22 28,8 C30,-2 28,-8 22,-10 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M-8,8 L10,6 M-8,16 L10,14 M-4,24 L10,22" stroke="#b57d58" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    `;
+  } else if (pose === "shocked_lean") {
+    backArm = `
+      <path d="M-54,154 C-92,180 -116,216 -128,252 L-96,262 C-86,234 -70,210 -44,194 Z"
+            fill="${shirtDark}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M-128,252 L-160,324 L-134,336 L-98,264 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-132,242 L-90,254 L-94,270 L-134,258 Z"
+            fill="${shirtMid}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Open splayed shocked hand -->
+      <g transform="translate(-152,336) rotate(18)">
+        <path d="M-12,-8 C-16,-2 -28,2 -26,10 C-24,14 -14,12 -10,10 C-14,18 -20,30 -12,34 C-6,36 0,24 2,16 C4,24 4,38 12,38 C18,38 16,22 14,14 C18,22 26,32 32,28 C36,24 24,10 18,4 C20,-4 16,-14 4,-16 C-4,-16 -10,-12 -12,-8 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.1" stroke-linejoin="round"/>
+      </g>
+    `;
+    frontArm = `
+      <path d="M64,154 C104,180 128,218 140,254 L106,266 C94,234 76,208 50,192 Z"
+            fill="${shirt}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M138,254 L178,318 L152,334 L106,266 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M100,252 L144,238 L148,256 L104,270 Z"
+            fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Open splayed shocked hand -->
+      <g transform="translate(172,330) rotate(-26)">
+        <path d="M-14,-8 C-12,-18 2,-22 10,-14 C18,-8 32,-12 34,-4 C36,2 22,6 14,6 C24,10 34,20 30,26 C26,32 14,22 8,16 C12,26 14,38 6,40 C0,40 -2,26 -4,18 C-6,28 -12,38 -18,36 C-24,32 -16,16 -12,10 C-22,12 -30,8 -28,0 C-26,-6 -18,-6 -14,-8 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.1" stroke-linejoin="round"/>
+      </g>
+    `;
+  } else {
+    // idle / explain with open welcoming palm
+    frontArm = `
+      <path d="M62,152 C100,178 120,212 128,246 L94,256 C86,228 72,206 48,190 Z"
+            fill="${shirt}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M126,244 L178,228 L184,252 L114,268 Z"
+            fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M88,242 L130,232 L134,248 L92,258 Z"
+            fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+      <g transform="translate(184,236) rotate(-14)">
+        <path d="M-6,-10 C2,-20 14,-20 16,-10 C24,-10 38,-14 40,-6 C42,0 26,4 18,5 C28,8 34,14 30,20 C26,24 14,18 8,15 C14,22 10,28 2,26 C-6,24 -12,16 -12,6 C-12,-2 -10,-6 -6,-10 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.1" stroke-linejoin="round"/>
+      </g>
+    `;
+  }
+
+  // Natural balanced facial features (3/4 perspective)
+  let brows = `
+    <path d="M-2,2 Q18,-8 36,1" fill="none" stroke="#1e1d24" stroke-width="6" stroke-linecap="round"/>
+    <path d="M52,1 Q68,-8 82,2" fill="none" stroke="#1e1d24" stroke-width="5.6" stroke-linecap="round"/>
+  `;
+  let eyeL = `<ellipse cx="18" cy="24" rx="13" ry="14.5" fill="#ffffff" stroke="#1e1d24" stroke-width="2.8"/><circle cx="23" cy="25" r="5.6" fill="#261f1a"/><circle cx="21" cy="22" r="2" fill="#fff"/>`;
+  let eyeR = `<ellipse cx="66" cy="24" rx="11.5" ry="13.5" fill="#ffffff" stroke="#1e1d24" stroke-width="2.8"/><circle cx="69" cy="25" r="5.2" fill="#261f1a"/><circle cx="67" cy="22" r="1.9" fill="#fff"/>`;
+
+  if (blink) {
+    eyeL = `<path d="M5,25 Q18,31 31,25" fill="none" stroke="#1e1d24" stroke-width="3.8" stroke-linecap="round"/>`;
+    eyeR = `<path d="M54,25 Q66,31 78,25" fill="none" stroke="#1e1d24" stroke-width="3.8" stroke-linecap="round"/>`;
+  } else if (expr === "stern" || expr === "annoyed") {
+    brows = `
+      <path d="M-2,-1 Q18,6 37,12" fill="none" stroke="#1e1d24" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M51,12 Q67,4 82,-2" fill="none" stroke="#1e1d24" stroke-width="6" stroke-linecap="round"/>
+    `;
+  } else if (expr === "shocked") {
+    brows = `
+      <path d="M-4,-12 Q18,-26 36,-10" fill="none" stroke="#1e1d24" stroke-width="5.8" stroke-linecap="round"/>
+      <path d="M50,-10 Q67,-26 84,-12" fill="none" stroke="#1e1d24" stroke-width="5.5" stroke-linecap="round"/>
+    `;
+    eyeL = `<ellipse cx="18" cy="24" rx="15.5" ry="18" fill="#ffffff" stroke="#1e1d24" stroke-width="2.8"/><circle cx="21" cy="24" r="4.4" fill="#261f1a"/>`;
+    eyeR = `<ellipse cx="66" cy="24" rx="13.5" ry="17" fill="#ffffff" stroke="#1e1d24" stroke-width="2.8"/><circle cx="68" cy="24" r="4.2" fill="#261f1a"/>`;
+  }
+
+  const openAmt = speaking ? Math.abs(Math.sin(mouthPhase * Math.PI * 1.15)) : 0;
+  let mouth = `<path d="M24,78 Q44,74 60,80" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>`;
+  if (expr === "shocked") {
+    mouth = `<ellipse cx="44" cy="84" rx="14" ry="22" fill="#6b1c22" stroke="#1e1d24" stroke-width="3.6"/>
+             <ellipse cx="44" cy="96" rx="8.5" ry="6" fill="#e6737c"/>`;
+  } else if (speaking && openAmt > 0.22) {
+    const ry = 7 + openAmt * 15;
+    mouth = `<ellipse cx="42" cy="80" rx="15" ry="${ry.toFixed(1)}" fill="#6b1c22" stroke="#1e1d24" stroke-width="3.6"/>
+             <ellipse cx="42" cy="${(80 + ry * 0.45).toFixed(1)}" rx="8.5" ry="${(ry * 0.3).toFixed(1)}" fill="#e6737c"/>`;
+  } else if (expr === "smile" || expr === "happy") {
+    mouth = `<path d="M22,74 Q44,94 64,74" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>`;
+  } else if (expr === "stern") {
+    mouth = `<path d="M22,84 Q44,72 62,82" fill="none" stroke="#1e1d24" stroke-width="4" stroke-linecap="round"/>`;
+  }
+
+  return `
+    <g transform="translate(${x},${y + bobY}) scale(${flipX * scale}, ${scale})">
+      <!-- Ground shadow under separated A-stance feet -->
+      <ellipse cx="8" cy="702" rx="138" ry="20" fill="url(#floorShadowGrad)"/>
+
+      <!-- 3/4 Stance Legs: Subtle A-stance, natural thigh/knee/calf taper & hem break -->
+      <!-- Back Leg (left, stepped slightly back) -->
+      <path d="M-48,402 C-58,472 -68,538 -74,606 L-78,660 L-26,662 L-22,608 C-14,548 -4,484 6,426 Z"
+            fill="#a78d69" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Front Leg (right, slight forward stride) -->
+      <path d="M2,420 C12,486 20,548 26,608 L30,668 L84,664 L80,606 C76,538 70,472 62,402 Z"
+            fill="url(#chinoGrad)" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Hip/pelvis bridge behind belt -->
+      <path d="M-50,394 L64,394 L66,432 C34,442 -18,442 -50,430 Z" fill="#b49a75" stroke="#1e1d24" stroke-width="3.2"/>
+      <!-- Chino seam & knee fabric folds -->
+      <path d="M-58,540 Q-44,546 -32,538 M42,542 Q56,548 70,540" fill="none" stroke="#856b4b" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M-68,644 Q-50,652 -32,644 M38,650 Q56,658 76,648" fill="none" stroke="#7d6445" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- True 3/4 Perspective Casual Leather Loafers -->
+      <!-- Back Loafer (left) -->
+      <g transform="translate(-52, 658)">
+        <!-- Ankle & sock peek -->
+        <rect x="-14" y="-8" width="32" height="14" rx="4" fill="#2c2f3a" stroke="#1e1d24" stroke-width="2.8"/>
+        <!-- Shoe upper -->
+        <path d="M-24,4 C-30,10 -32,24 -24,32 L40,32 C56,30 62,22 52,14 C38,4 22,2 8,-2 C-6,-4 -18,-2 -24,4 Z"
+              fill="#4e3b2d" stroke="#1e1d24" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Vamp / penny strap detail -->
+        <path d="M4,6 Q18,12 30,8" fill="none" stroke="#36271c" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Light rubber sole rim -->
+        <path d="M-24,32 L46,32 C54,32 58,28 58,25 L-26,25 C-28,28 -27,32 -24,32 Z"
+              fill="#dfd4c4" stroke="#1e1d24" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <!-- Front Loafer (right, angled forward) -->
+      <g transform="translate(56, 666)">
+        <!-- Ankle & sock peek -->
+        <rect x="-16" y="-8" width="34" height="14" rx="4" fill="#2c2f3a" stroke="#1e1d24" stroke-width="2.8"/>
+        <!-- Shoe upper -->
+        <path d="M-24,4 C-30,12 -30,24 -22,34 L48,34 C66,32 72,22 60,12 C44,2 26,0 10,-2 C-6,-4 -18,-2 -24,4 Z"
+              fill="#634b39" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Vamp stitching & shine -->
+        <path d="M6,6 Q22,12 36,8" fill="none" stroke="#3f2d20" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M26,12 Q42,12 52,18" fill="none" stroke="#8a6c54" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+        <!-- Light rubber sole rim -->
+        <path d="M-22,34 L54,34 C64,34 68,28 66,25 L-24,25 C-26,28 -26,33 -22,34 Z"
+              fill="#e6dccd" stroke="#1e1d24" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+
+      ${backArm}
+
+      <!-- Tailored Casual Rolled-Sleeve Shirt (NO tie) -->
+      <path d="M-60,152 C-24,132 34,132 64,152 C74,218 72,308 66,396 L-52,396 C-60,308 -64,218 -60,152 Z"
+            fill="${shirt}" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Soft waist shading -->
+      <path d="M-58,154 L-26,144 L-32,394 L-50,394 C-58,308 -62,218 -58,154 Z" fill="${shirtDark}" opacity="0.34"/>
+      <!-- Shirt placket & pearl buttons -->
+      <rect x="6" y="158" width="14" height="236" fill="${shirtDark}" opacity="0.2"/>
+      <circle cx="13" cy="212" r="3.4" fill="#eef3f8" stroke="#1e1d24" stroke-width="1.8"/>
+      <circle cx="13" cy="268" r="3.4" fill="#eef3f8" stroke="#1e1d24" stroke-width="1.8"/>
+      <circle cx="13" cy="324" r="3.4" fill="#eef3f8" stroke="#1e1d24" stroke-width="1.8"/>
+      <!-- Subtle chest pocket -->
+      <path d="M28,214 L60,214 L60,244 Q44,252 28,244 Z" fill="none" stroke="${shirtDark}" stroke-width="2.2"/>
+
+      <!-- Leather Belt with buckle -->
+      <rect x="-54" y="384" width="122" height="24" rx="4" fill="#4f3a29" stroke="#1e1d24" stroke-width="3.4"/>
+      <rect x="4" y="381" width="28" height="30" rx="4" fill="#d3d7de" stroke="#1e1d24" stroke-width="3"/>
+
+      <!-- Neck with trapezius slope & Open Casual Collar -->
+      <path d="M-16,112 L32,112 L38,162 C20,174 -2,174 -16,160 Z" fill="#dca47c" stroke="#1e1d24" stroke-width="3.2"/>
+      <path d="M-36,140 L-6,184 L12,164 L-20,130 Z" fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M50,140 L22,184 L12,164 L36,130 Z" fill="${shirtLight}" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+
+      <!-- Balanced 3/4 Thai Male Teacher Head (5.1-head proportion) -->
+      <g transform="translate(8, 36) rotate(${pose === 'shocked_lean' ? 4 : 0})">
+        <!-- Back tapered hair mass behind ear -->
+        <path d="M-58,-12 C-66,-68 -36,-104 16,-102 C62,-100 84,-70 80,-28 L66,-18 L-58,-12 Z"
+              fill="#191b22" stroke="#1e1d24" stroke-width="3.4"/>
+
+        <!-- Ear placed naturally at eye-to-nose level -->
+        <ellipse cx="-56" cy="30" rx="14" ry="21" fill="#e2ac84" stroke="#1e1d24" stroke-width="3.2"/>
+        <path d="M-59,22 Q-51,28 -57,38" fill="none" stroke="#b57d58" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Smooth anatomical 3/4 face & tapered jaw -->
+        <path d="M-52,-12 C-52,-76 68,-78 76,-12 C80,26 76,66 56,88 C36,110 -12,108 -34,84 C-52,64 -52,22 -52,-12 Z"
+              fill="url(#skinGrad)" stroke="#1e1d24" stroke-width="3.6" stroke-linejoin="round"/>
+        <!-- Subtle warm cheek & jaw shade -->
+        <ellipse cx="4" cy="52" rx="12" ry="6" fill="#eb9b90" opacity="0.2"/>
+        <path d="M-34,70 C-10,100 32,102 54,84 C26,92 -12,88 -34,70 Z" fill="#cb926b" opacity="0.34"/>
+
+        <!-- 3-Layer Modern Textured Side-Part Hair + Sideburn -->
+        <path d="M-58,4 C-66,-36 -48,-82 4,-92 C48,-100 82,-76 80,-38 C70,-52 54,-58 34,-54 C14,-50 -4,-44 -20,-42 C-34,-40 -42,-26 -44,6 L-48,26 L-56,22 Z"
+              fill="url(#hairDarkGrad)" stroke="#1e1d24" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Natural swept quiff layer -->
+        <path d="M-12,-86 C16,-98 54,-92 78,-64 C66,-68 50,-66 34,-60 C14,-52 -4,-60 -12,-86 Z"
+              fill="#2c313d" stroke="#1e1d24" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Soft glossy hair ribbon highlight -->
+        <path d="M-20,-72 Q14,-84 48,-72" fill="none" stroke="#5a6378" stroke-width="5" stroke-linecap="round" opacity="0.62"/>
+
+        <!-- Eyes & Brows -->
+        ${eyeL}${eyeR}${brows}
+
+        <!-- Sleek Slim Glasses angled smoothly in 3/4 -->
+        <g stroke="#262832" stroke-width="2.8" fill="url(#lensGrad)">
+          <rect x="-4" y="7" width="44" height="33" rx="10"/>
+          <rect x="46" y="8" width="38" height="32" rx="9"/>
+        </g>
+        <path d="M4,14 L14,14 M53,15 L61,15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+        <line x1="40" y1="22" x2="46" y2="22" stroke="#262832" stroke-width="3.2"/>
+        <line x1="-50" y1="22" x2="-4" y2="21" stroke="#262832" stroke-width="2.8"/>
+
+        <!-- Clean 3/4 nose bridge & tip -->
+        <path d="M46,34 Q58,48 47,58 Q39,60 35,56" fill="none" stroke="#b57d58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M46,34 Q57,48 48,57" fill="none" stroke="#1e1d24" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Mouth -->
+        ${mouth}
+      </g>
+
+      ${frontArm}
+    </g>
+  `;
+}
+
+function drawFX(fxStr, t, camera) {
+  if (!fxStr || fxStr === "none") return "";
+  const list = fxStr.split(",").map(s => s.trim());
+  let out = "";
+  const wobble = Math.sin(t * 14) * 5;
+
+  if (list.includes("sweat_drop")) {
+    const sx = camera === "two_shot_right" ? 355 : camera === "student_closeup" ? 865 : 865;
+    const sy = (camera === "student_closeup" ? 1020 : 1030) + ((t * 24) % 18);
+    out += `
+      <g transform="translate(${sx},${sy})">
+        <path d="M0,-28 C18,0 24,26 0,34 C-24,26 -18,0 0,-28 Z" fill="url(#sweatGrad)" stroke="#1e1d24" stroke-width="3.6"/>
+        <ellipse cx="-6" cy="8" rx="4.5" ry="9" fill="#ffffff" opacity="0.88"/>
+      </g>
+    `;
+  }
+  if (list.includes("question_marks")) {
+    const qx = camera === "student_closeup" ? 560 : 720;
+    const qy = 700 + wobble;
+    out += `
+      <text x="${qx}" y="${qy}" font-size="88" font-weight="900" fill="#ffdf40" stroke="#1e1d24" stroke-width="4.5">?</text>
+      <text x="${qx + 68}" y="${qy + 26}" font-size="64" font-weight="900" fill="#ff6b6b" stroke="#1e1d24" stroke-width="3.8">?</text>
+    `;
+  }
+  if (list.includes("shock_lines")) {
+    for (let i = 0; i < 16; i++) {
+      const ang = (i * 22.5 + Math.floor(t * 12) * 3) * Math.PI / 180;
+      const x1 = 540 + Math.cos(ang) * 280, y1 = 800 + Math.sin(ang) * 360;
+      const x2 = 540 + Math.cos(ang) * 840, y2 = 800 + Math.sin(ang) * 1120;
+      out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e1d24" stroke-width="5" opacity="0.2"/>`;
+    }
+  }
+  return out;
+}
+
+let OUT_W = 1080;
+let OUT_H = 1920;
+
+window.initScene = function(timeline) {
+  TIMELINE = timeline;
+  TEACHER_SHIRT = timeline.teacher_shirt_color || "#3E6299";
+  BOARD_TEXT = timeline.board_text || "";
+  OUT_W = Number(timeline.width || 1080);
+  OUT_H = Number(timeline.height || 1920);
+  const svg = el("scene");
+  svg.setAttribute("viewBox", `0 0 ${OUT_W} ${OUT_H}`);
+  svg.setAttribute("width", String(OUT_W));
+  svg.setAttribute("height", String(OUT_H));
+  svg.style.width = `${OUT_W}px`;
+  svg.style.height = `${OUT_H}px`;
+  document.documentElement.style.width = `${OUT_W}px`;
+  document.documentElement.style.height = `${OUT_H}px`;
+  document.body.style.width = `${OUT_W}px`;
+  document.body.style.height = `${OUT_H}px`;
+  window.setFrame(0);
+};
+
+window.setFrame = function(t) {
+  if (!TIMELINE) return;
+  const beats = TIMELINE.beats || [];
+  const outro = TIMELINE.outro || { type: "none", start: TIMELINE.duration, end: TIMELINE.duration };
+
+  const inOutro = outro.type === "zoom_freeze" && t >= outro.start;
+  let active = beats[beats.length - 1];
+  for (const b of beats) {
+    if (t >= b.start && t < b.pause_end) { active = b; break; }
+  }
+  if (!active) return;
+
+  const cam = active.camera || "two_shot_right";
+  const isRightLayout = cam === "two_shot_right";
+  const speaking = !inOutro && t >= active.speech_start && t <= active.speech_end;
+  const teacherSpeaking = speaking && active.speaker === "teacher";
+  const studentSpeaking = speaking && active.speaker !== "teacher";
+  const mouthPhase = Math.max(0, t - active.speech_start) * 5.2;
+  const blinkTeacher = !inOutro && ((t % 3.7) > 3.56);
+  const blinkStudent = !inOutro && (((t + 1.4) % 3.1) > 2.97);
+  const tBob = teacherSpeaking ? Math.sin(t * 16) * 5 : 0;
+  const sBob = studentSpeaking ? Math.sin(t * 18) * 4.5 : 0;
+  const clsReact = active.class_reaction || "look";
+
+  el("roomLayer").innerHTML = buildRoomSVG(isRightLayout ? "right" : "left", BOARD_TEXT);
+
+  let actors = "";
+  if (isRightLayout) {
+    actors += drawClassmate({ x: 315, y: 800, scale: 0.72, hair: "bob", skin: "#E9BA96", reaction: clsReact, facing: 1 });
+    actors += drawClassmate({ x: 468, y: 782, scale: 0.68, hair: "buzz", skin: "#FFFFFF", reaction: clsReact, facing: 1 });
+    actors += drawClassmate({ x: 590, y: 828, scale: 0.75, hair: "tuft", skin: "#FFFFFF", reaction: clsReact, facing: 1 });
+    actors += drawClassmate({ x: 148, y: 858, scale: 0.78, hair: "curly", skin: "#FFFFFF", hairColor: "#8b663f", reaction: clsReact, facing: 1 });
+
+    actors += drawHeroStudent({
+      x: 270, y: 1125, scale: 1.06, facing: 1,
+      pose: active.student_pose, expr: active.student_expression,
+      speaking: studentSpeaking, mouthPhase, blink: blinkStudent, bobY: sBob
+    });
+    actors += drawThaiTeacher({
+      x: 840, y: 695, scale: 1.15, facing: -1,
+      pose: active.teacher_pose, expr: active.teacher_expression,
+      speaking: teacherSpeaking, mouthPhase, blink: blinkTeacher, bobY: tBob
+    });
+  } else {
+    actors += drawClassmate({ x: 675, y: 780, scale: 0.68, hair: "buzz", skin: "#FFFFFF", reaction: clsReact, facing: -1 });
+    actors += drawClassmate({ x: 870, y: 786, scale: 0.72, hair: "bob", skin: "#E9BA96", reaction: clsReact, facing: -1 });
+    actors += drawClassmate({ x: 525, y: 830, scale: 0.75, hair: "tuft", skin: "#FFFFFF", reaction: clsReact, facing: -1 });
+    actors += drawClassmate({ x: 965, y: 865, scale: 0.78, hair: "curly", skin: "#FFFFFF", hairColor: "#8b663f", reaction: clsReact, facing: -1 });
+
+    actors += drawThaiTeacher({
+      x: 225, y: 710, scale: 1.15, facing: 1,
+      pose: active.teacher_pose, expr: active.teacher_expression,
+      speaking: teacherSpeaking, mouthPhase, blink: blinkTeacher, bobY: tBob
+    });
+    actors += drawHeroStudent({
+      x: 780, y: 1125, scale: 1.06, facing: -1,
+      pose: active.student_pose, expr: active.student_expression,
+      speaking: studentSpeaking, mouthPhase, blink: blinkStudent, bobY: sBob
+    });
+  }
+
+  el("actorsLayer").innerHTML = actors;
+  el("fxLayer").innerHTML = drawFX(active.fx, t, cam);
+
+  const isLandscape = OUT_W > OUT_H;
+  const baseScale = Math.max(OUT_W / 1080, OUT_H / 1920);
+  let zoom = baseScale, cx = 540, cy = isLandscape ? 980 : 960, rot = 0;
+  const beatDur = Math.max(0.2, active.pause_end - active.start);
+  const p = Math.min(1, Math.max(0, (t - active.start) / beatDur));
+
+  if (cam === "wide_class") { zoom = baseScale * (0.98 + p * 0.03); cx = 540; cy = isLandscape ? 920 : 960; }
+  else if (cam === "two_shot_right") { zoom = baseScale * (1.0 + p * 0.03); cx = 540; cy = isLandscape ? 915 : 950; }
+  else if (cam === "two_shot_left") { zoom = baseScale * (1.0 + p * 0.03); cx = 540; cy = isLandscape ? 920 : 955; }
+  else if (cam === "student_closeup") { zoom = baseScale * (isLandscape ? 1.15 : 1.48) + p * 0.06; cx = 720; cy = isLandscape ? 1090 : 1140; }
+  else if (cam === "teacher_shock_zoom") { zoom = baseScale * (isLandscape ? 1.18 : 1.52) + p * 0.12; cx = 265; cy = isLandscape ? 810 : 830; rot = Math.sin(t * 26) * 0.4; }
+
+  const overlay = el("outroOverlay");
+  if (inOutro) {
+    const op = Math.min(1, (t - outro.start) / Math.max(0.3, outro.duration_sec));
+    const ease = 1 - Math.pow(1 - op, 3);
+    cx = outro.target === "student" ? 720 : 265;
+    cy = outro.target === "student" ? 1090 : 820;
+    zoom = baseScale * (isLandscape ? 1.3 : 1.62) + ease * 0.3;
+    rot = -2.2 * ease;
+    overlay.setAttribute("opacity", "1");
+    let lines = "";
+    const ocx = OUT_W / 2;
+    const ocy = OUT_H / 2;
+    for (let i = 0; i < 20; i++) {
+      const a = (i * 18) * Math.PI / 180;
+      lines += `<line x1="${(ocx + Math.cos(a)*(OUT_W*0.24)).toFixed(1)}" y1="${(ocy + Math.sin(a)*(OUT_H*0.22)).toFixed(1)}" x2="${(ocx + Math.cos(a)*(OUT_W*1.1)).toFixed(1)}" y2="${(ocy + Math.sin(a)*(OUT_H*1.1)).toFixed(1)}" stroke="#ffffff" stroke-width="${i % 2 === 0 ? 7 : 3}" opacity="0.28"/>`;
+    }
+    overlay.innerHTML = `<rect width="${OUT_W}" height="${OUT_H}" fill="url(#vignetteGrad)"/>${lines}`;
+  } else {
+    overlay.setAttribute("opacity", "0");
+    overlay.innerHTML = "";
+  }
+
+  const tx = (OUT_W / 2) - cx * zoom;
+  const ty = (OUT_H / 2) - cy * zoom;
+  el("cameraRoot").setAttribute(
+    "transform",
+    `rotate(${rot.toFixed(2)} ${OUT_W / 2} ${OUT_H / 2}) translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${zoom.toFixed(4)})`
+  );
+};
+</script>
+</body>
+</html>
