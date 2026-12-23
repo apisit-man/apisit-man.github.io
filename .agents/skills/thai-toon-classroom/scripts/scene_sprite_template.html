@@ -151,10 +151,17 @@ function drawSpriteChar(cfg, opts) {
   const flipX = (desiredFace === cfg.nativeFace) ? 1 : -1;
   const level = getSpeechLevel(t, speaking);
 
-  // Lively speaking bounce + subtle squash-and-stretch
-  const bounce = speaking ? Math.abs(Math.sin(t * 14)) * (isTeacher ? -9 : -11) : 0;
-  const sy = speaking ? (1 + Math.sin(t * 14) * 0.016) : 1;
-  const sx = speaking ? (1 - Math.sin(t * 14) * 0.011) : 1;
+  // Grounded TV-cartoon motion: feet stay planted on the floor shadow (bounce = 0)
+  // Subtle speech-envelope-gated squash-and-stretch + calm idle breathing
+  const bounce = 0;
+  const phaseOffset = isTeacher ? 0.0 : 1.7;
+  const speechEnv = speaking ? Math.min(1, Math.max(0, level * 1.15)) : 0;
+  const talkWave = Math.sin(t * 8.5 + phaseOffset);
+  const breathWave = Math.sin(t * 2.1 + phaseOffset) * 0.0018;
+  const syAmp = isTeacher ? 0.005 : 0.006;
+  const sxAmp = isTeacher ? 0.003 : 0.004;
+  const sy = 1 + breathWave + (talkWave * syAmp * speechEnv);
+  const sx = 1 - breathWave * 0.45 - (talkWave * sxAmp * speechEnv);
 
   // Ground contact shadow ellipse anchored at feet
   const shadowRx = isTeacher ? 132 : 108;

@@ -1,6 +1,6 @@
 ---
 name: thai-toon-classroom
-description: Creates vertical (9:16) Thai classroom comedy cartoon shorts in a cohesive Studio 2D TV-cartoon style using transparent AI-generated character sprites (Thai male teacher in rolled-sleeve navy shirt, khaki chinos, glasses + Thai schoolboy in white uniform, navy shorts, red backpack) over a painted 2D Thai classroom background with dynamic chalkboard text, speaking bounce motion, camera zooms, Gemini TTS Thai voices, libass Thai subtitles (zero floating vowels/tone marks), procedural SFX, and Zoom Freeze-frame outro. Use whenever the user asks for thai-toon-classroom, การ์ตูน 2D ครูไทยกับนักเรียน, การ์ตูนทีวี 2D ห้องเรียนไทย, แบบใหม่/สไปรต์, or full-body realistic-cartoon Thai classroom shorts. Do NOT trigger for Sticku stick-figure style (use thai-stick-classroom instead).
+description: Creates vertical (9:16) Thai classroom comedy cartoon shorts in a cohesive Studio 2D TV-cartoon style using transparent AI-generated character sprites (Thai male teacher in rolled-sleeve navy shirt, khaki chinos, glasses + Thai schoolboy in white uniform, navy shorts, red backpack) over a painted 2D Thai classroom background with dynamic chalkboard text, grounded speech-gated breathing/motion, camera zooms, Gemini TTS Thai voices, libass Thai subtitles (zero floating vowels/tone marks), procedural SFX, Zoom Freeze-frame outro, and a default 3-second Chalkboard Bell & Stamp channel branding outro. Use whenever the user asks for thai-toon-classroom, การ์ตูน 2D ครูไทยกับนักเรียน, การ์ตูนทีวี 2D ห้องเรียนไทย, แบบใหม่/สไปรต์, or full-body realistic-cartoon Thai classroom shorts. Do NOT trigger for Sticku stick-figure style (use thai-stick-classroom instead).
 ---
 
 # Thai Toon Classroom (Studio 2D Hybrid Sprite)
@@ -37,10 +37,11 @@ One-command pipeline for crisp **1080×1920 (9:16, 30 fps)** Thai classroom come
      - `--engine edge` — use `edge-tts` consistently for the whole episode.
      - `--allow-mixed-fallback` — disabled by default for **strict voice continuity** (prevents mixing Gemini and Edge voices in the same episode).
      - `--ambience classroom` — optional subtle procedural classroom room tone underneath speech.
+     - `--no-brand-outro` — disable the default 3-second **Chalkboard Bell & Stamp** channel branding outro (`scripts/brand_outro_template.html`, electric 32 Hz school bell + `ห้องเรียนหรรษา` + red `✓ ติดตาม!` stamp + grounded student/teacher + `EP. หน้าจะโดนเรื่องอะไร?`, no `© AT` credit). Customize text per episode via `"brand_outro"` in `storyboard.json`.
      - Supports both `"aspect_ratio": "9:16"` (`1080×1920`) and `"16:9"` (`1920×1080`) natively.
 
 4. **Visual & Audio QA (Mandatory)**
-   - Inspect `workspace/qa/contact_sheet.png`, `workspace/qa/qa_captions_strip.png`, and `workspace/qa/qa_motion_report.json` with `read_file` to verify clean sprite transparency, grounded floor shadows, readable dynamic chalkboard text, zero floating Thai vowels/tone marks, no mixed TTS engines (`mixed_engines: false`), and pacing dwell alerts (`> 3.5s`).
+   - Inspect `workspace/qa/contact_sheet.png`, `workspace/qa/qa_captions_strip.png`, `workspace/qa/qa_brand_outro.png`, and `workspace/qa/qa_motion_report.json` with `read_file` to verify clean sprite transparency, grounded floor shadows, readable dynamic chalkboard text, zero floating Thai vowels/tone marks, branding outro framing, no mixed TTS engines (`mixed_engines: false`), and pacing dwell alerts (`> 3.5s`).
    - **Optional Thumbnail Kit**: After user approval, run `scripts/make_thumbnail.py --video workspace/final_short.mp4 --timeline workspace/timeline.json --out workspace/thumbnail.png` (never blocks delivery).
 
 ## API Key Safety

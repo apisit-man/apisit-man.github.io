@@ -16,6 +16,14 @@ Use this schema for every `thai-stick-classroom` episode.
   - `duration_sec`: `2.2`–`2.8` (default `2.4`)
   - `sfx`: `"vine_boom"` | `"record_scratch"` | `"whoosh_hit"` | `"none"` (default `"vine_boom"`)
   - `caption` (optional string): e.g. `"เดี๋ยวๆๆ!"` or `""`
+- `brand_outro` (object, optional — **enabled by default** in `thai-toon-classroom`):
+  - `enabled`: `true` (default) or `false` (or pass `--no-brand-outro`)
+  - `duration_sec`: `3.0` (default)
+  - `badge_text`: `"กริ่งเลิกเรียนแล้ว!"` (default)
+  - `channel_name`: `"ห้องเรียนหรรษา"` (default)
+  - `tagline`: `"ครูครับ… ผมมีคำถาม!"` (default)
+  - `stamp_text`: `"✓ ติดตาม!"` (default)
+  - `cta`: `"EP. หน้าจะโดนเรื่องอะไร?"` (default)
 
 ## Beat Object Fields
 ```json

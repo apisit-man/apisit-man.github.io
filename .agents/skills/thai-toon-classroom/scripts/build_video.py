@@ -175,6 +175,190 @@ def build_sfx_track(timeline: dict, out_dir: Path, ambience: str = "none") -> Pa
     return sfx_wav
 
 
+def synth_brand_outro_sfx(dur_sec: float, out_wav: Path, sr: int = 48000) -> Path:
+    """Synthesize energetic electric school bell + chalk + rubber stamp + pop SFX."""
+    n = max(1, int(round(sr * dur_sec)))
+    buf = [0.0] * n
+
+    def add_sample(idx: int, val: float) -> None:
+        if 0 <= idx < n:
+            buf[idx] += val
+
+    def add_school_bell_burst(start_t: float, dur_t: float, gain_scale: float = 1.0) -> None:
+        s0 = int(start_t * sr)
+        length = int(dur_t * sr)
+        partials = [
+            (1480.0, 0.30),
+            (2968.0, 0.24),
+            (4180.0, 0.16),
+            (5540.0, 0.10),
+            (2217.0, 0.18),
+            (3729.0, 0.12),
+        ]
+        hammer_hz = 32.0
+        for i in range(length):
+            t = i / sr
+            phase = (t * hammer_hz) % 1.0
+            strike = math.exp(-phase * 5.2) * 0.85 + 0.15
+            attack = min(1.0, t / 0.008)
+            release = min(1.0, (dur_t - t) / 0.16) if t > dur_t - 0.16 else 1.0
+            env = attack * release * (0.78 + 0.22 * math.exp(-t * 2.5))
+            wob = math.sin(2 * math.pi * 64.0 * t) * 18.0
+            tone = sum(amp * math.sin(2 * math.pi * (f + wob * 0.12) * t) for f, amp in partials)
+            tick = math.sin(i * 4.37) * math.exp(-phase * 42.0) * 0.18
+            add_sample(s0 + i, (tone * strike + tick) * env * 0.56 * gain_scale)
+
+    add_school_bell_burst(0.02, 0.34, gain_scale=1.0)
+    add_school_bell_burst(0.32, 0.56, gain_scale=1.08)
+
+    # Metallic sparkle tail under bell
+    s_ring = int(0.45 * sr)
+    for i in range(int(0.50 * sr)):
+        t = i / sr
+        env = math.exp(-t * 5.5) * min(1.0, t / 0.005)
+        add_sample(s_ring + i, (0.16 * math.sin(2 * math.pi * 2093 * t) + 0.12 * math.sin(2 * math.pi * 2637 * t)) * env)
+
+    # Chalk tap/stroke
+    for start_t, dur_t in ((0.42, 0.09), (0.68, 0.24)):
+        s0 = int(start_t * sr)
+        length = int(dur_t * sr)
+        for i in range(length):
+            t = i / sr
+            env = math.exp(-t * 28.0) if dur_t < 0.12 else (math.sin(math.pi * t / dur_t) ** 0.7) * 0.45
+            nz = math.sin(i * 1.917) * math.cos(i * 0.431)
+            tone = math.sin(2 * math.pi * (920 + 260 * math.sin(t * 45)) * t)
+            add_sample(s0 + i, (0.55 * nz + 0.45 * tone) * env * 0.18)
+
+    # Rubber stamp thud + confirmation ding
+    s0 = int(1.22 * sr)
+    for i in range(int(0.28 * sr)):
+        t = i / sr
+        f = 135.0 * math.exp(-t * 14.0) + 46.0
+        env = math.exp(-t * 16.0) * min(1.0, t / 0.002)
+        punch = math.sin(2 * math.pi * f * t) * env * 0.82
+        snap = math.sin(i * 3.13) * math.exp(-t * 95.0) * 0.35
+        add_sample(s0 + i, punch + snap)
+
+    s1 = int(1.30 * sr)
+    for i in range(int(0.55 * sr)):
+        t = i / sr
+        env = math.exp(-t * 5.8) * min(1.0, t / 0.004)
+        ding = (0.34 * math.sin(2 * math.pi * 1046.5 * t) + 0.18 * math.sin(2 * math.pi * 1568 * t)) * env
+        add_sample(s1 + i, ding)
+
+    # CTA Pop
+    s2 = int(1.84 * sr)
+    for i in range(int(0.14 * sr)):
+        t = i / sr
+        f = 420.0 + 380.0 * (1 - math.exp(-t * 28.0))
+        env = math.exp(-t * 26.0) * min(1.0, t / 0.003)
+        add_sample(s2 + i, math.sin(2 * math.pi * f * t) * env * 0.38)
+
+    peak = max((abs(x) for x in buf), default=1.0) or 1.0
+    gain = 0.84 / peak
+    write_wav_samples(out_wav, [x * gain for x in buf], sr)
+    return out_wav
+
+
+def render_and_append_brand_outro(
+    main_mp4: Path,
+    timeline: dict,
+    sb_data: dict,
+    out_dir: Path,
+) -> float:
+    """Render the 3s Chalkboard Bell & Stamp branding outro and concat onto main_mp4."""
+    brand_tpl = SCRIPT_DIR / "brand_outro_template.html"
+    if not brand_tpl.is_file():
+        return 0.0
+
+    default_cfg = {
+        "enabled": True,
+        "duration_sec": 3.0,
+        "channel_name": "ห้องเรียนหรรษา",
+        "badge_text": "กริ่งเลิกเรียนแล้ว!",
+        "tagline": "ครูครับ… ผมมีคำถาม!",
+        "stamp_text": "✓ ติดตาม!",
+        "cta": "EP. หน้าจะโดนเรื่องอะไร?",
+    }
+    user_cfg = (sb_data.get("brand_outro") or {}) if isinstance(sb_data, dict) else {}
+    cfg = {**default_cfg, **user_cfg}
+    if not cfg.get("enabled", True):
+        return 0.0
+
+    dur_sec = max(2.0, float(cfg.get("duration_sec", 3.0)))
+    width = int(timeline.get("width", 1080))
+    height = int(timeline.get("height", 1920))
+    fps = int(timeline.get("fps", 30))
+
+    brand_tl = out_dir / "_brand_outro_timeline.json"
+    brand_raw = out_dir / "_brand_outro_raw.mp4"
+    brand_wav = out_dir / "_brand_outro_sfx.wav"
+    brand_mp4 = out_dir / "_brand_outro.mp4"
+    merged_mp4 = out_dir / "_final_with_brand.mp4"
+
+    brand_tl.write_text(
+        json.dumps(
+            {
+                "width": width,
+                "height": height,
+                "fps": fps,
+                "duration": dur_sec,
+                "brand_outro": cfg,
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    synth_brand_outro_sfx(dur_sec, brand_wav, sr=48000)
+
+    print(f"[Build] Rendering brand outro ({dur_sec:.1f}s) -> {brand_tpl.name}")
+    subprocess.run(
+        [
+            "node",
+            str(SCRIPT_DIR / "render_frames.mjs"),
+            "--template", str(brand_tpl),
+            "--timeline", str(brand_tl),
+            "--out", str(brand_raw),
+        ],
+        check=True,
+    )
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-i", str(brand_raw),
+            "-i", str(brand_wav),
+            "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+            "-map", "0:v", "-map", "[a]",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-shortest",
+            str(brand_mp4),
+        ],
+        check=True,
+    )
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-i", str(main_mp4),
+            "-i", str(brand_mp4),
+            "-filter_complex",
+            "[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][0:a][v1][1:a]concat=n=2:v=1:a=1[v][a]",
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            str(merged_mp4),
+        ],
+        check=True,
+    )
+
+    merged_mp4.replace(main_mp4)
+    for tmp in (brand_tl, brand_raw, brand_wav, brand_mp4):
+        tmp.unlink(missing_ok=True)
+    return dur_sec
+
+
 def compute_speech_levels(wav_path: Path, fps: int = 30) -> list[float]:
     """Compute normalized per-frame RMS amplitude (0..1) from dry dialogue WAV only."""
     if not wav_path.is_file():
@@ -357,6 +541,7 @@ def main() -> None:
     parser.add_argument("--font", default="Leelawadee UI")
     parser.add_argument("--ambience", choices=("none", "classroom"), default="none")
     parser.add_argument("--renderer", choices=("svg", "sprite", "auto"), default="sprite", help="Scene renderer template")
+    parser.add_argument("--no-brand-outro", action="store_true", help="Disable the default 3s Chalkboard Bell & Stamp branding outro")
     args = parser.parse_args()
 
     sb_path = Path(args.storyboard).resolve()
@@ -462,8 +647,28 @@ def main() -> None:
     )
     print(f"[Build] Final video -> {final_mp4}")
 
+    # 4b. Append default 3s Chalkboard Bell & Stamp branding outro (unless opted out)
+    brand_dur = 0.0
+    if not args.no_brand_outro:
+        brand_dur = render_and_append_brand_outro(final_mp4, timeline, sb_data, out_dir)
+        if brand_dur > 0:
+            timeline["brand_outro_sec"] = brand_dur
+            timeline["total_duration_with_brand"] = round(float(timeline.get("duration", 0)) + brand_dur, 3)
+
     # 5. QA Frame extraction
     extract_qa_frames(final_mp4, timeline, out_dir / "qa")
+    if brand_dur > 0:
+        qa_brand = out_dir / "qa" / "qa_brand_outro.png"
+        brand_ts = float(timeline.get("duration", 0)) + brand_dur * 0.80
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-ss", f"{brand_ts:.3f}", "-i", str(final_mp4),
+                "-frames:v", "1", "-q:v", "2", str(qa_brand),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
 
 
 if __name__ == "__main__":
